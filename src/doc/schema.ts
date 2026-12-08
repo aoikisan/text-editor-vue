@@ -68,6 +68,11 @@ export interface ImageNode {
     alt?: string | undefined;
     width?: number | undefined;
     height?: number | undefined;
+    /**
+     * Where the editor's alignment buttons put the image, as a block on its own line.
+     * An image that was never aligned has none and stays in the line of text.
+     */
+    align?: TableAlignment | undefined;
 }
 export interface AnchorNode {
     type: 'anchor';
@@ -323,6 +328,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         alt: z.string().max(MAX_ALT_LENGTH).optional(),
         width: dimension.optional(),
         height: dimension.optional(),
+        align: z.enum(TABLE_ALIGNMENTS).optional(),
     });
     const link = z.strictObject({
         type: z.literal('link'),
