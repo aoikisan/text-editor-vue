@@ -1,8 +1,21 @@
+/**
+ * A browser removes tabs and newlines from a URL, and control characters and spaces from
+ * its ends, before it reads the scheme. The checks must see the value as the browser does,
+ * or `java<tab>script:` passes as a relative URL.
+ */
+function asBrowserReads(value: string): string {
+    const trimmed = value.trim();
+    let start = 0;
+    let end = trimmed.length;
+    while (start < end && trimmed.charCodeAt(start) <= 0x20) start += 1;
+    while (end > start && trimmed.charCodeAt(end - 1) <= 0x20) end -= 1;
+    return trimmed.slice(start, end).replace(/[\t\n\r]/g, '');
+}
 export function isSafeUrl(
     value: string,
     options: { allowRelative: boolean; allowDataImage?: boolean },
 ): boolean {
-    const trimmed = value.trim();
+    const trimmed = asBrowserReads(value);
     if (!trimmed) return false;
     if (/^(javascript|vbscript):/i.test(trimmed)) return false;
     if (/^data:/i.test(trimmed))
