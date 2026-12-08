@@ -15,6 +15,20 @@ interface EditorPasteOptions {
     onChange: () => void;
 }
 
+const FRAGMENT_START = '<!--StartFragment-->';
+const FRAGMENT_END = '<!--EndFragment-->';
+
+/**
+ * The part of clipboard HTML between the browser's fragment marks, or the HTML as it
+ * is when it has none. Around the marks the browser writes html and body tags on lines
+ * of their own, and those line breaks would be pasted as text.
+ */
+export function clipboardFragment(html: string): string {
+    const start = html.indexOf(FRAGMENT_START);
+    const end = html.lastIndexOf(FRAGMENT_END);
+    return start >= 0 && end > start ? html.slice(start + FRAGMENT_START.length, end) : html;
+}
+
 export function useEditorPaste(options: EditorPasteOptions) {
     const { upload, cancel } = useEditorUpload(options.config);
 
@@ -56,7 +70,9 @@ export function useEditorPaste(options: EditorPasteOptions) {
         options.selection.restore();
         insertAtSelection(
             root,
-            html ? options.editor.clean(html) : escapeHtml(text).replaceAll('\n', '<br>'),
+            html
+                ? options.editor.clean(clipboardFragment(html))
+                : escapeHtml(text).replaceAll('\n', '<br>'),
         );
         options.onChange();
     }

@@ -207,7 +207,12 @@ function blockToHtml(node: Block, anchors: Set<string>): string {
                           }>`
                         : '';
                     const mark = checklist ? ' data-erag-checklist-item="true"' : '';
-                    return `<li${mark}>${box}${blocks(item.content)}</li>`;
+                    // An item that holds only a list is an indented list: it has no
+                    // text of its own, so it gets no marker of its own.
+                    const onlyList =
+                        !checklist && item.content.length === 1 && item.content[0]?.type === 'list';
+                    const bare = onlyList ? styleAttribute(['list-style-type:none']) : '';
+                    return `<li${mark}${bare}>${box}${blocks(item.content)}</li>`;
                 })
                 .join('');
             const style = styleAttribute([node.style ? `list-style-type:${node.style}` : '']);

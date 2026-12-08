@@ -383,7 +383,19 @@ function readListItems(list: Element): ListItem[] {
     const items: ListItem[] = [];
     const checklist = list.getAttribute('data-erag-checklist') === 'true';
     for (const child of Array.from(list.children)) {
-        if (tagOf(child) !== 'li') continue;
+        const tag = tagOf(child);
+        if (tag === 'ul' || tag === 'ol') {
+            // Increase indent on an item makes the browser put a list straight inside
+            // the list. It belongs to the item before it; with none before it, it is
+            // an item that holds only that list.
+            const nested = readBlock(child, tag);
+            if (nested.length === 0) continue;
+            const previous = items[items.length - 1];
+            if (previous) previous.content.push(...nested);
+            else items.push(checklist ? { checked: false, content: nested } : { content: nested });
+            continue;
+        }
+        if (tag !== 'li') continue;
         const content = readBlocks(child);
         const item: ListItem = { content: checklist ? withoutBoxSpace(content) : content };
         if (checklist) {
