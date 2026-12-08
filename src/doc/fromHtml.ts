@@ -243,9 +243,15 @@ function wholeNumber(value: string | null, max: number): number | undefined {
     return number >= 1 && number <= max ? number : undefined;
 }
 
+/**
+ * Whether the reading in progress keeps a data image. Every call of `htmlToDoc` sets it
+ * from its own limits before it reads, and a call is synchronous.
+ */
+let dataImages = true;
+
 function imageNode(element: Element): ImageNode | null {
     const src = element.getAttribute('src') ?? '';
-    if (!isSafeUrl(src, { allowRelative: true, allowDataImage: true })) return null;
+    if (!isSafeUrl(src, { allowRelative: true, allowDataImage: dataImages })) return null;
     const node: ImageNode = { type: 'image', src };
     const alt = element.getAttribute('alt');
     if (alt) node.alt = alt.slice(0, MAX_ALT_LENGTH);
@@ -592,12 +598,14 @@ function unprefixAnchorLinks(blocks: Block[]): void {
  * where there is none. Only what the document's shape names is read: an element it does
  * not know gives its text and nothing else, and a `script` or `style` element gives
  * nothing. The result is checked against the schema before it is returned, so a document
- * from here always passes it; one over the limits throws.
+ * from here always passes it; one over the limits throws. With `allowDataImages` off, an
+ * image whose address is a data URL is left out.
  */
 export function htmlToDoc(html: string, limits?: Partial<DocLimits>): Doc {
     if (typeof DOMParser === 'undefined')
         throw new Error('htmlToDoc needs a DOM: DOMParser is not defined here');
     const body = new DOMParser().parseFromString(html, 'text/html').body;
+    dataImages = limits?.allowDataImages ?? true;
     const content = readBlocks(body);
     unprefixAnchorLinks(content);
     const doc = { version: DOC_VERSION, content };

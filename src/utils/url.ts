@@ -11,6 +11,10 @@ export function asBrowserReads(value: string): string {
     while (end > start && trimmed.charCodeAt(end - 1) <= 0x20) end -= 1;
     return trimmed.slice(start, end).replace(/[\t\n\r]/g, '');
 }
+/** Whether an address is a `data:` URL, read as the browser reads it. */
+export function isDataUrl(value: string): boolean {
+    return /^data:/i.test(asBrowserReads(value));
+}
 export function isSafeUrl(
     value: string,
     options: { allowRelative: boolean; allowDataImage?: boolean },

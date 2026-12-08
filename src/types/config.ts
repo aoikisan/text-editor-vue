@@ -104,6 +104,12 @@ export interface EditorInit {
     allowedTags?: string[];
     allowedAttributes?: Record<string, string[]>;
     relativeUrls?: boolean;
+    /**
+     * Whether "Upload from URL" in the image panel takes a data image. Default `true`.
+     * A site that keeps its files under a media path sets it to `false`, together with
+     * `allowDataImages: false` in the limits of the document.
+     */
+    allowDataImages?: boolean;
     removeScriptHost?: boolean;
     convertUrls?: boolean;
     dateFormats?: DateTimeFormatOption[];

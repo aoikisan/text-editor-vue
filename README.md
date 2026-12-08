@@ -89,6 +89,23 @@ From 1.5.0 the document is version 2: each editor control that sets something on
 
 The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
 
+From 1.6.0 a site that keeps its files under a media path, and stores only their addresses, can refuse data images. The default allows them, as before.
+
+```ts
+// The document: the schema refuses a data image, and htmlToDoc leaves one out.
+const limits = { allowDataImages: false };
+const doc = htmlToDoc(html, limits);
+const result = createDocSchema(limits).safeParse(JSON.parse(body));
+const safeHtml = docToHtml(result.data, limits);
+```
+
+```vue
+<!-- The editor: "Upload from URL" in the image panel refuses a data image with a message. -->
+<Editor v-model="html" :init="{ allowDataImages: false }" />
+```
+
+The two settings are separate: the editor's is what a person is told while writing, and the document's is the check.
+
 What `htmlToDoc` drops, so HTML to document and back is not the same text:
 
 - `class`, `id` (except an anchor's) and every `style` that the fields above do not name.

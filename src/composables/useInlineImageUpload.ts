@@ -9,7 +9,7 @@ import {
 } from 'vue';
 import { insertImage } from '../commands/insertCommands';
 import type { ImageValue, ResolvedEditorInit } from '../types';
-import { isSafeUrl } from '../utils/url';
+import { isDataUrl, isSafeUrl } from '../utils/url';
 import { useEditorUpload } from './useEditorUpload';
 
 export function useInlineImageUpload(
@@ -66,6 +66,10 @@ export function useInlineImageUpload(
     async function insertUrl(url: string): Promise<void> {
         const normalized = url.trim();
         error.value = '';
+        if (!config.value.allowDataImages && isDataUrl(normalized)) {
+            error.value = 'A data image is not allowed here. Enter the address of an image file.';
+            return;
+        }
         if (
             !isSafeUrl(normalized, {
                 allowRelative: config.value.relativeUrls,
