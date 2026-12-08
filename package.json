@@ -81,6 +81,8 @@
         "lint:check": "prettier --check src eslint.config.js vite.config.ts package.json \"*.md\" \".github/**/*.md\" && eslint src vite.config.ts",
         "typecheck": "tsc --noEmit -p tsconfig.json",
         "test": "vitest run",
+        "controls": "node scripts/controls.mjs",
+        "controls:page": "node scripts/controls-page.mjs",
         "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build"
     },
     "peerDependencies": {
