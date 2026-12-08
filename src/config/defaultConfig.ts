@@ -70,6 +70,7 @@ export const defaultEditorConfig: ResolvedEditorInit = {
     allowedTags: DEFAULT_ALLOWED_TAGS,
     allowedAttributes: DEFAULT_ALLOWED_ATTRIBUTES,
     relativeUrls: true,
+    allowDataImages: true,
     removeScriptHost: false,
     convertUrls: true,
     dateFormats: [

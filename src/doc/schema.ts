@@ -175,6 +175,12 @@ export interface DocLimits {
     maxUrlLength: number;
     /** Characters in an image address that is a data URL. */
     maxDataImageLength: number;
+    /**
+     * Whether an image may hold its file in its address, as a data URL. With `false` a
+     * document that holds one is refused and `htmlToDoc` leaves such an image out: for
+     * a site that keeps its files under a media path and stores only their addresses.
+     */
+    allowDataImages: boolean;
 }
 export const DEFAULT_DOC_LIMITS: DocLimits = {
     maxDepth: 64,
@@ -182,6 +188,7 @@ export const DEFAULT_DOC_LIMITS: DocLimits = {
     maxTextLength: 100000,
     maxUrlLength: 2048,
     maxDataImageLength: 2000000,
+    allowDataImages: true,
 };
 
 /** A hex color, an rgb() or rgba() of plain numbers, or a color name. Nothing with a url. */
@@ -274,7 +281,10 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         .max(limits.maxDataImageLength)
         .refine(
             (value) =>
-                isSafeUrl(value, { allowRelative: true, allowDataImage: true }) &&
+                isSafeUrl(value, {
+                    allowRelative: true,
+                    allowDataImage: limits.allowDataImages,
+                }) &&
                 (/^\s*data:/i.test(value) || value.length <= limits.maxUrlLength),
             { message: 'the address of an image is not one an image may have' },
         );
