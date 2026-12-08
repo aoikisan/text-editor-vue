@@ -67,6 +67,14 @@ function textToHtml(node: TextNode): string {
     return style ? `<span${style}>${html}</span>` : html;
 }
 
+/**
+ * What keeps an image at its own ratio on any page. Without `height:auto` a page that
+ * narrows images squashes one that has a `height` attribute, and two stored numbers of
+ * the wrong ratio stretch it. The `width` and `height` attributes are still written, so
+ * a browser reserves the space before the picture loads.
+ */
+const IMAGE_STYLE = styleAttribute(['max-width:100%', 'height:auto']);
+
 function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string {
     switch (node.type) {
         case 'text':
@@ -78,6 +86,7 @@ function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string 
                 `<img${attribute('src', node.src)}${attribute('alt', node.alt ?? '')}` +
                 (node.width ? attribute('width', node.width) : '') +
                 (node.height ? attribute('height', node.height) : '') +
+                IMAGE_STYLE +
                 '>'
             );
         case 'link': {
