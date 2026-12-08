@@ -1,4 +1,5 @@
 import { closestElement } from '../utils/dom';
+import { withPixels } from '../utils/units';
 import type { CellPropertiesValue, TablePropertiesValue } from '../types';
 
 export function executeTableCommand(root: HTMLElement, id: string): boolean {
@@ -70,7 +71,7 @@ export function applyTableProperties(root: HTMLElement, values: Record<string, s
     const table = closestElement(root, 'table');
     if (!table) return false;
     table.style.width = values.width || '';
-    table.style.borderWidth = values.borderWidth || '';
+    table.style.borderWidth = withPixels(values.borderWidth);
     table.style.borderStyle = values.borderStyle || '';
     table.style.borderColor = values.borderColor || '';
     table.style.backgroundColor = values.backgroundColor || '';
@@ -78,8 +79,8 @@ export function applyTableProperties(root: HTMLElement, values: Record<string, s
         values.alignment === 'center' ? 'auto' : values.alignment === 'right' ? 'auto' : '0';
     table.style.marginRight =
         values.alignment === 'left' ? 'auto' : values.alignment === 'center' ? 'auto' : '0';
-    for (const cell of table.querySelectorAll<HTMLElement>('td,th'))
-        cell.style.padding = values.cellPadding || '';
+    const padding = withPixels(values.cellPadding);
+    for (const cell of table.querySelectorAll<HTMLElement>('td,th')) cell.style.padding = padding;
     return true;
 }
 
