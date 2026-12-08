@@ -3,6 +3,7 @@ import {
     docSchema,
     type Block,
     type DocLimits,
+    type ImageNode,
     type Inline,
     type LinkContent,
     type Mark,
@@ -73,7 +74,24 @@ function textToHtml(node: TextNode): string {
  * the wrong ratio stretch it. The `width` and `height` attributes are still written, so
  * a browser reserves the space before the picture loads.
  */
-const IMAGE_STYLE = styleAttribute(['max-width:100%', 'height:auto']);
+const IMAGE_RATIO = ['max-width:100%', 'height:auto'];
+
+/**
+ * The style of an image. An aligned image gets what the editor's alignment buttons
+ * write, a block with its side margins, so the editor and `htmlToDoc` read the page's
+ * HTML back as the same alignment.
+ */
+function imageStyle(align: ImageNode['align']): string {
+    const margins =
+        align === 'center'
+            ? ['display:block', 'margin-left:auto', 'margin-right:auto']
+            : align === 'right'
+              ? ['display:block', 'margin-left:auto', 'margin-right:0']
+              : align === 'left'
+                ? ['display:block', 'margin-left:0', 'margin-right:auto']
+                : [];
+    return styleAttribute([...margins, ...IMAGE_RATIO]);
+}
 
 function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string {
     switch (node.type) {
@@ -86,7 +104,7 @@ function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string 
                 `<img${attribute('src', node.src)}${attribute('alt', node.alt ?? '')}` +
                 (node.width ? attribute('width', node.width) : '') +
                 (node.height ? attribute('height', node.height) : '') +
-                IMAGE_STYLE +
+                imageStyle(node.align) +
                 '>'
             );
         case 'link': {

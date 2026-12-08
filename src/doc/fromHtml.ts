@@ -263,6 +263,15 @@ function imageNode(element: Element): ImageNode | null {
     );
     if (width) node.width = width;
     if (height) node.height = height;
+    // The editor's alignment buttons make the image a block and set its side margins.
+    // Without the block, the margins move nothing and the image is in the line of text.
+    if (css(element, 'display') === 'block') {
+        const left = css(element, 'margin-left');
+        const right = css(element, 'margin-right');
+        if (left === 'auto' && right === 'auto') node.align = 'center';
+        else if (left === 'auto') node.align = 'right';
+        else if (right === 'auto') node.align = 'left';
+    }
     return node;
 }
 

@@ -82,6 +82,7 @@ From 1.5.0 the document is version 2: each editor control that sets something on
 | table cell             | `scope`, `align`, `valign`         | `row` or `col`, on a header cell only. `left`, `center`, `right`. `top`, `middle`, `bottom`.                                          |
 | `video` (inline)       | `src`, `width`, `height`, `poster` | An `https:` or relative address; whole pixels. It is written with `controls` and never with autoplay.                                 |
 | `audio` (inline)       | `src`                              | An `https:` or relative address.                                                                                                      |
+| `image` (inline)       | `align`                            | From 1.7.0: `left`, `center` or `right`, for an image the editor's alignment buttons made a block. An image never aligned has none.   |
 
 `docToHtml` writes an anchor's id, and a link to that anchor inside the same document, with the prefix `doc-`, so an id typed in the editor cannot take the name of something a page's scripts look up. The editor's Increase indent is read as `indent`, not as a `quote`.
 
