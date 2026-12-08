@@ -1,6 +1,6 @@
 {
     "name": "@aoikisan/text-editor-vue",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "description": "A modern Vue 3 rich text editor (WYSIWYG) built with native browser APIs. Supports TypeScript, mentions, merge tags, templates, image upload, tables, HTML editing, and customizable toolbars.",
     "type": "module",
     "license": "MIT",
