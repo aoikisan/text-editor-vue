@@ -41,7 +41,9 @@ describe('htmlToDoc', () => {
     });
 
     it('gives HTML with no script element and no event attribute, through docToHtml', () => {
-        expect(docToHtml(htmlToDoc(HOSTILE))).toBe('<p>Hi link<img src="/a.png" alt=""></p>');
+        expect(docToHtml(htmlToDoc(HOSTILE))).toBe(
+            '<p>Hi link<img src="/a.png" alt="" style="max-width:100%;height:auto"></p>',
+        );
     });
 
     it('keeps a link whose address is allowed, and only the text of one whose address is not', () => {

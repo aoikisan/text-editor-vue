@@ -85,6 +85,8 @@ From 1.5.0 the document is version 2: each editor control that sets something on
 
 `docToHtml` writes an anchor's id, and a link to that anchor inside the same document, with the prefix `doc-`, so an id typed in the editor cannot take the name of something a page's scripts look up. The editor's Increase indent is read as `indent`, not as a `quote`.
 
+`docToHtml` writes every image with `style="max-width:100%;height:auto"` beside its `width` and `height`. The image then keeps its own ratio on any page: without it, a page that narrows images squashes one that has a `height`, and the shape depends on that page's stylesheet.
+
 The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
 
 What `htmlToDoc` drops, so HTML to document and back is not the same text:
