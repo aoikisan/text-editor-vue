@@ -19,12 +19,17 @@ export default defineConfig({
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     build: {
         lib: {
-            entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+            // Two entries: the editor, and the document (schema and converters), which
+            // loads no Vue component and no stylesheet so a server can import it.
+            entry: {
+                'text-editor-vue': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+                doc: fileURLToPath(new URL('./src/doc/index.ts', import.meta.url)),
+            },
             formats: ['es'],
-            fileName: 'text-editor-vue',
+            fileName: (_format, name) => `${name}.js`,
             cssFileName: 'style',
         },
-        rollupOptions: { external: ['vue'], output: { globals: { vue: 'Vue' } } },
+        rollupOptions: { external: ['vue', 'zod'], output: { globals: { vue: 'Vue' } } },
         sourcemap: true,
     },
 });
