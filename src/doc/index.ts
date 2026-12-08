@@ -1,0 +1,35 @@
+export {
+    ALIGNMENTS,
+    DEFAULT_DOC_LIMITS,
+    DOC_VERSION,
+    LIST_KINDS,
+    MARKS,
+    createDocSchema,
+    docSchema,
+} from './schema';
+export { docToHtml } from './toHtml';
+export { htmlToDoc } from './fromHtml';
+export type {
+    Alignment,
+    Block,
+    BreakNode,
+    CodeBlockNode,
+    Doc,
+    DocLimits,
+    HeadingNode,
+    ImageNode,
+    Inline,
+    LinkContent,
+    LinkNode,
+    ListItem,
+    ListKind,
+    ListNode,
+    Mark,
+    ParagraphNode,
+    QuoteNode,
+    RuleNode,
+    TableCell,
+    TableNode,
+    TableRow,
+    TextNode,
+} from './schema';

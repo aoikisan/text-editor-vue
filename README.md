@@ -1,6 +1,6 @@
 # @erag/text-editor-vue
 
-A dependency-free Vue 3 rich text editor built with native browser APIs, flexible configuration, and full TypeScript support. It provides a responsive editing experience for applications that need rich formatting, structured content, dynamic data, media handling, and accessible controls without relying on an external editor framework.
+A Vue 3 rich text editor built with native browser APIs, flexible configuration, and full TypeScript support. It provides a responsive editing experience for applications that need rich formatting, structured content, dynamic data, media handling, and accessible controls without relying on an external editor framework.
 
 ## Sponsor
 
@@ -8,7 +8,7 @@ This package is not sponsored. If you would like to sponsor it, donate to a char
 
 ## Key features
 
-- 🪶 **Dependency-free runtime** — Vue is the only peer dependency.
+- 🪶 **Small runtime** - Vue is the peer dependency. zod is the one dependency, and only the document entry loads it.
 - ✍️ **Rich text formatting** — paragraphs, headings, fonts, font sizes, line height, colors, alignment, indentation, blockquotes, inline code, superscript, and subscript.
 - 📋 **Lists and structured content** — bulleted lists, numbered lists, nested lists, configurable list styles, and keyboard-friendly indentation.
 - ↩️ **Editing history** — undo, redo, selection-aware formatting, clear formatting, cut, copy, paste, and plain-text paste.
@@ -30,6 +30,52 @@ This package is not sponsored. If you would like to sponsor it, donate to a char
 - 🛡️ **Safer HTML handling** — internal allowlist sanitization, safe URL checks, restricted embed handling, script removal, unsafe event removal, and SSR-safe initialization.
 - 🎨 **Application-safe styling** — responsive light/dark editor UI, package-scoped selectors, consistent BEM naming, and prefixed `erag-` classes and CSS variables.
 - 📦 **Publishing-ready package** — ESM bundle, generated TypeScript declarations, tree-shakable exports, stylesheet export, Vue peer dependency, and Node.js 24 build support.
+
+## JSON document
+
+The editor's `v-model` is an HTML string. From 1.4.0 the package also has a JSON form of that content, for a site that stores what the editor holds. The site stores the document, not the HTML, and builds its HTML from the document. No markup that a visitor sent is stored or rendered.
+
+It is a second entry, `@aoikisan/text-editor-vue/doc`. It loads no Vue component and no stylesheet, so a server can import it.
+
+```ts
+import { docSchema, docToHtml, htmlToDoc } from '@aoikisan/text-editor-vue/doc';
+
+// In the browser: the editor's HTML becomes a document.
+const doc = htmlToDoc(html);
+
+// On the server: check what arrived, then store it.
+const result = docSchema.safeParse(JSON.parse(body));
+if (!result.success) {
+    // answer 422 and store nothing
+}
+
+// On the server, or at build time: HTML for the page.
+const safeHtml = docToHtml(result.data);
+```
+
+| Export            | Needs a DOM | What it does                                                                                                                                   |
+| ----------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docSchema`       | no          | A zod schema. It refuses a node kind or a key it does not know, a link or image address a page may not have, and a document over its limits.   |
+| `createDocSchema` | no          | The same schema with other limits.                                                                                                             |
+| `docToHtml`       | no          | Checks the document against the schema, then writes HTML. Every text and every attribute value is escaped. It throws on a document that fails. |
+| `htmlToDoc`       | yes         | Reads HTML into a document and checks it. It throws where there is no DOM.                                                                     |
+
+The document is a closed set of nodes:
+
+- Blocks: `paragraph`, `heading`, `quote`, `codeBlock`, `list` (`bulleted`, `numbered`, `checklist`), `table`, `rule`.
+- Inline: `text` with marks (`bold`, `italic`, `underline`, `strike`, `sup`, `sub`, `code`) and an optional `color`, `background` and `size`; `link`; `image`; `break`.
+
+The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
+
+What `htmlToDoc` drops, so HTML to document and back is not the same text:
+
+- `class`, `id` and every `style` except text alignment, color, background color, font size, and the weight, slant and decoration that become marks.
+- `video`, `audio`, `iframe`, `script`, `style` and form elements, with what they hold.
+- The frame of a mention or a merge tag. Its text is kept.
+- A table's width, borders and caption.
+- An element it does not know. Its text is kept.
+
+A browser can be told to send anything, so `htmlToDoc` in the browser is not the check. The server runs `docSchema` on what arrives before it stores it, and `docToHtml` runs the schema again before it writes.
 
 ## Documentation
 
