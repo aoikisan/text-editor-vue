@@ -883,6 +883,16 @@
       }
     },
     {
+      "id": "toolbar.forecolor:custom",
+      "where": "Toolbar",
+      "label": "Text color: custom",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "custom"
+      }
+    },
+    {
       "id": "toolbar.backcolor:remove",
       "where": "Toolbar",
       "label": "Background color: remove",
@@ -1290,6 +1300,16 @@
         "type": "toolbar-color",
         "label": "Background color",
         "color": "#d5a6bd"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:custom",
+      "where": "Toolbar",
+      "label": "Background color: custom",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "custom"
       }
     },
     {

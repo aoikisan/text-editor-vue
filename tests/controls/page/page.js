@@ -41,6 +41,23 @@ let printed = 0;
 window.print = () => {
     printed += 1;
 };
+// The page's clipboard is a stand-in: a run then needs no permission, gives the same
+// result each time, and leaves the clipboard of the person at the machine alone. The
+// browser's own cut, copy and paste commands are refused, so the editor takes the path
+// it has for a browser that refuses them.
+let clipboard = '';
+Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: {
+        writeText: async (value) => {
+            clipboard = String(value);
+        },
+        readText: async () => clipboard,
+    },
+});
+const nativeCommand = document.execCommand.bind(document);
+document.execCommand = (name, ...rest) =>
+    /^(cut|copy|paste)$/i.test(name) ? false : nativeCommand(name, ...rest);
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const frame = () => new Promise((done) => requestAnimationFrame(() => done()));
@@ -86,6 +103,11 @@ function select(how) {
     const range = document.createRange();
     root.focus();
     if (how === 'none') return;
+    if (how.click) {
+        // An image is chosen by a click on it, not by a range.
+        press(must(root.querySelector(how.click), `the "${how.click}" to click`));
+        return;
+    }
     if (how === 'all') {
         range.selectNodeContents(root);
     } else if (how.cell) {
@@ -336,12 +358,15 @@ function seen() {
     if (all('.erag-menubar > .erag-menubar__entry > .erag-menu').some(shown)) parts.push('menu');
     if (document.querySelector('#editor [class*="fullscreen"]')) parts.push('fullscreen');
     if (printed) parts.push(`print called ${printed}`);
+    if (clipboard !== clipboardBefore) parts.push(`clipboard "${clipboard}"`);
     return parts.join(', ');
 }
 
 let byId = new Map();
+let clipboardBefore = '';
 async function runCase(entry, testCase) {
     printed = 0;
+    clipboard = clipboardBefore = testCase.clipboard ?? '';
     await cleanup();
     const how = testCase.select ?? (entry.table ? { cell: [0, 0] } : { text: 'beta' });
     await setup(testCase.setup ?? (entry.table ? TABLE : TEXT), how);

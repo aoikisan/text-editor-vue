@@ -269,6 +269,9 @@
   "toolbar.forecolor:#d5a6bd": [
     {"editorWrites":"<p>alpha <span style=\"color: rgb(213, 166, 189);\">beta</span> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","color":"rgb(213, 166, 189)"},{"type":"text","text":" gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"text\":\"beta\",\"color\":\"rgb(213, 166, 189)\""]}
   ],
+  "toolbar.forecolor:custom": [
+    {"value":"#336699","editorWrites":"<p>alpha <span style=\"color: rgb(51, 102, 153);\">beta</span> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","color":"rgb(51, 102, 153)"},{"type":"text","text":" gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"text\":\"beta\",\"color\":\"rgb(51, 102, 153)\""]}
+  ],
   "toolbar.backcolor:remove": [
     {"note":"on text with a background","setup":"<p>alpha <span style=\"background-color: rgb(255, 255, 0);\">beta</span> gamma</p>","editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"text\":\"alpha beta gamma\""],"lacks":["\"background\""]}
   ],
@@ -392,11 +395,15 @@
   "toolbar.backcolor:#d5a6bd": [
     {"editorWrites":"<p>alpha <span style=\"background-color: rgb(213, 166, 189);\">beta</span> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","background":"rgb(213, 166, 189)"},{"type":"text","text":" gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"text\":\"beta\",\"background\":\"rgb(213, 166, 189)\""]}
   ],
+  "toolbar.backcolor:custom": [
+    {"value":"#336699","editorWrites":"<p>alpha <span style=\"background-color: rgb(51, 102, 153);\">beta</span> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","background":"rgb(51, 102, 153)"},{"type":"text","text":" gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"text\":\"beta\",\"background\":\"rgb(51, 102, 153)\""]}
+  ],
   "toolbar.alignment:alignleft": [
     {"note":"on a centered paragraph","setup":"<p style=\"text-align: center;\">alpha beta gamma</p>","editorWrites":"<p style=\"text-align: left;\">alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","align":"left","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"align\":\"left\""],"lacks":["\"align\":\"center\""]}
   ],
   "toolbar.alignment:aligncenter": [
-    {"editorWrites":"<p style=\"text-align: center;\">alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","align":"center","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"align\":\"center\""]}
+    {"editorWrites":"<p style=\"text-align: center;\">alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","align":"center","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"align\":\"center\""]},
+    {"note":"on an image that was clicked","setup":"<p>alpha <img src=\"https://example.com/image.png\" alt=\"\" width=\"320\"> gamma</p>","select":{"click":"img"},"editorWrites":"<p>alpha <img src=\"https://example.com/image.png\" alt=\"\" width=\"320\" style=\"display: block; margin-left: auto; margin-right: auto;\"> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"image","src":"https://example.com/image.png","width":320,"align":"center"},{"type":"text","text":" gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"image\",\"src\":\"https://example.com/image.png\",\"width\":320,\"align\":\"center\""]}
   ],
   "toolbar.alignment:alignright": [
     {"editorWrites":"<p style=\"text-align: right;\">alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","align":"right","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"align\":\"right\""]}
@@ -450,7 +457,8 @@
   "toolbar.indent": [
     {"note":"on a paragraph","editorWrites":"<blockquote style=\"margin: 0 0 0 40px; border: none; padding: 0px;\"><p>alpha beta gamma</p></blockquote>","document":{"version":2,"content":[{"type":"paragraph","indent":1,"content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"indent\":1"]},
     {"note":"on a list item","setup":"<ul><li>alpha beta</li><li>gamma</li></ul>","editorWrites":"<ul><ul><li>alpha beta</li></ul><li>gamma</li></ul>","document":{"version":2,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"gamma"}]}]}]}]},"seen":"more row","verdict":"dropped","holds":["\"text\":\"alpha beta\""],"reason":"The editor puts the nested list straight inside the list, with no item around it. The document reads the items of a list only, so the indented item is gone.","fault":"N7"},
-    {"note":"in a table cell","setup":"<table><tbody><tr><td>a1</td><td>b1</td></tr></tbody></table><p>after</p>","select":{"cell":[0,0]},"editorWrites":"<table><tbody><tr><td><blockquote style=\"margin: 0 0 0 40px; border: none; padding: 0px;\">a1</blockquote></td><td>b1</td></tr></tbody></table><p>after</p>","document":{"version":2,"content":[{"type":"table","rows":[{"cells":[{"content":[{"type":"paragraph","indent":1,"content":[{"type":"text","text":"a1"}]}]},{"content":[{"type":"paragraph","content":[{"type":"text","text":"b1"}]}]}]}]},{"type":"paragraph","content":[{"type":"text","text":"after"}]}]},"seen":"more row","verdict":"kept","holds":["\"indent\":1"]}
+    {"note":"in a table cell","setup":"<table><tbody><tr><td>a1</td><td>b1</td></tr></tbody></table><p>after</p>","select":{"cell":[0,0]},"editorWrites":"<table><tbody><tr><td><blockquote style=\"margin: 0 0 0 40px; border: none; padding: 0px;\">a1</blockquote></td><td>b1</td></tr></tbody></table><p>after</p>","document":{"version":2,"content":[{"type":"table","rows":[{"cells":[{"content":[{"type":"paragraph","indent":1,"content":[{"type":"text","text":"a1"}]}]},{"content":[{"type":"paragraph","content":[{"type":"text","text":"b1"}]}]}]}]},{"type":"paragraph","content":[{"type":"text","text":"after"}]}]},"seen":"more row","verdict":"kept","holds":["\"indent\":1"]},
+    {"note":"a second step on a paragraph","first":["toolbar.indent"],"editorWrites":"<blockquote style=\"margin: 0 0 0 40px; border: none; padding: 0px;\"><blockquote style=\"margin: 0 0 0 40px; border: none; padding: 0px;\"><p>alpha beta gamma</p></blockquote></blockquote>","document":{"version":2,"content":[{"type":"paragraph","indent":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"indent\":2"]}
   ],
   "toolbar.link": [
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"dialog \"Insert/edit link\", more row","verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed."}
@@ -498,16 +506,16 @@
     {"note":"after Bold, Italic and one Undo","first":["toolbar.bold","toolbar.italic","toolbar.undo"],"editorWrites":"<p>alpha <b><i>beta</i></b> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["bold","italic"]},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"bold\"","\"italic\""]}
   ],
   "menu.edit.cut": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Not measured by the page: a browser refuses the clipboard to a script. Tried by hand in the audit of 2026-12-08."}
+    {"editorWrites":"<p>alpha&nbsp; gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha  gamma"}]}]},"seen":"clipboard \"beta\"","verdict":"kept","holds":["gamma"],"lacks":["beta"],"reason":"Measured with the page's stand-in clipboard, on the path the editor takes when the browser refuses its own command. The word is taken out, and \"seen\" holds what the clipboard got."}
   ],
   "menu.edit.copy": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Not measured by the page: a browser refuses the clipboard to a script. Tried by hand in the audit of 2026-12-08."}
+    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"clipboard \"beta\"","verdict":"not content","reason":"Measured with the page's stand-in clipboard, on the path the editor takes when the browser refuses its own command. Nothing is written, and \"seen\" holds what the clipboard got."}
   ],
   "menu.edit.paste": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Not measured by the page: a browser refuses the clipboard to a script. Tried by hand in the audit of 2026-12-08."}
+    {"editorWrites":"<p>alpha pasted &lt;b&gt;text&lt;/b&gt; gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha pasted <b>text</b> gamma"}]}]},"clipboard":"pasted <b>text</b>","verdict":"kept","holds":["\"text\":\"alpha pasted <b>text</b> gamma\""],"reason":"Measured with the page's stand-in clipboard, on the path the editor takes when the browser refuses its own command. The text of the clipboard goes in as text, tags and all. Paste by the browser itself is rows N8 and N11."}
   ],
   "menu.edit.paste-text": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Not measured by the page: a browser refuses the clipboard to a script. Tried by hand in the audit of 2026-12-08."}
+    {"editorWrites":"<p>alpha pasted &lt;b&gt;text&lt;/b&gt; gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha pasted <b>text</b> gamma"}]}]},"clipboard":"pasted <b>text</b>","verdict":"kept","holds":["\"text\":\"alpha pasted <b>text</b> gamma\""],"reason":"Measured with the page's stand-in clipboard, on the path the editor takes when the browser refuses its own command. The text of the clipboard goes in as text, tags and all. Paste by the browser itself is rows N8 and N11."}
   ],
   "menu.edit.select-all": [
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Changes the selection only."}
@@ -549,16 +557,16 @@
     {"editorWrites":"<p>alpha </p><hr><p><br></p><p> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"rule"},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["{\"type\":\"rule\"}"]}
   ],
   "menu.insert.anchor": [
-    {"editorWrites":"<p>alpha <a id=\"54c0c204-b45e-475a-97e8-42f1646ffa4a\" name=\"anchor\"></a> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"54c0c204-b45e-475a-97e8-42f1646ffa4a"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
+    {"editorWrites":"<p>alpha <a id=\"e7242a90-db6c-4382-b753-12a3965917ce\" name=\"anchor\"></a> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"e7242a90-db6c-4382-b753-12a3965917ce"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
   ],
   "menu.insert.date-time.0": [
-    {"editorWrites":"<p>alpha 14:34:44 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 14:34:44 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 14:50:54 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 14:50:54 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.1": [
     {"editorWrites":"<p>alpha 2026-12-08 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2026-12-08 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.2": [
-    {"editorWrites":"<p>alpha 2:34:45 PM gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2:34:45 PM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 2:50:55 PM gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2:50:55 PM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.3": [
     {"editorWrites":"<p>alpha 12/08/2026 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 12/08/2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}

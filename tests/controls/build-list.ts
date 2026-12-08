@@ -67,6 +67,7 @@ const clean = (value: string | null | undefined): string =>
     (value ?? '').replace(/\s+/g, ' ').trim();
 
 /** The template of a single-file component, as a document that can be walked. */
+const VOID_ELEMENTS = new Set(['input', 'br', 'hr', 'img', 'col', 'source', 'wbr', 'area']);
 function template(path: string): Document {
     const source = read(path);
     const start = source.indexOf('<template>');
@@ -78,9 +79,13 @@ function template(path: string): Document {
         // in a fragment, so it becomes a plain element here.
         .replace(/<template\b/g, '<vue-slot')
         .replace(/<\/template>/g, '</vue-slot>')
-        // HTML does not close an unknown element on "/>", nor a textarea, which would
-        // then take the rest of the template as its text.
-        .replace(/<([A-Z]\w*|textarea)((?:[^>"']|"[^"]*"|'[^']*')*)\/>/g, '<$1$2></$1>');
+        // HTML closes on "/>" only the elements that never have content. A component, a
+        // textarea or a button written that way would take what follows as its content.
+        .replace(
+            /<([A-Za-z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)\/>/g,
+            (whole: string, name: string, rest: string) =>
+                VOID_ELEMENTS.has(name) ? whole : `<${name}${rest}></${name}>`,
+        );
     return new JSDOM(`<body>${html}</body>`).window.document;
 }
 
