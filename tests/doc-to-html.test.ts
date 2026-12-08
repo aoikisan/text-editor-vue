@@ -20,7 +20,8 @@ describe('docToHtml, where there is no DOM', () => {
                 '<p>Plain <strong><em>bold italic</em></strong><br>',
                 '<span style="color:rgb(255, 0, 0);font-size:18px">red</span>',
                 '<a href="https://example.com/a?b=1&amp;c=2" target="_blank" rel="noopener noreferrer">a link</a>',
-                '<img src="/images/one.png" alt="One" width="120" height="80"></p>',
+                '<img src="/images/one.png" alt="One" width="120" height="80"',
+                ' style="max-width:100%;height:auto"></p>',
                 '<blockquote><p>Quoted</p></blockquote>',
                 '<pre><code>if (a &lt; b &amp;&amp; c &gt; d) { run(); }</code></pre>',
                 '<ol><li><p>First</p></li></ol>',
@@ -61,7 +62,8 @@ describe('docToHtml, where there is no DOM', () => {
             }),
         );
         expect(html).toBe(
-            '<p><img src="/a.png" alt="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;"></p>',
+            '<p><img src="/a.png" alt="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;"' +
+                ' style="max-width:100%;height:auto"></p>',
         );
         expect(count(html, /<img/g)).toBe(1);
     });
