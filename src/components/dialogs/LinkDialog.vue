@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { reactive, shallowRef } from 'vue';
 import type { LinkValue } from '../../types';
-import { isSafeUrl } from '../../utils/url';
+import { isSafeUrl, withScheme } from '../../utils/url';
 import BaseDialog from './BaseDialog.vue';
 const props = defineProps<{ initial: LinkValue; allowRelative: boolean; canUnlink: boolean }>();
 const emit = defineEmits<{ close: []; save: [value: LinkValue]; unlink: [] }>();
 const form = reactive<LinkValue>({ ...props.initial });
 const error = shallowRef('');
 function save(): void {
-    if (!isSafeUrl(form.url, { allowRelative: props.allowRelative })) {
+    const url = withScheme(form.url);
+    if (!isSafeUrl(url, { allowRelative: props.allowRelative })) {
         error.value = 'Enter a safe HTTP, email, telephone, anchor, or allowed relative URL.';
         return;
     }
-    emit('save', { ...form });
+    emit('save', { ...form, url });
 }
 </script>
 <template>

@@ -65,14 +65,34 @@ The document is a closed set of nodes:
 - Blocks: `paragraph`, `heading`, `quote`, `codeBlock`, `list` (`bulleted`, `numbered`, `checklist`), `table`, `rule`.
 - Inline: `text` with marks (`bold`, `italic`, `underline`, `strike`, `sup`, `sub`, `code`) and an optional `color`, `background` and `size`; `link`; `image`; `break`.
 
+From 1.5.0 the document is version 2: each editor control that sets something on the content has a field. The schema passes a version 1 document unchanged, and `htmlToDoc` writes version 2.
+
+| Node                   | Field                              | Values                                                                                                                                |
+| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`                 | `font`                             | One family name: letters, digits, spaces and hyphens, up to 64 characters.                                                            |
+| `text`                 | `lineHeight`                       | A number from 0.5 to 4, with at most two decimals.                                                                                    |
+| `list`                 | `style`                            | Bulleted: `disc`, `circle`, `square`. Numbered: `decimal`, `lower-alpha`, `upper-alpha`, `lower-roman`, `upper-roman`, `lower-greek`. |
+| `link`                 | `title`                            | Text, up to 300 characters.                                                                                                           |
+| `anchor` (inline)      | `id`                               | Letters, digits, `_` and `-`, up to 64 characters.                                                                                    |
+| `paragraph`, `heading` | `indent`                           | A whole number from 1 to 8.                                                                                                           |
+| `table`                | `width`                            | A number with `px` or `%`.                                                                                                            |
+| `table`                | `border`                           | `style` (`solid`, `dashed`, `dotted`, `double`, `none`), `color`, and `width` in whole pixels up to 20.                               |
+| `table`                | `background`, `align`              | A color, as on text. `left`, `center` or `right`.                                                                                     |
+| `table`                | `padding`                          | The padding of every cell, in whole pixels up to 100.                                                                                 |
+| table cell             | `scope`, `align`, `valign`         | `row` or `col`, on a header cell only. `left`, `center`, `right`. `top`, `middle`, `bottom`.                                          |
+| `video` (inline)       | `src`, `width`, `height`, `poster` | An `https:` or relative address; whole pixels. It is written with `controls` and never with autoplay.                                 |
+| `audio` (inline)       | `src`                              | An `https:` or relative address.                                                                                                      |
+
+`docToHtml` writes an anchor's id, and a link to that anchor inside the same document, with the prefix `doc-`, so an id typed in the editor cannot take the name of something a page's scripts look up. The editor's Increase indent is read as `indent`, not as a `quote`.
+
 The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
 
 What `htmlToDoc` drops, so HTML to document and back is not the same text:
 
-- `class`, `id` and every `style` except text alignment, color, background color, font size, and the weight, slant and decoration that become marks.
-- `video`, `audio`, `iframe`, `script`, `style` and form elements, with what they hold.
+- `class`, `id` (except an anchor's) and every `style` that the fields above do not name.
+- `iframe` (the editor's secure embed included), `script`, `style` and form elements, with what they hold. A `video` or an `audio` whose address is not `https:` or relative.
 - The frame of a mention or a merge tag. Its text is kept.
-- A table's width, borders and caption.
+- A table's caption, and a border or a padding that differs from one side or one cell to the next.
 - An element it does not know. Its text is kept.
 
 A browser can be told to send anything, so `htmlToDoc` in the browser is not the check. The server runs `docSchema` on what arrives before it stores it, and `docToHtml` runs the schema again before it writes.

@@ -3,7 +3,7 @@
  * its ends, before it reads the scheme. The checks must see the value as the browser does,
  * or `java<tab>script:` passes as a relative URL.
  */
-function asBrowserReads(value: string): string {
+export function asBrowserReads(value: string): string {
     const trimmed = value.trim();
     let start = 0;
     let end = trimmed.length;
@@ -24,6 +24,41 @@ export function isSafeUrl(
         );
     if (/^(https?:|mailto:|tel:|blob:|#)/i.test(trimmed)) return true;
     return options.allowRelative && !/^[a-z][a-z\d+.-]*:/i.test(trimmed);
+}
+/** Last labels that name a file, not a host: `page.html` stays a relative address. */
+const FILE_ENDINGS = new Set([
+    'html',
+    'htm',
+    'php',
+    'pdf',
+    'png',
+    'jpg',
+    'jpeg',
+    'gif',
+    'webp',
+    'svg',
+    'txt',
+    'js',
+    'css',
+    'json',
+    'xml',
+]);
+const HOST_PATTERN =
+    /^((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+)([a-z]{2,24})(?::\d{1,5})?(?:[/?#].*)?$/i;
+/**
+ * An address typed with no scheme that reads as a host (`example.com`,
+ * `google.com/maps`) gets `https://`, so it does not become a relative address of the
+ * page that shows it. An address that starts with `/`, `#`, `?` or `.`, one with a
+ * scheme, and a file name such as `page.html` are returned as typed.
+ */
+export function withScheme(value: string): string {
+    const trimmed = value.trim();
+    const match = HOST_PATTERN.exec(trimmed);
+    if (!match) return trimmed;
+    const ending = (match[2] ?? '').toLowerCase();
+    const oneDot = (match[1] ?? '').split('.').length === 2;
+    if (oneDot && FILE_ENDINGS.has(ending)) return trimmed;
+    return `https://${trimmed}`;
 }
 export function normalizeUrl(
     value: string,
