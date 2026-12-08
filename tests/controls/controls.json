@@ -1,0 +1,4425 @@
+{
+  "entries": [
+    {
+      "id": "toolbar.undo",
+      "where": "Toolbar",
+      "label": "Undo",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Undo"
+      }
+    },
+    {
+      "id": "toolbar.redo",
+      "where": "Toolbar",
+      "label": "Redo",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Redo"
+      }
+    },
+    {
+      "id": "toolbar.blocks:p",
+      "where": "Toolbar",
+      "label": "Blocks: Paragraph",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "p"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h1",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 1",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h1"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h2",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 2",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h2"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h3",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 3",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h3"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h4",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 4",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h4"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h5",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 5",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h5"
+      }
+    },
+    {
+      "id": "toolbar.blocks:h6",
+      "where": "Toolbar",
+      "label": "Blocks: Heading 6",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "h6"
+      }
+    },
+    {
+      "id": "toolbar.blocks:pre",
+      "where": "Toolbar",
+      "label": "Blocks: Preformatted",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "pre"
+      }
+    },
+    {
+      "id": "toolbar.blocks:blockquote",
+      "where": "Toolbar",
+      "label": "Blocks: Blockquote",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Blocks",
+        "value": "blockquote"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Arial",
+      "where": "Toolbar",
+      "label": "Font family: Arial",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Arial"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Book Antiqua",
+      "where": "Toolbar",
+      "label": "Font family: Book Antiqua",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Book Antiqua"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Comic Sans MS",
+      "where": "Toolbar",
+      "label": "Font family: Comic Sans MS",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Comic Sans MS"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Courier New",
+      "where": "Toolbar",
+      "label": "Font family: Courier New",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Courier New"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Georgia",
+      "where": "Toolbar",
+      "label": "Font family: Georgia",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Georgia"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Helvetica",
+      "where": "Toolbar",
+      "label": "Font family: Helvetica",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Helvetica"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Impact",
+      "where": "Toolbar",
+      "label": "Font family: Impact",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Impact"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Symbol",
+      "where": "Toolbar",
+      "label": "Font family: Symbol",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Symbol"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Tahoma",
+      "where": "Toolbar",
+      "label": "Font family: Tahoma",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Tahoma"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Terminal",
+      "where": "Toolbar",
+      "label": "Font family: Terminal",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Terminal"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Times New Roman",
+      "where": "Toolbar",
+      "label": "Font family: Times New Roman",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Times New Roman"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Trebuchet MS",
+      "where": "Toolbar",
+      "label": "Font family: Trebuchet MS",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Trebuchet MS"
+      }
+    },
+    {
+      "id": "toolbar.fontfamily:Verdana",
+      "where": "Toolbar",
+      "label": "Font family: Verdana",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font family",
+        "value": "Verdana"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:8pt",
+      "where": "Toolbar",
+      "label": "Font size: 8pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "8pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:10pt",
+      "where": "Toolbar",
+      "label": "Font size: 10pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "10pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:12pt",
+      "where": "Toolbar",
+      "label": "Font size: 12pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "12pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:14pt",
+      "where": "Toolbar",
+      "label": "Font size: 14pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "14pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:18pt",
+      "where": "Toolbar",
+      "label": "Font size: 18pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "18pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:24pt",
+      "where": "Toolbar",
+      "label": "Font size: 24pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "24pt"
+      }
+    },
+    {
+      "id": "toolbar.fontsize:36pt",
+      "where": "Toolbar",
+      "label": "Font size: 36pt",
+      "drive": {
+        "type": "toolbar-select",
+        "label": "Font size",
+        "value": "36pt"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1",
+      "where": "Toolbar",
+      "label": "Line height: 1",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.1",
+      "where": "Toolbar",
+      "label": "Line height: 1.1",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.1"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.2",
+      "where": "Toolbar",
+      "label": "Line height: 1.2",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.2"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.3",
+      "where": "Toolbar",
+      "label": "Line height: 1.3",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.3"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.4",
+      "where": "Toolbar",
+      "label": "Line height: 1.4",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.4"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.5",
+      "where": "Toolbar",
+      "label": "Line height: 1.5",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.5"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:1.75",
+      "where": "Toolbar",
+      "label": "Line height: 1.75",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "1.75"
+      }
+    },
+    {
+      "id": "toolbar.lineheight:2",
+      "where": "Toolbar",
+      "label": "Line height: 2",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Line height",
+        "option": "2"
+      }
+    },
+    {
+      "id": "toolbar.bold",
+      "where": "Toolbar",
+      "label": "Bold",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Bold"
+      }
+    },
+    {
+      "id": "toolbar.italic",
+      "where": "Toolbar",
+      "label": "Italic",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Italic"
+      }
+    },
+    {
+      "id": "toolbar.underline",
+      "where": "Toolbar",
+      "label": "Underline",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Underline"
+      }
+    },
+    {
+      "id": "toolbar.strikethrough",
+      "where": "Toolbar",
+      "label": "Strikethrough",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Strikethrough"
+      }
+    },
+    {
+      "id": "toolbar.superscript",
+      "where": "Toolbar",
+      "label": "Superscript",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Superscript"
+      }
+    },
+    {
+      "id": "toolbar.subscript",
+      "where": "Toolbar",
+      "label": "Subscript",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Subscript"
+      }
+    },
+    {
+      "id": "toolbar.casechange:lowercase",
+      "where": "Toolbar",
+      "label": "Change case: lowercase",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Change case",
+        "option": "lowercase"
+      }
+    },
+    {
+      "id": "toolbar.casechange:uppercase",
+      "where": "Toolbar",
+      "label": "Change case: UPPERCASE",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Change case",
+        "option": "UPPERCASE"
+      }
+    },
+    {
+      "id": "toolbar.casechange:titlecase",
+      "where": "Toolbar",
+      "label": "Change case: Title Case",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Change case",
+        "option": "Title Case"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:remove",
+      "where": "Toolbar",
+      "label": "Text color: remove",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "remove"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#000000",
+      "where": "Toolbar",
+      "label": "Text color: #000000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#434343",
+      "where": "Toolbar",
+      "label": "Text color: #434343",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#434343"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#666666",
+      "where": "Toolbar",
+      "label": "Text color: #666666",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#666666"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#999999",
+      "where": "Toolbar",
+      "label": "Text color: #999999",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#999999"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#b7b7b7",
+      "where": "Toolbar",
+      "label": "Text color: #b7b7b7",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#b7b7b7"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#cccccc",
+      "where": "Toolbar",
+      "label": "Text color: #cccccc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#cccccc"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#d9d9d9",
+      "where": "Toolbar",
+      "label": "Text color: #d9d9d9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#d9d9d9"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#efefef",
+      "where": "Toolbar",
+      "label": "Text color: #efefef",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#efefef"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#f3f3f3",
+      "where": "Toolbar",
+      "label": "Text color: #f3f3f3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#f3f3f3"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ffffff",
+      "where": "Toolbar",
+      "label": "Text color: #ffffff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#980000",
+      "where": "Toolbar",
+      "label": "Text color: #980000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#980000"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ff0000",
+      "where": "Toolbar",
+      "label": "Text color: #ff0000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ff0000"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ff9900",
+      "where": "Toolbar",
+      "label": "Text color: #ff9900",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ff9900"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ffff00",
+      "where": "Toolbar",
+      "label": "Text color: #ffff00",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ffff00"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#00ff00",
+      "where": "Toolbar",
+      "label": "Text color: #00ff00",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#00ff00"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#00ffff",
+      "where": "Toolbar",
+      "label": "Text color: #00ffff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#00ffff"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#4a86e8",
+      "where": "Toolbar",
+      "label": "Text color: #4a86e8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#4a86e8"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#0000ff",
+      "where": "Toolbar",
+      "label": "Text color: #0000ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#0000ff"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#9900ff",
+      "where": "Toolbar",
+      "label": "Text color: #9900ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#9900ff"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ff00ff",
+      "where": "Toolbar",
+      "label": "Text color: #ff00ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ff00ff"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#e6b8af",
+      "where": "Toolbar",
+      "label": "Text color: #e6b8af",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#e6b8af"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#f4cccc",
+      "where": "Toolbar",
+      "label": "Text color: #f4cccc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#f4cccc"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#fce5cd",
+      "where": "Toolbar",
+      "label": "Text color: #fce5cd",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#fce5cd"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#fff2cc",
+      "where": "Toolbar",
+      "label": "Text color: #fff2cc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#fff2cc"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#d9ead3",
+      "where": "Toolbar",
+      "label": "Text color: #d9ead3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#d9ead3"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#d0e0e3",
+      "where": "Toolbar",
+      "label": "Text color: #d0e0e3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#d0e0e3"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#c9daf8",
+      "where": "Toolbar",
+      "label": "Text color: #c9daf8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#c9daf8"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#cfe2f3",
+      "where": "Toolbar",
+      "label": "Text color: #cfe2f3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#cfe2f3"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#d9d2e9",
+      "where": "Toolbar",
+      "label": "Text color: #d9d2e9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#d9d2e9"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ead1dc",
+      "where": "Toolbar",
+      "label": "Text color: #ead1dc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ead1dc"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#dd7e6b",
+      "where": "Toolbar",
+      "label": "Text color: #dd7e6b",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#dd7e6b"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ea9999",
+      "where": "Toolbar",
+      "label": "Text color: #ea9999",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ea9999"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#f9cb9c",
+      "where": "Toolbar",
+      "label": "Text color: #f9cb9c",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#f9cb9c"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#ffe599",
+      "where": "Toolbar",
+      "label": "Text color: #ffe599",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#ffe599"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#b6d7a8",
+      "where": "Toolbar",
+      "label": "Text color: #b6d7a8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#b6d7a8"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#a2c4c9",
+      "where": "Toolbar",
+      "label": "Text color: #a2c4c9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#a2c4c9"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#a4c2f4",
+      "where": "Toolbar",
+      "label": "Text color: #a4c2f4",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#a4c2f4"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#9fc5e8",
+      "where": "Toolbar",
+      "label": "Text color: #9fc5e8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#9fc5e8"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#b4a7d6",
+      "where": "Toolbar",
+      "label": "Text color: #b4a7d6",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#b4a7d6"
+      }
+    },
+    {
+      "id": "toolbar.forecolor:#d5a6bd",
+      "where": "Toolbar",
+      "label": "Text color: #d5a6bd",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Text color",
+        "color": "#d5a6bd"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:remove",
+      "where": "Toolbar",
+      "label": "Background color: remove",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "remove"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#000000",
+      "where": "Toolbar",
+      "label": "Background color: #000000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#434343",
+      "where": "Toolbar",
+      "label": "Background color: #434343",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#434343"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#666666",
+      "where": "Toolbar",
+      "label": "Background color: #666666",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#666666"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#999999",
+      "where": "Toolbar",
+      "label": "Background color: #999999",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#999999"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#b7b7b7",
+      "where": "Toolbar",
+      "label": "Background color: #b7b7b7",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#b7b7b7"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#cccccc",
+      "where": "Toolbar",
+      "label": "Background color: #cccccc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#cccccc"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#d9d9d9",
+      "where": "Toolbar",
+      "label": "Background color: #d9d9d9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#d9d9d9"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#efefef",
+      "where": "Toolbar",
+      "label": "Background color: #efefef",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#efefef"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#f3f3f3",
+      "where": "Toolbar",
+      "label": "Background color: #f3f3f3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#f3f3f3"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ffffff",
+      "where": "Toolbar",
+      "label": "Background color: #ffffff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#980000",
+      "where": "Toolbar",
+      "label": "Background color: #980000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#980000"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ff0000",
+      "where": "Toolbar",
+      "label": "Background color: #ff0000",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ff0000"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ff9900",
+      "where": "Toolbar",
+      "label": "Background color: #ff9900",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ff9900"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ffff00",
+      "where": "Toolbar",
+      "label": "Background color: #ffff00",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ffff00"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#00ff00",
+      "where": "Toolbar",
+      "label": "Background color: #00ff00",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#00ff00"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#00ffff",
+      "where": "Toolbar",
+      "label": "Background color: #00ffff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#00ffff"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#4a86e8",
+      "where": "Toolbar",
+      "label": "Background color: #4a86e8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#4a86e8"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#0000ff",
+      "where": "Toolbar",
+      "label": "Background color: #0000ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#0000ff"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#9900ff",
+      "where": "Toolbar",
+      "label": "Background color: #9900ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#9900ff"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ff00ff",
+      "where": "Toolbar",
+      "label": "Background color: #ff00ff",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ff00ff"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#e6b8af",
+      "where": "Toolbar",
+      "label": "Background color: #e6b8af",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#e6b8af"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#f4cccc",
+      "where": "Toolbar",
+      "label": "Background color: #f4cccc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#f4cccc"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#fce5cd",
+      "where": "Toolbar",
+      "label": "Background color: #fce5cd",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#fce5cd"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#fff2cc",
+      "where": "Toolbar",
+      "label": "Background color: #fff2cc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#fff2cc"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#d9ead3",
+      "where": "Toolbar",
+      "label": "Background color: #d9ead3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#d9ead3"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#d0e0e3",
+      "where": "Toolbar",
+      "label": "Background color: #d0e0e3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#d0e0e3"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#c9daf8",
+      "where": "Toolbar",
+      "label": "Background color: #c9daf8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#c9daf8"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#cfe2f3",
+      "where": "Toolbar",
+      "label": "Background color: #cfe2f3",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#cfe2f3"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#d9d2e9",
+      "where": "Toolbar",
+      "label": "Background color: #d9d2e9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#d9d2e9"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ead1dc",
+      "where": "Toolbar",
+      "label": "Background color: #ead1dc",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ead1dc"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#dd7e6b",
+      "where": "Toolbar",
+      "label": "Background color: #dd7e6b",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#dd7e6b"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ea9999",
+      "where": "Toolbar",
+      "label": "Background color: #ea9999",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ea9999"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#f9cb9c",
+      "where": "Toolbar",
+      "label": "Background color: #f9cb9c",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#f9cb9c"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#ffe599",
+      "where": "Toolbar",
+      "label": "Background color: #ffe599",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#ffe599"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#b6d7a8",
+      "where": "Toolbar",
+      "label": "Background color: #b6d7a8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#b6d7a8"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#a2c4c9",
+      "where": "Toolbar",
+      "label": "Background color: #a2c4c9",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#a2c4c9"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#a4c2f4",
+      "where": "Toolbar",
+      "label": "Background color: #a4c2f4",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#a4c2f4"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#9fc5e8",
+      "where": "Toolbar",
+      "label": "Background color: #9fc5e8",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#9fc5e8"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#b4a7d6",
+      "where": "Toolbar",
+      "label": "Background color: #b4a7d6",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#b4a7d6"
+      }
+    },
+    {
+      "id": "toolbar.backcolor:#d5a6bd",
+      "where": "Toolbar",
+      "label": "Background color: #d5a6bd",
+      "drive": {
+        "type": "toolbar-color",
+        "label": "Background color",
+        "color": "#d5a6bd"
+      }
+    },
+    {
+      "id": "toolbar.alignment:alignleft",
+      "where": "Toolbar",
+      "label": "Alignment: Align left",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Alignment",
+        "option": "Align left"
+      }
+    },
+    {
+      "id": "toolbar.alignment:aligncenter",
+      "where": "Toolbar",
+      "label": "Alignment: Align center",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Alignment",
+        "option": "Align center"
+      }
+    },
+    {
+      "id": "toolbar.alignment:alignright",
+      "where": "Toolbar",
+      "label": "Alignment: Align right",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Alignment",
+        "option": "Align right"
+      }
+    },
+    {
+      "id": "toolbar.alignment:alignjustify",
+      "where": "Toolbar",
+      "label": "Alignment: Justify",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Alignment",
+        "option": "Justify"
+      }
+    },
+    {
+      "id": "toolbar.bullist",
+      "where": "Toolbar",
+      "label": "Bulleted list",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Bulleted list"
+      }
+    },
+    {
+      "id": "toolbar.bullist:default",
+      "where": "Toolbar",
+      "label": "Bulleted list: Default bullets",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Bulleted list",
+        "option": "Default bullets"
+      }
+    },
+    {
+      "id": "toolbar.bullist:circle",
+      "where": "Toolbar",
+      "label": "Bulleted list: Circle bullets",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Bulleted list",
+        "option": "Circle bullets"
+      }
+    },
+    {
+      "id": "toolbar.bullist:disc",
+      "where": "Toolbar",
+      "label": "Bulleted list: Disc bullets",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Bulleted list",
+        "option": "Disc bullets"
+      }
+    },
+    {
+      "id": "toolbar.bullist:square",
+      "where": "Toolbar",
+      "label": "Bulleted list: Square bullets",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Bulleted list",
+        "option": "Square bullets"
+      }
+    },
+    {
+      "id": "toolbar.numlist",
+      "where": "Toolbar",
+      "label": "Numbered list",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Numbered list"
+      }
+    },
+    {
+      "id": "toolbar.numlist:decimal",
+      "where": "Toolbar",
+      "label": "Numbered list: Decimal numbers",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Decimal numbers"
+      }
+    },
+    {
+      "id": "toolbar.numlist:lower-alpha",
+      "where": "Toolbar",
+      "label": "Numbered list: Lower alpha",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Lower alpha"
+      }
+    },
+    {
+      "id": "toolbar.numlist:lower-greek",
+      "where": "Toolbar",
+      "label": "Numbered list: Lower greek",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Lower greek"
+      }
+    },
+    {
+      "id": "toolbar.numlist:lower-roman",
+      "where": "Toolbar",
+      "label": "Numbered list: Lower roman",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Lower roman"
+      }
+    },
+    {
+      "id": "toolbar.numlist:upper-alpha",
+      "where": "Toolbar",
+      "label": "Numbered list: Upper alpha",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Upper alpha"
+      }
+    },
+    {
+      "id": "toolbar.numlist:upper-roman",
+      "where": "Toolbar",
+      "label": "Numbered list: Upper roman",
+      "drive": {
+        "type": "toolbar-dropdown",
+        "label": "Numbered list",
+        "option": "Upper roman"
+      }
+    },
+    {
+      "id": "toolbar.checklist",
+      "where": "Toolbar",
+      "label": "Insert checklist",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Insert checklist"
+      }
+    },
+    {
+      "id": "toolbar.outdent",
+      "where": "Toolbar",
+      "label": "Decrease indent",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Decrease indent"
+      }
+    },
+    {
+      "id": "toolbar.indent",
+      "where": "Toolbar",
+      "label": "Increase indent",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Increase indent"
+      }
+    },
+    {
+      "id": "toolbar.link",
+      "where": "Toolbar",
+      "label": "Insert link",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Insert link"
+      }
+    },
+    {
+      "id": "toolbar.image",
+      "where": "Toolbar",
+      "label": "Insert image",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Insert image"
+      }
+    },
+    {
+      "id": "toolbar.media",
+      "where": "Toolbar",
+      "label": "Insert media",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Insert media"
+      }
+    },
+    {
+      "id": "toolbar.table",
+      "where": "Toolbar",
+      "label": "Insert table",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Insert table"
+      }
+    },
+    {
+      "id": "toolbar.hr",
+      "where": "Toolbar",
+      "label": "Horizontal line",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Horizontal line"
+      }
+    },
+    {
+      "id": "toolbar.removeformat",
+      "where": "Toolbar",
+      "label": "Clear formatting",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Clear formatting"
+      }
+    },
+    {
+      "id": "toolbar.code",
+      "where": "Toolbar",
+      "label": "Source code",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Source code"
+      }
+    },
+    {
+      "id": "toolbar.preview",
+      "where": "Toolbar",
+      "label": "Preview",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Preview"
+      }
+    },
+    {
+      "id": "toolbar.fullscreen",
+      "where": "Toolbar",
+      "label": "Fullscreen",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "Fullscreen"
+      }
+    },
+    {
+      "id": "toolbar.more",
+      "where": "Toolbar",
+      "label": "More",
+      "drive": {
+        "type": "toolbar-button",
+        "label": "More"
+      }
+    },
+    {
+      "where": "File menu",
+      "id": "menu.file.new",
+      "label": "New document",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "File",
+          "New document"
+        ]
+      }
+    },
+    {
+      "where": "File menu",
+      "id": "menu.file.preview",
+      "label": "Preview",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "File",
+          "Preview"
+        ]
+      }
+    },
+    {
+      "where": "File menu",
+      "id": "menu.file.print",
+      "label": "Print",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "File",
+          "Print"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.undo",
+      "label": "Undo",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Undo"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.redo",
+      "label": "Redo",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Redo"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.cut",
+      "label": "Cut",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Cut"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.copy",
+      "label": "Copy",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Copy"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.paste",
+      "label": "Paste",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Paste"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.paste-text",
+      "label": "Paste as plain text",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Paste as plain text"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.select-all",
+      "label": "Select all",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Select all"
+        ]
+      }
+    },
+    {
+      "where": "Edit menu",
+      "id": "menu.edit.find",
+      "label": "Find and replace",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Edit",
+          "Find and replace"
+        ]
+      }
+    },
+    {
+      "where": "View menu",
+      "id": "menu.view.source",
+      "label": "Source code",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "View",
+          "Source code"
+        ]
+      }
+    },
+    {
+      "where": "View menu",
+      "id": "menu.view.view-preview",
+      "label": "Preview",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "View",
+          "Preview"
+        ]
+      }
+    },
+    {
+      "where": "View menu",
+      "id": "menu.view.fullscreen",
+      "label": "Fullscreen",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "View",
+          "Fullscreen"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.image",
+      "label": "Image",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Image"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.link",
+      "label": "Link",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Link"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.media",
+      "label": "Media",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Media"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.table",
+      "label": "Table",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Table"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.checklist",
+      "label": "Checklist",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Checklist"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.character",
+      "label": "Special character",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Special character"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.emoji",
+      "label": "Emoji",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Emoji"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.hr",
+      "label": "Horizontal line",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Horizontal line"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.anchor",
+      "label": "Anchor",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Anchor"
+        ]
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.date-time.0",
+      "label": "Date/time > Current 24-hour time",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Date/time"
+        ],
+        "index": 0
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.date-time.1",
+      "label": "Date/time > ISO date",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Date/time"
+        ],
+        "index": 1
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.date-time.2",
+      "label": "Date/time > Current 12-hour time",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Date/time"
+        ],
+        "index": 2
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.date-time.3",
+      "label": "Date/time > Local numeric date",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Date/time"
+        ],
+        "index": 3
+      }
+    },
+    {
+      "where": "Insert menu",
+      "id": "menu.insert.date-time.4",
+      "label": "Date/time > Long date",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Insert",
+          "Date/time"
+        ],
+        "index": 4
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.bold",
+      "label": "Bold",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Bold"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.italic",
+      "label": "Italic",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Italic"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.underline",
+      "label": "Underline",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Underline"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.strike",
+      "label": "Strikethrough",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Strikethrough"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.sup",
+      "label": "Superscript",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Superscript"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.sub",
+      "label": "Subscript",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Subscript"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.inline-code",
+      "label": "Inline code",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Inline code"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.change-case.case-lowercase",
+      "label": "Change case > lowercase",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Change case",
+          "lowercase"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.change-case.case-uppercase",
+      "label": "Change case > UPPERCASE",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Change case",
+          "UPPERCASE"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.change-case.case-title",
+      "label": "Change case > Title Case",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Change case",
+          "Title Case"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h1",
+      "label": "Formats > Headings > Heading 1",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 1"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h2",
+      "label": "Formats > Headings > Heading 2",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 2"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h3",
+      "label": "Formats > Headings > Heading 3",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 3"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h4",
+      "label": "Formats > Headings > Heading 4",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 4"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h5",
+      "label": "Formats > Headings > Heading 5",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 5"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-headings.block-h6",
+      "label": "Formats > Headings > Heading 6",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Headings",
+          "Heading 6"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.bold",
+      "label": "Formats > Inline > Bold",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Bold"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.italic",
+      "label": "Formats > Inline > Italic",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Italic"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.underline",
+      "label": "Formats > Inline > Underline",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Underline"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.strike",
+      "label": "Formats > Inline > Strikethrough",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Strikethrough"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.sup",
+      "label": "Formats > Inline > Superscript",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Superscript"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.sub",
+      "label": "Formats > Inline > Subscript",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Subscript"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-inline.inline-code",
+      "label": "Formats > Inline > Inline code",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Inline",
+          "Inline code"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-p",
+      "label": "Formats > Blocks > Paragraph",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Paragraph"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h1",
+      "label": "Formats > Blocks > Heading 1",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 1"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h2",
+      "label": "Formats > Blocks > Heading 2",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 2"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h3",
+      "label": "Formats > Blocks > Heading 3",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 3"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h4",
+      "label": "Formats > Blocks > Heading 4",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 4"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h5",
+      "label": "Formats > Blocks > Heading 5",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 5"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-h6",
+      "label": "Formats > Blocks > Heading 6",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Heading 6"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-pre",
+      "label": "Formats > Blocks > Preformatted",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Preformatted"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-blocks.block-blockquote",
+      "label": "Formats > Blocks > Blockquote",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Blocks",
+          "Blockquote"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-align.align-left",
+      "label": "Formats > Alignment > Left",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Alignment",
+          "Left"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-align.align-center",
+      "label": "Formats > Alignment > Center",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Alignment",
+          "Center"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-align.align-right",
+      "label": "Formats > Alignment > Right",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Alignment",
+          "Right"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.formats.format-align.align-justify",
+      "label": "Formats > Alignment > Justify",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Formats",
+          "Alignment",
+          "Justify"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-p",
+      "label": "Blocks > Paragraph",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Paragraph"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h1",
+      "label": "Blocks > Heading 1",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 1"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h2",
+      "label": "Blocks > Heading 2",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 2"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h3",
+      "label": "Blocks > Heading 3",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 3"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h4",
+      "label": "Blocks > Heading 4",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 4"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h5",
+      "label": "Blocks > Heading 5",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 5"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-h6",
+      "label": "Blocks > Heading 6",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Heading 6"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-pre",
+      "label": "Blocks > Preformatted",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Preformatted"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.blocks.block-blockquote",
+      "label": "Blocks > Blockquote",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Blocks",
+          "Blockquote"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.alignment.align-left",
+      "label": "Alignment > Left",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Alignment",
+          "Left"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.alignment.align-center",
+      "label": "Alignment > Center",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Alignment",
+          "Center"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.alignment.align-right",
+      "label": "Alignment > Right",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Alignment",
+          "Right"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.alignment.align-justify",
+      "label": "Alignment > Justify",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Alignment",
+          "Justify"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1",
+      "label": "Line height > 1",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.1",
+      "label": "Line height > 1.1",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.1"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.2",
+      "label": "Line height > 1.2",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.2"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.3",
+      "label": "Line height > 1.3",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.3"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.4",
+      "label": "Line height > 1.4",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.4"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.5",
+      "label": "Line height > 1.5",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.1.75",
+      "label": "Line height > 1.75",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "1.75"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.line-height.2",
+      "label": "Line height > 2",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Line height",
+          "2"
+        ]
+      }
+    },
+    {
+      "where": "Format menu",
+      "id": "menu.format.clear",
+      "label": "Clear formatting",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Format",
+          "Clear formatting"
+        ]
+      }
+    },
+    {
+      "where": "Tools menu",
+      "id": "menu.tools.tools-source",
+      "label": "Source code",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Tools",
+          "Source code"
+        ]
+      }
+    },
+    {
+      "where": "Tools menu",
+      "id": "menu.tools.words",
+      "label": "Word count",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Tools",
+          "Word count"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "id": "menu.table.insert-table",
+      "label": "Insert table",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Insert table"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.table-properties",
+      "label": "Table properties",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Table properties"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.delete-table",
+      "label": "Delete table",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Delete table"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.cell.cell-properties",
+      "label": "Cell > Cell properties",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Cell",
+          "Cell properties"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.cell.merge-cells",
+      "label": "Cell > Merge cells",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Cell",
+          "Merge cells"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.cell.split-cell",
+      "label": "Cell > Split cell",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Cell",
+          "Split cell"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.row.row-before",
+      "label": "Row > Insert row before",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Row",
+          "Insert row before"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.row.row-after",
+      "label": "Row > Insert row after",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Row",
+          "Insert row after"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.row.delete-row",
+      "label": "Row > Delete row",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Row",
+          "Delete row"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.column.column-before",
+      "label": "Column > Insert column before",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Column",
+          "Insert column before"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.column.column-after",
+      "label": "Column > Insert column after",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Column",
+          "Insert column after"
+        ]
+      }
+    },
+    {
+      "where": "Table menu",
+      "table": true,
+      "id": "menu.table.column.delete-column",
+      "label": "Column > Delete column",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Table",
+          "Column",
+          "Delete column"
+        ]
+      }
+    },
+    {
+      "where": "Help menu",
+      "id": "menu.help.shortcuts",
+      "label": "Shortcuts",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Help",
+          "Shortcuts"
+        ]
+      }
+    },
+    {
+      "where": "Help menu",
+      "id": "menu.help.about",
+      "label": "About",
+      "drive": {
+        "type": "menu",
+        "path": [
+          "Help",
+          "About"
+        ]
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.field.url",
+      "label": "URL",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "field": "URL",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.field.text-to-display",
+      "label": "Text to display",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "field": "Text to display",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.field.title",
+      "label": "Title",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "field": "Title",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.option.open-link-in:_self",
+      "label": "Open link in: _self",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "field": "Open link in",
+        "value": "_self"
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.option.open-link-in:_blank",
+      "label": "Open link in: _blank",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "field": "Open link in",
+        "value": "_blank"
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.button.unlink",
+      "label": "Unlink",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "button": "Unlink"
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.button.cancel",
+      "label": "Cancel",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "button": "Cancel"
+      }
+    },
+    {
+      "where": "Link dialog",
+      "id": "link.button.save",
+      "label": "Save",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert link"
+        },
+        "button": "Save"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.option.media-type:video",
+      "label": "Media type: video",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Media type",
+        "value": "video"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.option.media-type:audio",
+      "label": "Media type: audio",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Media type",
+        "value": "audio"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.option.media-type:iframe",
+      "label": "Media type: iframe",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Media type",
+        "value": "iframe"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.field.source-url",
+      "label": "Source URL",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Source URL",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.field.width",
+      "label": "Width",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Width",
+        "input": "number"
+      },
+      "edges": [
+        "no-unit",
+        "other-unit",
+        "empty",
+        "negative",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.field.height",
+      "label": "Height",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Height",
+        "input": "number"
+      },
+      "edges": [
+        "no-unit",
+        "other-unit",
+        "empty",
+        "negative",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.field.poster-image",
+      "label": "Poster image",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "field": "Poster image",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.button.cancel",
+      "label": "Cancel",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "button": "Cancel"
+      }
+    },
+    {
+      "where": "Media dialog",
+      "id": "media.button.save",
+      "label": "Save",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert media"
+        },
+        "button": "Save"
+      }
+    },
+    {
+      "where": "Insert table dialog",
+      "id": "table.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert table"
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Insert table dialog",
+      "id": "table.each.index-in-props-size-props-size",
+      "label": "each of: index in props.size * props.size",
+      "drive": {
+        "type": "each",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert table"
+        },
+        "each": "index in props.size * props.size"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.field.width",
+      "label": "Width",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Width",
+        "input": "text"
+      },
+      "edges": [
+        "no-unit",
+        "other-unit",
+        "empty",
+        "negative",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.field.cell-padding",
+      "label": "Cell padding",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Cell padding",
+        "input": "text"
+      },
+      "edges": [
+        "no-unit",
+        "other-unit",
+        "empty",
+        "negative",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.field.border-width",
+      "label": "Border width",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border width",
+        "input": "text"
+      },
+      "edges": [
+        "no-unit",
+        "other-unit",
+        "empty",
+        "negative",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.field.border-color",
+      "label": "Border color",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border color",
+        "input": "color"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.field.background-color",
+      "label": "Background color",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Background color",
+        "input": "color"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.border-style:solid",
+      "label": "Border style: solid",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border style",
+        "value": "solid"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.border-style:dashed",
+      "label": "Border style: dashed",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border style",
+        "value": "dashed"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.border-style:dotted",
+      "label": "Border style: dotted",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border style",
+        "value": "dotted"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.border-style:double",
+      "label": "Border style: double",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border style",
+        "value": "double"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.border-style:none",
+      "label": "Border style: none",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Border style",
+        "value": "none"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.alignment:left",
+      "label": "Alignment: left",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Alignment",
+        "value": "left"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.alignment:center",
+      "label": "Alignment: center",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Alignment",
+        "value": "center"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.option.alignment:right",
+      "label": "Alignment: right",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "field": "Alignment",
+        "value": "right"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.button.cancel",
+      "label": "Cancel",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "button": "Cancel"
+      }
+    },
+    {
+      "where": "Table properties dialog",
+      "table": true,
+      "id": "table-properties.button.apply",
+      "label": "Apply",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Table properties"
+          ]
+        },
+        "button": "Apply"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.apply-to:cell",
+      "label": "Apply to: cell",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Apply to",
+        "value": "cell"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.apply-to:first-row",
+      "label": "Apply to: first-row",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Apply to",
+        "value": "first-row"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.cell-type:td",
+      "label": "Cell type: td",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Cell type",
+        "value": "td"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.cell-type:th",
+      "label": "Cell type: th",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Cell type",
+        "value": "th"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.scope:none",
+      "label": "Scope: none",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Scope",
+        "value": ""
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.scope:row",
+      "label": "Scope: row",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Scope",
+        "value": "row"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.scope:col",
+      "label": "Scope: col",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Scope",
+        "value": "col"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.horizontal-align:none",
+      "label": "Horizontal align: none",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Horizontal align",
+        "value": ""
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.horizontal-align:left",
+      "label": "Horizontal align: left",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Horizontal align",
+        "value": "left"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.horizontal-align:center",
+      "label": "Horizontal align: center",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Horizontal align",
+        "value": "center"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.horizontal-align:right",
+      "label": "Horizontal align: right",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Horizontal align",
+        "value": "right"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.vertical-align:none",
+      "label": "Vertical align: none",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Vertical align",
+        "value": ""
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.vertical-align:top",
+      "label": "Vertical align: top",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Vertical align",
+        "value": "top"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.vertical-align:middle",
+      "label": "Vertical align: middle",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Vertical align",
+        "value": "middle"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.option.vertical-align:bottom",
+      "label": "Vertical align: bottom",
+      "drive": {
+        "type": "option",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "field": "Vertical align",
+        "value": "bottom"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.button.cancel",
+      "label": "Cancel",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "button": "Cancel"
+      }
+    },
+    {
+      "where": "Cell properties dialog",
+      "table": true,
+      "id": "cell-properties.button.apply",
+      "label": "Apply",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Table",
+            "Cell",
+            "Cell properties"
+          ]
+        },
+        "button": "Apply"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.field.find",
+      "label": "Find",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "field": "Find",
+        "input": "text"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.field.replace-with",
+      "label": "Replace with",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "field": "Replace with",
+        "input": "text"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.field.match-case",
+      "label": "Match case",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "field": "Match case",
+        "input": "checkbox"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.field.whole-word",
+      "label": "Whole word",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "field": "Whole word",
+        "input": "checkbox"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.button.previous",
+      "label": "Previous",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "button": "Previous"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.button.next",
+      "label": "Next",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "button": "Next"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.button.replace",
+      "label": "Replace",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "button": "Replace"
+      }
+    },
+    {
+      "where": "Find and replace dialog",
+      "id": "find-replace.button.replace-all",
+      "label": "Replace all",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Edit",
+            "Find and replace"
+          ]
+        },
+        "button": "Replace all"
+      }
+    },
+    {
+      "where": "Source code dialog",
+      "id": "source.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Source code"
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Source code dialog",
+      "id": "source.field.html-source",
+      "label": "HTML source",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Source code"
+        },
+        "field": "HTML source",
+        "input": "textarea"
+      }
+    },
+    {
+      "where": "Source code dialog",
+      "id": "source.button.cancel-or-close",
+      "label": "Cancel or Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Source code"
+        },
+        "button": "Cancel or Close"
+      }
+    },
+    {
+      "where": "Source code dialog",
+      "id": "source.button.apply",
+      "label": "Apply",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Source code"
+        },
+        "button": "Apply"
+      }
+    },
+    {
+      "where": "Special character dialog",
+      "id": "special-character.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Special character"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Special character dialog",
+      "id": "special-character.each.name-in-categories",
+      "label": "each of: name in categories",
+      "drive": {
+        "type": "each",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Special character"
+          ]
+        },
+        "each": "name in categories"
+      }
+    },
+    {
+      "where": "Special character dialog",
+      "id": "special-character.field.search",
+      "label": "Search",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Special character"
+          ]
+        },
+        "field": "Search",
+        "input": "search"
+      }
+    },
+    {
+      "where": "Special character dialog",
+      "id": "special-character.each.symbol-index-in-symbols",
+      "label": "each of: (symbol, index) in symbols",
+      "drive": {
+        "type": "each",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Special character"
+          ]
+        },
+        "each": "(symbol, index) in symbols"
+      }
+    },
+    {
+      "where": "Special character dialog",
+      "id": "special-character.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Special character"
+          ]
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "Emoji dialog",
+      "id": "emoji.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Emoji"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Emoji dialog",
+      "id": "emoji.each.name-in-emoji-categories",
+      "label": "each of: name in EMOJI_CATEGORIES",
+      "drive": {
+        "type": "each",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Emoji"
+          ]
+        },
+        "each": "name in EMOJI_CATEGORIES"
+      }
+    },
+    {
+      "where": "Emoji dialog",
+      "id": "emoji.field.search",
+      "label": "Search",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Emoji"
+          ]
+        },
+        "field": "Search",
+        "input": "search"
+      }
+    },
+    {
+      "where": "Emoji dialog",
+      "id": "emoji.each.emoji-in-visibleemojis",
+      "label": "each of: emoji in visibleEmojis",
+      "drive": {
+        "type": "each",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Emoji"
+          ]
+        },
+        "each": "emoji in visibleEmojis"
+      }
+    },
+    {
+      "where": "Emoji dialog",
+      "id": "emoji.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Insert",
+            "Emoji"
+          ]
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "Preview dialog",
+      "id": "preview.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Preview"
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Preview dialog",
+      "id": "preview.button.print",
+      "label": "Print",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Preview"
+        },
+        "button": "Print"
+      }
+    },
+    {
+      "where": "Preview dialog",
+      "id": "preview.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Preview"
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "Shortcuts dialog",
+      "id": "shortcuts.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Help",
+            "Shortcuts"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Shortcuts dialog",
+      "id": "shortcuts.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Help",
+            "Shortcuts"
+          ]
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "About dialog",
+      "id": "about.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Help",
+            "About"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "About dialog",
+      "id": "about.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Help",
+            "About"
+          ]
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "Word count dialog",
+      "id": "word-count.button.close-in-the-title-bar",
+      "label": "Close, in the title bar",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Tools",
+            "Word count"
+          ]
+        },
+        "button": "Close, in the title bar"
+      }
+    },
+    {
+      "where": "Word count dialog",
+      "id": "word-count.button.close",
+      "label": "Close",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "menu",
+          "path": [
+            "Tools",
+            "Word count"
+          ]
+        },
+        "button": "Close"
+      }
+    },
+    {
+      "where": "Image panel",
+      "id": "image.field.image-url",
+      "label": "Image URL",
+      "drive": {
+        "type": "field",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert image"
+        },
+        "field": "Image URL",
+        "input": "text"
+      },
+      "edges": [
+        "empty",
+        "over-limit"
+      ]
+    },
+    {
+      "where": "Image panel",
+      "id": "image.button.insert",
+      "label": "Insert",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert image"
+        },
+        "button": "Insert"
+      }
+    },
+    {
+      "where": "Image panel",
+      "id": "image.button.upload-from-url",
+      "label": "Upload from URL",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert image"
+        },
+        "button": "Upload from URL"
+      }
+    },
+    {
+      "where": "Image panel",
+      "id": "image.button.cancel-image-upload",
+      "label": "Cancel image upload",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert image"
+        },
+        "button": "Cancel image upload"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "what": "Templates menu and Templates dialog, mentions, the Merge tag menu",
+      "why": "no site uses them yet; the default configuration gives them no items"
+    },
+    {
+      "what": "Upload from device, the drop zone and the file input of the image panel",
+      "why": "an upload needs a place to send the file"
+    }
+  ]
+}
