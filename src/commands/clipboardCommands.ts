@@ -3,6 +3,32 @@ import type { ClipboardContent, NativeEditorCommand } from '../types';
 
 let editorClipboard: ClipboardContent | null = null;
 
+/** The elements a copied selection is not wrapped in: blocks, not formatting. */
+const BLOCK_TAGS = new Set([
+    'p',
+    'div',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'blockquote',
+    'pre',
+    'ul',
+    'ol',
+    'li',
+    'table',
+    'thead',
+    'tbody',
+    'tfoot',
+    'tr',
+    'td',
+    'th',
+    'figure',
+    'figcaption',
+]);
+
 function selectedContent(root: HTMLElement): ClipboardContent | null {
     const selection = window.getSelection();
     if (!selection?.rangeCount || selection.isCollapsed) return null;
@@ -10,7 +36,33 @@ function selectedContent(root: HTMLElement): ClipboardContent | null {
     if (!root.contains(range.commonAncestorContainer)) return null;
     const container = document.createElement('div');
     container.append(range.cloneContents());
+    // A selection inside a formatted run clones as bare text. The formatting elements
+    // around it, up to its block, are put back around the copy.
+    const common = range.commonAncestorContainer;
+    let ancestor = common instanceof Element ? common : common.parentElement;
+    while (ancestor && ancestor !== root && !BLOCK_TAGS.has(ancestor.tagName.toLowerCase())) {
+        const wrap = ancestor.cloneNode(false);
+        while (container.firstChild) wrap.appendChild(container.firstChild);
+        container.append(wrap);
+        ancestor = ancestor.parentElement;
+    }
     return { html: container.innerHTML, text: selection.toString() };
+}
+
+/**
+ * Answers a copy or cut event of the editor with the selection's own HTML and text.
+ * Left to the browser, the clipboard gets the selection with the computed style of the
+ * page on every run, and a paste then stores that color, background and size.
+ * Gives false, and leaves the event alone, when nothing in the editor is selected.
+ */
+export function copySelectionToEvent(root: HTMLElement, event: ClipboardEvent): boolean {
+    const content = selectedContent(root);
+    if (!content || !event.clipboardData) return false;
+    event.clipboardData.setData('text/html', content.html);
+    event.clipboardData.setData('text/plain', content.text);
+    event.preventDefault();
+    editorClipboard = content;
+    return true;
 }
 
 async function writeSelection(

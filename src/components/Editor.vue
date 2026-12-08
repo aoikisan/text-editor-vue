@@ -10,6 +10,7 @@ import {
 } from 'vue';
 import { executeAsyncEditorCommand, executeEditorCommand } from '../commands/commandRegistry';
 import { handleChecklistKeydown, syncChecklistCheckbox } from '../commands/checklistCommands';
+import { copySelectionToEvent } from '../commands/clipboardCommands';
 import {
     applyCellProperties,
     applyTableProperties,
@@ -387,6 +388,20 @@ function commandShortcut(event: KeyboardEvent): boolean {
     DIALOG_SHORTCUTS.has(command) ? openDialog(command) : restoreAndRun(command);
     return true;
 }
+function handleCopy(event: ClipboardEvent): void {
+    if (editor.root.value) copySelectionToEvent(editor.root.value, event);
+}
+function handleCut(event: ClipboardEvent): void {
+    const root = editor.root.value;
+    if (locked.value || !root) {
+        event.preventDefault();
+        return;
+    }
+    if (!copySelectionToEvent(root, event)) return;
+    // The event was answered here, so the browser takes nothing out by itself.
+    if (!executeNativeCommand('delete')) window.getSelection()?.deleteFromDocument();
+    syncInput();
+}
 function handleKeydown(event: KeyboardEvent): void {
     emit('keydown', event);
     if (
@@ -543,6 +558,8 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 @blur="handleBlur"
                 @input="handleInput"
                 @keydown="handleKeydown"
+                @copy="handleCopy"
+                @cut="handleCut"
                 @paste="handlePaste"
                 @selectionchange="selectionChanged"
             />
