@@ -118,7 +118,7 @@ describe('docSchema, where there is no DOM', () => {
     });
 
     it('refuses a version it does not know', () => {
-        expect(paths({ version: 2, content: [] })).toEqual(['version']);
+        expect(paths({ version: 3, content: [] })).toEqual(['version']);
     });
 
     it('refuses a link inside a link', () => {

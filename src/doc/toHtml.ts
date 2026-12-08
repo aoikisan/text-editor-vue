@@ -6,8 +6,11 @@ import {
     type Inline,
     type LinkContent,
     type Mark,
+    type TableCell,
+    type TableNode,
     type TextNode,
 } from './schema';
+import { ANCHOR_PREFIX, INDENT_STEP, anchorIds } from './walk';
 
 const MARK_TAGS: Record<Mark, string> = {
     bold: 'strong',
@@ -34,23 +37,37 @@ function attribute(name: string, value: string | number): string {
     return ` ${name}="${escapeHtml(String(value))}"`;
 }
 
+/** A style attribute of the declarations that are not empty, or nothing. */
+function styleAttribute(declarations: string[]): string {
+    const style = declarations.filter(Boolean).join(';');
+    return style ? attribute('style', style) : '';
+}
+
+/**
+ * A family name as CSS reads it. A name whose every word starts with a letter is written
+ * bare, so `serif` stays the generic family; any other is quoted.
+ */
+function fontFamily(font: string): string {
+    return /^[A-Za-z][A-Za-z0-9-]*(?: [A-Za-z][A-Za-z0-9-]*)*$/.test(font) ? font : `'${font}'`;
+}
+
 function textToHtml(node: TextNode): string {
     let html = escapeHtml(node.text);
     const marks = node.marks ?? [];
     for (const mark of [...MARK_ORDER].reverse()) {
         if (marks.includes(mark)) html = `<${MARK_TAGS[mark]}>${html}</${MARK_TAGS[mark]}>`;
     }
-    const style = [
+    const style = styleAttribute([
         node.color ? `color:${node.color}` : '',
         node.background ? `background-color:${node.background}` : '',
         node.size ? `font-size:${node.size}` : '',
-    ]
-        .filter(Boolean)
-        .join(';');
-    return style ? `<span${attribute('style', style)}>${html}</span>` : html;
+        node.font ? `font-family:${fontFamily(node.font)}` : '',
+        node.lineHeight ? `line-height:${node.lineHeight}` : '',
+    ]);
+    return style ? `<span${style}>${html}</span>` : html;
 }
 
-function inlineToHtml(node: Inline | LinkContent): string {
+function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string {
     switch (node.type) {
         case 'text':
             return textToHtml(node);
@@ -63,29 +80,89 @@ function inlineToHtml(node: Inline | LinkContent): string {
                 (node.height ? attribute('height', node.height) : '') +
                 '>'
             );
-        case 'link':
+        case 'link': {
+            // A link to an anchor of this document follows the anchor's prefix.
+            const target = node.href.startsWith('#') ? node.href.slice(1) : null;
+            const href =
+                target !== null && anchors.has(target) ? `#${ANCHOR_PREFIX}${target}` : node.href;
             return (
-                `<a${attribute('href', node.href)}` +
+                `<a${attribute('href', href)}` +
+                (node.title ? attribute('title', node.title) : '') +
                 (node.newTab ? ' target="_blank" rel="noopener noreferrer"' : '') +
-                `>${node.content.map(inlineToHtml).join('')}</a>`
+                `>${node.content.map((child) => inlineToHtml(child, anchors)).join('')}</a>`
             );
+        }
+        case 'anchor':
+            return `<a${attribute('id', `${ANCHOR_PREFIX}${node.id}`)}></a>`;
+        case 'video':
+            return (
+                `<video${attribute('src', node.src)}` +
+                (node.width ? attribute('width', node.width) : '') +
+                (node.height ? attribute('height', node.height) : '') +
+                (node.poster ? attribute('poster', node.poster) : '') +
+                ' controls></video>'
+            );
+        case 'audio':
+            return `<audio${attribute('src', node.src)} controls></audio>`;
     }
 }
 
-function alignment(align: string | undefined): string {
-    return align ? attribute('style', `text-align:${align}`) : '';
+function blockStyle(align: string | undefined, indent: number | undefined): string {
+    return styleAttribute([
+        align ? `text-align:${align}` : '',
+        indent ? `margin-left:${indent * INDENT_STEP}px` : '',
+    ]);
 }
 
-function blockToHtml(node: Block): string {
+function tableStyle(node: TableNode): string {
+    const margins =
+        node.align === 'center'
+            ? 'margin-left:auto;margin-right:auto'
+            : node.align === 'right'
+              ? 'margin-left:auto;margin-right:0'
+              : node.align === 'left'
+                ? 'margin-left:0;margin-right:auto'
+                : '';
+    return styleAttribute([
+        node.width ? `width:${node.width}` : '',
+        node.border?.style ? `border-style:${node.border.style}` : '',
+        node.border?.color ? `border-color:${node.border.color}` : '',
+        node.border?.width !== undefined ? `border-width:${node.border.width}px` : '',
+        node.background ? `background-color:${node.background}` : '',
+        margins,
+    ]);
+}
+
+function cellToHtml(cell: TableCell, padding: number | undefined, anchors: Set<string>): string {
+    const tag = cell.header ? 'th' : 'td';
+    return (
+        `<${tag}` +
+        (cell.header && cell.scope ? attribute('scope', cell.scope) : '') +
+        (cell.colspan ? attribute('colspan', cell.colspan) : '') +
+        (cell.rowspan ? attribute('rowspan', cell.rowspan) : '') +
+        styleAttribute([
+            cell.align ? `text-align:${cell.align}` : '',
+            cell.valign ? `vertical-align:${cell.valign}` : '',
+            padding !== undefined ? `padding:${padding}px` : '',
+        ]) +
+        `>${cell.content.map((block) => blockToHtml(block, anchors)).join('')}</${tag}>`
+    );
+}
+
+function blockToHtml(node: Block, anchors: Set<string>): string {
+    const inline = (content: Inline[]): string =>
+        content.map((child) => inlineToHtml(child, anchors)).join('');
+    const blocks = (content: Block[]): string =>
+        content.map((child) => blockToHtml(child, anchors)).join('');
     switch (node.type) {
         case 'paragraph':
-            return `<p${alignment(node.align)}>${node.content.map(inlineToHtml).join('')}</p>`;
+            return `<p${blockStyle(node.align, node.indent)}>${inline(node.content)}</p>`;
         case 'heading':
-            return `<h${node.level}${alignment(node.align)}>${node.content
-                .map(inlineToHtml)
-                .join('')}</h${node.level}>`;
+            return `<h${node.level}${blockStyle(node.align, node.indent)}>${inline(
+                node.content,
+            )}</h${node.level}>`;
         case 'quote':
-            return `<blockquote>${node.content.map(blockToHtml).join('')}</blockquote>`;
+            return `<blockquote>${blocks(node.content)}</blockquote>`;
         case 'codeBlock':
             return `<pre><code>${escapeHtml(node.text)}</code></pre>`;
         case 'rule':
@@ -103,29 +180,22 @@ function blockToHtml(node: Block): string {
                           }>`
                         : '';
                     const mark = checklist ? ' data-erag-checklist-item="true"' : '';
-                    return `<li${mark}>${box}${item.content.map(blockToHtml).join('')}</li>`;
+                    return `<li${mark}>${box}${blocks(item.content)}</li>`;
                 })
                 .join('');
-            return `<${tag}${checklist ? ' data-erag-checklist="true"' : ''}>${items}</${tag}>`;
+            const style = styleAttribute([node.style ? `list-style-type:${node.style}` : '']);
+            return `<${tag}${checklist ? ' data-erag-checklist="true"' : ''}${style}>${items}</${tag}>`;
         }
         case 'table': {
             const rows = node.rows
-                .map((row) => {
-                    const cells = row.cells
-                        .map((cell) => {
-                            const tag = cell.header ? 'th' : 'td';
-                            return (
-                                `<${tag}` +
-                                (cell.colspan ? attribute('colspan', cell.colspan) : '') +
-                                (cell.rowspan ? attribute('rowspan', cell.rowspan) : '') +
-                                `>${cell.content.map(blockToHtml).join('')}</${tag}>`
-                            );
-                        })
-                        .join('');
-                    return `<tr>${cells}</tr>`;
-                })
+                .map(
+                    (row) =>
+                        `<tr>${row.cells
+                            .map((cell) => cellToHtml(cell, node.padding, anchors))
+                            .join('')}</tr>`,
+                )
                 .join('');
-            return `<table><tbody>${rows}</tbody></table>`;
+            return `<table${tableStyle(node)}><tbody>${rows}</tbody></table>`;
         }
     }
 }
@@ -138,5 +208,6 @@ function blockToHtml(node: Block): string {
  */
 export function docToHtml(value: unknown, limits?: Partial<DocLimits>): string {
     const doc = (limits ? createDocSchema(limits) : docSchema).parse(value);
-    return doc.content.map(blockToHtml).join('');
+    const anchors = anchorIds(doc.content);
+    return doc.content.map((block) => blockToHtml(block, anchors)).join('');
 }

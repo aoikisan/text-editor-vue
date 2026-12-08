@@ -1,12 +1,17 @@
 import { z } from 'zod';
-import { isSafeUrl } from '../utils/url';
+import { asBrowserReads, isSafeUrl } from '../utils/url';
 
 /**
  * The JSON form of what the editor holds. A site stores this, not HTML, and builds its
  * HTML from it with `docToHtml`. Every node is one of a closed set of kinds, and an
  * object with a key this file does not name is refused.
+ *
+ * Version 2 adds a field for each editor control that version 1 dropped. The schema
+ * passes both numbers; `htmlToDoc` writes the newest.
  */
-export const DOC_VERSION = 1;
+export const DOC_VERSION = 2;
+export const DOC_VERSIONS = [1, 2] as const;
+export type DocVersion = (typeof DOC_VERSIONS)[number];
 
 export const MARKS = ['bold', 'italic', 'underline', 'strike', 'sup', 'sub', 'code'] as const;
 export type Mark = (typeof MARKS)[number];
@@ -17,6 +22,33 @@ export type Alignment = (typeof ALIGNMENTS)[number];
 export const LIST_KINDS = ['bulleted', 'numbered', 'checklist'] as const;
 export type ListKind = (typeof LIST_KINDS)[number];
 
+/** The marker styles a list may have, by its kind. A checklist has none. */
+export const LIST_STYLES = {
+    bulleted: ['disc', 'circle', 'square'],
+    numbered: [
+        'decimal',
+        'lower-alpha',
+        'upper-alpha',
+        'lower-roman',
+        'upper-roman',
+        'lower-greek',
+    ],
+    checklist: [],
+} as const satisfies Record<ListKind, readonly string[]>;
+export type ListStyle = (typeof LIST_STYLES)['bulleted' | 'numbered'][number];
+
+export const BORDER_STYLES = ['solid', 'dashed', 'dotted', 'double', 'none'] as const;
+export type BorderStyle = (typeof BORDER_STYLES)[number];
+
+export const TABLE_ALIGNMENTS = ['left', 'center', 'right'] as const;
+export type TableAlignment = (typeof TABLE_ALIGNMENTS)[number];
+
+export const VERTICAL_ALIGNMENTS = ['top', 'middle', 'bottom'] as const;
+export type VerticalAlignment = (typeof VERTICAL_ALIGNMENTS)[number];
+
+export const CELL_SCOPES = ['row', 'col'] as const;
+export type CellScope = (typeof CELL_SCOPES)[number];
+
 export interface TextNode {
     type: 'text';
     text: string;
@@ -24,6 +56,8 @@ export interface TextNode {
     color?: string | undefined;
     background?: string | undefined;
     size?: string | undefined;
+    font?: string | undefined;
+    lineHeight?: number | undefined;
 }
 export interface BreakNode {
     type: 'break';
@@ -35,24 +69,43 @@ export interface ImageNode {
     width?: number | undefined;
     height?: number | undefined;
 }
+export interface AnchorNode {
+    type: 'anchor';
+    id: string;
+}
+export interface VideoNode {
+    type: 'video';
+    src: string;
+    width?: number | undefined;
+    height?: number | undefined;
+    poster?: string | undefined;
+}
+export interface AudioNode {
+    type: 'audio';
+    src: string;
+}
 export type LinkContent = TextNode | BreakNode | ImageNode;
 export interface LinkNode {
     type: 'link';
     href: string;
+    title?: string | undefined;
     newTab?: boolean | undefined;
     content: LinkContent[];
 }
-export type Inline = TextNode | BreakNode | ImageNode | LinkNode;
+export type Inline =
+    TextNode | BreakNode | ImageNode | LinkNode | AnchorNode | VideoNode | AudioNode;
 
 export interface ParagraphNode {
     type: 'paragraph';
     align?: Alignment | undefined;
+    indent?: number | undefined;
     content: Inline[];
 }
 export interface HeadingNode {
     type: 'heading';
     level: 1 | 2 | 3 | 4 | 5 | 6;
     align?: Alignment | undefined;
+    indent?: number | undefined;
     content: Inline[];
 }
 export interface QuoteNode {
@@ -70,19 +123,34 @@ export interface ListItem {
 export interface ListNode {
     type: 'list';
     kind: ListKind;
+    style?: ListStyle | undefined;
     items: ListItem[];
 }
 export interface TableCell {
     header?: boolean | undefined;
+    scope?: CellScope | undefined;
     colspan?: number | undefined;
     rowspan?: number | undefined;
+    align?: TableAlignment | undefined;
+    valign?: VerticalAlignment | undefined;
     content: Block[];
 }
 export interface TableRow {
     cells: TableCell[];
 }
+export interface TableBorder {
+    style?: BorderStyle | undefined;
+    color?: string | undefined;
+    width?: number | undefined;
+}
 export interface TableNode {
     type: 'table';
+    width?: string | undefined;
+    align?: TableAlignment | undefined;
+    background?: string | undefined;
+    border?: TableBorder | undefined;
+    /** The padding of every cell, in pixels. The editor sets one value for the table. */
+    padding?: number | undefined;
     rows: TableRow[];
 }
 export interface RuleNode {
@@ -92,7 +160,7 @@ export type Block =
     ParagraphNode | HeadingNode | QuoteNode | CodeBlockNode | ListNode | TableNode | RuleNode;
 
 export interface Doc {
-    version: typeof DOC_VERSION;
+    version: DocVersion;
     content: Block[];
 }
 
@@ -122,10 +190,44 @@ export const COLOR_PATTERN =
 /** A number with a unit, or one of the CSS size keywords. */
 export const SIZE_PATTERN =
     /^(?:\d{1,3}(?:\.\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$/;
+/** One font family name. No quote, comma or semicolon, so it cannot end the style it is written in. */
+export const FONT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$/;
+/** The id of an anchor. */
+export const ANCHOR_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+/** The width of a table: a number with px or %. */
+export const TABLE_WIDTH_PATTERN = /^\d{1,4}(?:\.\d{1,2})?(?:px|%)$/;
 
 export const MAX_DIMENSION = 10000;
 export const MAX_SPAN = 1000;
 export const MAX_ALT_LENGTH = 1000;
+export const MAX_TITLE_LENGTH = 300;
+export const MAX_INDENT = 8;
+export const MIN_LINE_HEIGHT = 0.5;
+export const MAX_LINE_HEIGHT = 4;
+export const MAX_BORDER_WIDTH = 20;
+export const MAX_CELL_PADDING = 100;
+
+/** A line height the document may hold: 0.5 to 4, at most two decimals. */
+export function isLineHeight(value: number): boolean {
+    return (
+        Number.isFinite(value) &&
+        value >= MIN_LINE_HEIGHT &&
+        value <= MAX_LINE_HEIGHT &&
+        Math.abs(value * 100 - Math.round(value * 100)) < 1e-9
+    );
+}
+
+/**
+ * The address of a video, an audio or a poster: `https:` or a relative address. Not
+ * `http:`, not `data:`, not `blob:`, which a stored document cannot use, and not a
+ * fragment.
+ */
+export function isMediaUrl(value: string): boolean {
+    if (!isSafeUrl(value, { allowRelative: true })) return false;
+    const read = asBrowserReads(value);
+    if (/^https:\/\//i.test(read)) return true;
+    return !/^[a-z][a-z\d+.-]*:/i.test(read) && !read.startsWith('#');
+}
 
 /**
  * Counts the raw value without recursion, so a document nested a hundred thousand deep is
@@ -158,6 +260,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
     const dimension = z.int().min(1).max(MAX_DIMENSION);
     const span = z.int().min(1).max(MAX_SPAN);
     const alignment = z.enum(ALIGNMENTS);
+    const indent = z.int().min(1).max(MAX_INDENT);
     const longText = z.string().max(limits.maxTextLength);
 
     const linkAddress = z
@@ -175,6 +278,12 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
                 (/^\s*data:/i.test(value) || value.length <= limits.maxUrlLength),
             { message: 'the address of an image is not one an image may have' },
         );
+    const mediaAddress = z
+        .string()
+        .max(limits.maxUrlLength)
+        .refine((value) => isMediaUrl(value), {
+            message: 'the address of a video or an audio is https or relative',
+        });
 
     const text = z.strictObject({
         type: z.literal('text'),
@@ -189,6 +298,13 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         color: color.optional(),
         background: color.optional(),
         size: size.optional(),
+        font: z.string().regex(FONT_PATTERN).optional(),
+        lineHeight: z
+            .number()
+            .refine((value) => isLineHeight(value), {
+                message: 'a line height is 0.5 to 4, with at most two decimals',
+            })
+            .optional(),
     });
     const lineBreak = z.strictObject({ type: z.literal('break') });
     const image = z.strictObject({
@@ -201,10 +317,31 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
     const link = z.strictObject({
         type: z.literal('link'),
         href: linkAddress,
+        title: z.string().max(MAX_TITLE_LENGTH).optional(),
         newTab: z.boolean().optional(),
         content: z.array(z.discriminatedUnion('type', [text, lineBreak, image])),
     });
-    const inline = z.discriminatedUnion('type', [text, lineBreak, image, link]);
+    const anchor = z.strictObject({
+        type: z.literal('anchor'),
+        id: z.string().regex(ANCHOR_ID_PATTERN),
+    });
+    const video = z.strictObject({
+        type: z.literal('video'),
+        src: mediaAddress,
+        width: dimension.optional(),
+        height: dimension.optional(),
+        poster: mediaAddress.optional(),
+    });
+    const audio = z.strictObject({ type: z.literal('audio'), src: mediaAddress });
+    const inline = z.discriminatedUnion('type', [
+        text,
+        lineBreak,
+        image,
+        link,
+        anchor,
+        video,
+        audio,
+    ]);
 
     const block: z.ZodType<Block> = z.lazy(() =>
         z.discriminatedUnion('type', [paragraph, heading, quote, codeBlock, list, table, rule]),
@@ -214,6 +351,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
     const paragraph = z.strictObject({
         type: z.literal('paragraph'),
         align: alignment.optional(),
+        indent: indent.optional(),
         content: z.array(inline),
     });
     const heading = z.strictObject({
@@ -227,33 +365,59 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
             z.literal(6),
         ]),
         align: alignment.optional(),
+        indent: indent.optional(),
         content: z.array(inline),
     });
     const quote = z.strictObject({ type: z.literal('quote'), content: blocks });
     const codeBlock = z.strictObject({ type: z.literal('codeBlock'), text: longText });
-    const list = z.strictObject({
-        type: z.literal('list'),
-        kind: z.enum(LIST_KINDS),
-        items: z.array(z.strictObject({ checked: z.boolean().optional(), content: blocks })),
-    });
+    const list = z
+        .strictObject({
+            type: z.literal('list'),
+            kind: z.enum(LIST_KINDS),
+            style: z.enum([...LIST_STYLES.bulleted, ...LIST_STYLES.numbered]).optional(),
+            items: z.array(z.strictObject({ checked: z.boolean().optional(), content: blocks })),
+        })
+        .refine(
+            (value) =>
+                value.style === undefined ||
+                (LIST_STYLES[value.kind] as readonly string[]).includes(value.style),
+            { message: 'the style is not one a list of this kind has', path: ['style'] },
+        );
+    const cell = z
+        .strictObject({
+            header: z.boolean().optional(),
+            scope: z.enum(CELL_SCOPES).optional(),
+            colspan: span.optional(),
+            rowspan: span.optional(),
+            align: z.enum(TABLE_ALIGNMENTS).optional(),
+            valign: z.enum(VERTICAL_ALIGNMENTS).optional(),
+            content: blocks,
+        })
+        .refine((value) => value.scope === undefined || value.header === true, {
+            message: 'only a header cell has a scope',
+            path: ['scope'],
+        });
     const table = z.strictObject({
         type: z.literal('table'),
-        rows: z.array(
-            z.strictObject({
-                cells: z.array(
-                    z.strictObject({
-                        header: z.boolean().optional(),
-                        colspan: span.optional(),
-                        rowspan: span.optional(),
-                        content: blocks,
-                    }),
-                ),
-            }),
-        ),
+        width: z.string().regex(TABLE_WIDTH_PATTERN).optional(),
+        align: z.enum(TABLE_ALIGNMENTS).optional(),
+        background: color.optional(),
+        border: z
+            .strictObject({
+                style: z.enum(BORDER_STYLES).optional(),
+                color: color.optional(),
+                width: z.int().min(0).max(MAX_BORDER_WIDTH).optional(),
+            })
+            .optional(),
+        padding: z.int().min(0).max(MAX_CELL_PADDING).optional(),
+        rows: z.array(z.strictObject({ cells: z.array(cell) })),
     });
     const rule = z.strictObject({ type: z.literal('rule') });
 
-    const doc = z.strictObject({ version: z.literal(DOC_VERSION), content: blocks });
+    const doc = z.strictObject({
+        version: z.union([z.literal(1), z.literal(2)]),
+        content: blocks,
+    });
 
     return z
         .unknown()
