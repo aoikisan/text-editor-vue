@@ -31,7 +31,39 @@ export function insertChecklist(root: HTMLElement, executeCommand: NativeEditorC
     return true;
 }
 
+/** The no-break space the editor puts between a checkbox and the text of its item. */
+const SPACER = String.fromCharCode(160);
+
+/**
+ * Backspace at the start of a checklist item joins it to the item before: its content
+ * goes to the end of that item, and the caret stays where the two met. The browser does
+ * nothing there by itself, because the checkbox before the caret cannot be edited.
+ * The first item of a list has no item before it and is left alone.
+ */
+function joinWithPreviousItem(root: HTMLElement, event: KeyboardEvent): boolean {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || !selection.isCollapsed) return false;
+    const item = closestElement(root, 'li');
+    if (!item?.matches(CHECKLIST_ITEM_SELECTOR) || !item.closest(CHECKLIST_SELECTOR)) return false;
+    const before = root.ownerDocument.createRange();
+    before.selectNodeContents(item);
+    const caret = selection.getRangeAt(0);
+    before.setEnd(caret.startContainer, caret.startOffset);
+    if (before.toString().split(SPACER).join('') !== '') return false;
+    const previous = item.previousElementSibling;
+    if (!(previous instanceof HTMLLIElement)) return false;
+
+    event.preventDefault();
+    clearChecklistItem(item);
+    const joint = root.ownerDocument.createTextNode('');
+    previous.append(joint, ...item.childNodes);
+    item.remove();
+    setCaret(joint, 0);
+    return true;
+}
+
 export function handleChecklistKeydown(root: HTMLElement, event: KeyboardEvent): boolean {
+    if (event.key === 'Backspace') return joinWithPreviousItem(root, event);
     if (event.key !== 'Enter' || event.shiftKey) return false;
 
     const item = closestElement(root, 'li');

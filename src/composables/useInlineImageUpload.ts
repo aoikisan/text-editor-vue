@@ -8,6 +8,7 @@ import {
     type Ref,
 } from 'vue';
 import { insertImage } from '../commands/insertCommands';
+import { MAX_URL_LENGTH, overLimitMessage } from '../constants/docLimits';
 import type { ImageValue, ResolvedEditorInit } from '../types';
 import { isDataUrl, isSafeUrl } from '../utils/url';
 import { useEditorUpload } from './useEditorUpload';
@@ -77,6 +78,11 @@ export function useInlineImageUpload(
             })
         ) {
             error.value = 'Enter a safe image URL.';
+            return;
+        }
+        // A data image has a limit of its own in the document; an address has this one.
+        if (!isDataUrl(normalized) && normalized.length > MAX_URL_LENGTH) {
+            error.value = overLimitMessage('The image URL', MAX_URL_LENGTH);
             return;
         }
         await replacePlaceholder({ src: normalized, alt: '', width: '', height: '' });

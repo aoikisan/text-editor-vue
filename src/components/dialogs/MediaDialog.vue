@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive, shallowRef } from 'vue';
+import { MAX_URL_LENGTH, overLimitMessage } from '../../constants/docLimits';
 import type { MediaValue } from '../../types';
 import { isSafeUrl } from '../../utils/url';
 import BaseDialog from './BaseDialog.vue';
@@ -13,14 +14,24 @@ const form = reactive<MediaValue>({
     poster: '',
 });
 const error = shallowRef('');
+/**
+ * What is wrong with an address of the dialog, or nothing. The dialog offers only what
+ * the document keeps: an https or a relative address, not over the document's limit.
+ * An http address plays in the editor and is left out of the document.
+ */
+function addressError(field: string, value: string): string {
+    if (!isSafeUrl(value, { allowRelative: props.allowRelative }))
+        return `${field}: enter a safe media address.`;
+    if (/^http:\/\//i.test(value))
+        return `${field}: enter an HTTPS or a relative address. An http address is not kept in the document.`;
+    if (value.length > MAX_URL_LENGTH) return overLimitMessage(field, MAX_URL_LENGTH);
+    return '';
+}
 function save(): void {
-    if (
-        !isSafeUrl(form.src, { allowRelative: props.allowRelative }) ||
-        (form.type === 'iframe' && !/^https:\/\//i.test(form.src))
-    ) {
-        error.value = 'Enter a safe media URL. Embeds must use HTTPS.';
-        return;
-    }
+    error.value =
+        addressError('Source URL', form.src) ||
+        (form.type === 'video' && form.poster ? addressError('Poster image', form.poster) : '');
+    if (error.value) return;
     emit('save', { ...form });
 }
 </script>
@@ -37,7 +48,6 @@ function save(): void {
                 >
                     <option value="video">Video</option>
                     <option value="audio">Audio</option>
-                    <option value="iframe">Secure embed</option>
                 </select></label
             ><label class="erag-field"
                 ><span class="erag-field__label">Source URL</span

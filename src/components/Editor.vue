@@ -10,7 +10,7 @@ import {
 } from 'vue';
 import { executeAsyncEditorCommand, executeEditorCommand } from '../commands/commandRegistry';
 import { handleChecklistKeydown, syncChecklistCheckbox } from '../commands/checklistCommands';
-import { copySelectionToEvent } from '../commands/clipboardCommands';
+import { copySelectionToEvent, PASTE_BLOCKED_MESSAGE } from '../commands/clipboardCommands';
 import {
     applyCellProperties,
     applyTableProperties,
@@ -25,7 +25,7 @@ import { useEditor } from '../composables/useEditor';
 import { useEditorConfig } from '../composables/useEditorConfig';
 import { useEditorHistory } from '../composables/useEditorHistory';
 import { useEditorInstance } from '../composables/useEditorInstance';
-import { useEditorPaste } from '../composables/useEditorPaste';
+import { clipboardFragment, useEditorPaste } from '../composables/useEditorPaste';
 import { useEditorResize } from '../composables/useEditorResize';
 import { useEditorSelection } from '../composables/useEditorSelection';
 import { useNativeEditorCommand } from '../composables/useNativeEditorCommand';
@@ -85,6 +85,8 @@ const shell = useTemplateRef<HTMLElement>('shell');
 const contentWrap = useTemplateRef<HTMLElement>('contentWrap');
 const dialog = shallowRef<EditorDialogName | null>(null);
 const dialogMode = shallowRef<'forecolor' | 'backcolor' | null>(null);
+/** A message of the editor about something it could not do, such as a blocked paste. */
+const notice = shallowRef('');
 const lastCommitted = shallowRef(props.modelValue);
 const lastPublished = shallowRef(props.modelValue);
 const { toggle: toggleFullscreen } = useFullscreen(shell);
@@ -211,6 +213,7 @@ function syncInput(event?: InputEvent): void {
     imageResize.refresh();
 }
 function handleInput(event: InputEvent): void {
+    notice.value = '';
     syncInput(event);
     mentions.handleInput();
     mergeTags.handleInput();
@@ -222,6 +225,9 @@ function restoreAndRun(id: string, value?: string): void {
         return;
     }
     if (id === 'backcolor' && tableInteractions.applyCellBackground(value ?? 'transparent')) return;
+    // Merge cells in the Table menu joins the selected cells, as the context menu does.
+    // With fewer than two selected it joins the cell with the one to its right, below.
+    if (id === 'mergeCells' && tableInteractions.mergeSelectedCells()) return;
     if (imageResize.executeCommand(id)) return;
     selection.restore();
     if (id === 'imageUpload') {
@@ -257,9 +263,13 @@ function restoreAndRun(id: string, value?: string): void {
         return;
     }
     if (['cut', 'copy', 'paste', 'pasteText'].includes(id)) {
-        void executeAsyncEditorCommand(editor.root.value, id, executeNativeCommand).then(() =>
-            syncInput(),
-        );
+        notice.value = '';
+        void executeAsyncEditorCommand(editor.root.value, id, executeNativeCommand, {
+            clean: (html) => editor.clean(clipboardFragment(html)),
+            onBlocked: () => {
+                notice.value = PASTE_BLOCKED_MESSAGE;
+            },
+        }).then(() => syncInput());
         return;
     }
     if (executeEditorCommand(editor.root.value, id, value, executeNativeCommand)) syncInput();
@@ -339,14 +349,18 @@ function saveSource(value: string): void {
 function saveTableProperties(values: Record<string, string>): void {
     if (editor.root.value) {
         selection.restore();
-        const appliedBackgroundToCells = tableInteractions.applyCellBackground(
-            values.backgroundColor ?? '',
-            false,
-        );
-        applyTableProperties(editor.root.value, {
-            ...values,
-            backgroundColor: appliedBackgroundToCells ? '' : (values.backgroundColor ?? ''),
-        });
+        // The values hold only what was changed in the dialog; a background that was
+        // not touched is written neither on the cells nor on the table.
+        if (values.backgroundColor !== undefined) {
+            const appliedBackgroundToCells = tableInteractions.applyCellBackground(
+                values.backgroundColor,
+                false,
+            );
+            applyTableProperties(editor.root.value, {
+                ...values,
+                backgroundColor: appliedBackgroundToCells ? '' : values.backgroundColor,
+            });
+        } else applyTableProperties(editor.root.value, values);
         syncInput();
     }
     closeDialog();
@@ -372,9 +386,10 @@ function insertTemplate(item: EditorTemplateItem): void {
 }
 function applyDialogColor(color: string): void {
     if (dialogMode.value)
+        // An empty text color takes the color away; it is not written as black.
         restoreAndRun(
             dialogMode.value,
-            color || (dialogMode.value === 'forecolor' ? '#000000' : 'transparent'),
+            color || (dialogMode.value === 'forecolor' ? '' : 'transparent'),
         );
     closeDialog();
 }
@@ -425,8 +440,11 @@ function handleKeydown(event: KeyboardEvent): void {
         event.key === 'Tab' &&
         editor.root.value &&
         navigateTableCell(editor.root.value, event.shiftKey)
-    )
+    ) {
         event.preventDefault();
+        // Tab in the last cell added a row.
+        syncInput();
+    }
 }
 function selectionChanged(): void {
     selection.update();
@@ -537,6 +555,21 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 #end
                 ><slot name="toolbar-end" /></template
         ></EditorToolbar>
+        <p
+            v-if="notice"
+            class="erag-editor__notice"
+            role="alert"
+        >
+            <span class="erag-editor__notice-text">{{ notice }}</span>
+            <button
+                type="button"
+                class="erag-editor__notice-close"
+                aria-label="Dismiss"
+                @click="notice = ''"
+            >
+                x
+            </button>
+        </p>
         <div
             ref="contentWrap"
             class="erag-editor__content-wrap"

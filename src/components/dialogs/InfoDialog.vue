@@ -69,10 +69,12 @@ defineEmits<{ close: [] }>();
                     ['Bold', 'Ctrl/⌘ B'],
                     ['Italic', 'Ctrl/⌘ I'],
                     ['Underline', 'Ctrl/⌘ U'],
+                    ['Strikethrough', 'Ctrl/⌘ Shift X'],
                     ['Undo', 'Ctrl/⌘ Z'],
-                    ['Redo', 'Ctrl/⌘ Shift Z'],
+                    ['Redo', 'Ctrl/⌘ Shift Z or Ctrl/⌘ Y'],
                     ['Link', 'Ctrl/⌘ K'],
                     ['Find', 'Ctrl/⌘ F'],
+                    ['Preview', 'Ctrl/⌘ Shift P'],
                     ['Help', 'Alt 0'],
                 ]"
                 :key="entry[0]"

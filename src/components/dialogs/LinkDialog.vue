@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive, shallowRef } from 'vue';
+import { MAX_TEXT_LENGTH, MAX_URL_LENGTH, overLimitMessage } from '../../constants/docLimits';
 import type { LinkValue } from '../../types';
 import { isSafeUrl, withScheme } from '../../utils/url';
 import BaseDialog from './BaseDialog.vue';
@@ -11,6 +12,14 @@ function save(): void {
     const url = withScheme(form.url);
     if (!isSafeUrl(url, { allowRelative: props.allowRelative })) {
         error.value = 'Enter a safe HTTP, email, telephone, anchor, or allowed relative URL.';
+        return;
+    }
+    if (url.length > MAX_URL_LENGTH) {
+        error.value = overLimitMessage('The URL', MAX_URL_LENGTH);
+        return;
+    }
+    if (form.text.length > MAX_TEXT_LENGTH) {
+        error.value = overLimitMessage('The text to display', MAX_TEXT_LENGTH);
         return;
     }
     emit('save', { ...form, url });

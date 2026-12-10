@@ -3089,20 +3089,6 @@
     },
     {
       "where": "Media dialog",
-      "id": "media.option.media-type:iframe",
-      "label": "Media type: iframe",
-      "drive": {
-        "type": "option",
-        "open": {
-          "type": "toolbar-button",
-          "label": "Insert media"
-        },
-        "field": "Media type",
-        "value": "iframe"
-      }
-    },
-    {
-      "where": "Media dialog",
       "id": "media.field.source-url",
       "label": "Source URL",
       "drive": {

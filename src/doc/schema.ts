@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '../constants/docLimits';
 import { asBrowserReads, isSafeUrl } from '../utils/url';
 
 /**
@@ -190,8 +191,8 @@ export interface DocLimits {
 export const DEFAULT_DOC_LIMITS: DocLimits = {
     maxDepth: 64,
     maxNodes: 20000,
-    maxTextLength: 100000,
-    maxUrlLength: 2048,
+    maxTextLength: MAX_TEXT_LENGTH,
+    maxUrlLength: MAX_URL_LENGTH,
     maxDataImageLength: 2000000,
     allowDataImages: true,
 };
