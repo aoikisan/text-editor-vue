@@ -15,7 +15,7 @@ This package is not sponsored. If you would like to sponsor it, donate to a char
 - 🧭 **Responsive interface** — configurable menubar, adaptive toolbar overflow, nested menus, floating popovers, dialogs, and status bar.
 - 🔗 **Links and anchors** — insert, edit, validate, unlink, target selection, safe URL handling, and anchor insertion.
 - 🖼️ **Image workflow** — file selection, drag-and-drop, pasted images, custom uploads, URL uploads, progress, validation, resizing, alignment, and server-removal callbacks.
-- 🎬 **Media support** — video, audio, sanitized iframe embeds, poster images, width, and height controls.
+- 🎬 **Media support** — video, audio, poster images, width, and height controls.
 - 📊 **Table editing** — grid insertion, row and column controls, merge and split cells, headers, cell properties, alignment, borders, colors, and keyboard navigation.
 - 👥 **Mentions** — static or asynchronous `@mention` suggestions, avatars, descriptions, keyboard navigation, insertion, removal events, and custom slots.
 - 🧩 **Merge tags** — grouped dynamic tags, caret suggestions, sidebar browsing, keyboard navigation, selection events, and consumer-provided values.
