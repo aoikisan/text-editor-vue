@@ -108,8 +108,14 @@ async function select(item: MenuItemDefinition): Promise<void> {
 function outside(event: PointerEvent): void {
     if (!root.value?.contains(event.target as Node)) open.value = null;
 }
+/** Closes the open menu and gives the focus back to the button that opened it. */
+function closeToTrigger(): void {
+    if (open.value === null) return;
+    open.value = null;
+    openTrigger.value?.focus();
+}
 function keydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') open.value = null;
+    if (event.key === 'Escape') closeToTrigger();
 }
 onMounted(() => {
     document.addEventListener('pointerdown', outside);
@@ -161,8 +167,9 @@ onBeforeUnmount(() => {
                 :available-commands="availableCommands"
                 :inside-table="insideTable"
                 :anchor="openTrigger"
+                focus-on-open
                 @select="select"
-                @close="open = null"
+                @close="closeToTrigger"
             />
         </div>
         <div

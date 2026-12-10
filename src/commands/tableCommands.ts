@@ -32,18 +32,23 @@ export function executeTableCommand(root: HTMLElement, id: string): boolean {
         return true;
     }
     if (id === 'mergeCells') return mergeWithNextCell(cell);
-    if (id === 'splitCell' && cell.colSpan > 1) {
+    if (id === 'splitCell') return splitCell(table, cell);
+    if (id === 'cellProperties') {
+        cell.toggleAttribute('data-erag-selected');
+        return true;
+    }
+    return false;
+}
+/** Splits a cell that spans columns into two, and one that spans rows as below. */
+function splitCell(table: HTMLTableElement, cell: HTMLTableCellElement): boolean {
+    if (cell.colSpan > 1) {
         cell.colSpan -= 1;
         const next = document.createElement(cell.tagName.toLowerCase());
         next.innerHTML = '<br>';
         cell.after(next);
         return true;
     }
-    if (id === 'cellProperties') {
-        cell.toggleAttribute('data-erag-selected');
-        return true;
-    }
-    return false;
+    return cell.rowSpan > 1 ? splitRowSpan(table, cell) : false;
 }
 function mergeWithNextCell(cell: HTMLTableCellElement): boolean {
     const next = cell.nextElementSibling;
@@ -55,6 +60,43 @@ function mergeWithNextCell(cell: HTMLTableCellElement): boolean {
     }
     cell.colSpan += next.colSpan;
     next.remove();
+    return true;
+}
+/** The column each cell of the table starts in, with the spans of the cells before it. */
+function columnStarts(table: HTMLTableElement): Map<HTMLTableCellElement, number> {
+    const starts = new Map<HTMLTableCellElement, number>();
+    const taken: boolean[][] = [];
+    [...table.rows].forEach((row, rowIndex) => {
+        let column = 0;
+        for (const cell of [...row.cells]) {
+            while (taken[rowIndex]?.[column]) column += 1;
+            starts.set(cell, column);
+            for (let down = 0; down < cell.rowSpan; down += 1) {
+                const line = (taken[rowIndex + down] ??= []);
+                for (let across = 0; across < cell.colSpan; across += 1)
+                    line[column + across] = true;
+            }
+            column += cell.colSpan;
+        }
+    });
+    return starts;
+}
+/**
+ * Splits a cell that spans rows: it gives up its last row, and a new empty cell of the
+ * same width takes that place in the row below.
+ */
+function splitRowSpan(table: HTMLTableElement, cell: HTMLTableCellElement): boolean {
+    const row = cell.parentElement as HTMLTableRowElement;
+    const target = table.rows.item(row.rowIndex + cell.rowSpan - 1);
+    if (!target) return false;
+    const starts = columnStarts(table);
+    const column = starts.get(cell) ?? 0;
+    const next = document.createElement(cell.tagName.toLowerCase()) as HTMLTableCellElement;
+    next.innerHTML = '<br>';
+    if (cell.colSpan > 1) next.colSpan = cell.colSpan;
+    const after = [...target.cells].find((other) => (starts.get(other) ?? 0) > column);
+    target.insertBefore(next, after ?? null);
+    cell.rowSpan -= 1;
     return true;
 }
 function emptyRow(source: HTMLTableRowElement): HTMLTableRowElement {
@@ -70,18 +112,37 @@ function emptyRow(source: HTMLTableRowElement): HTMLTableRowElement {
 export function applyTableProperties(root: HTMLElement, values: Record<string, string>): boolean {
     const table = closestElement(root, 'table');
     if (!table) return false;
-    table.style.width = values.width || '';
-    table.style.borderWidth = withPixels(values.borderWidth);
-    table.style.borderStyle = values.borderStyle || '';
-    table.style.borderColor = values.borderColor || '';
-    table.style.backgroundColor = values.backgroundColor || '';
-    table.style.marginLeft =
-        values.alignment === 'center' ? 'auto' : values.alignment === 'right' ? 'auto' : '0';
-    table.style.marginRight =
-        values.alignment === 'left' ? 'auto' : values.alignment === 'center' ? 'auto' : '0';
-    const padding = withPixels(values.cellPadding);
-    for (const cell of table.querySelectorAll<HTMLElement>('td,th')) cell.style.padding = padding;
+    // Only a property the values name is written. The dialog names the ones that were
+    // changed in it, so its defaults (a white background, a border color) are not
+    // stored on a table where nobody chose them.
+    if ('width' in values) table.style.width = values.width || '';
+    if ('borderWidth' in values) table.style.borderWidth = withPixels(values.borderWidth);
+    if ('borderStyle' in values) table.style.borderStyle = values.borderStyle || '';
+    if ('borderColor' in values) table.style.borderColor = values.borderColor || '';
+    if ('backgroundColor' in values) table.style.backgroundColor = values.backgroundColor || '';
+    if ('alignment' in values) {
+        table.style.marginLeft =
+            values.alignment === 'center' ? 'auto' : values.alignment === 'right' ? 'auto' : '0';
+        table.style.marginRight =
+            values.alignment === 'left' ? 'auto' : values.alignment === 'center' ? 'auto' : '0';
+    }
+    if ('cellPadding' in values) {
+        const padding = withPixels(values.cellPadding);
+        for (const cell of table.querySelectorAll<HTMLElement>('td,th'))
+            cell.style.padding = padding;
+    }
     return true;
+}
+
+/** The properties of the dialog whose value differs from the one it opened with. */
+export function changedTableProperties(
+    initial: TablePropertiesValue,
+    form: TablePropertiesValue,
+): Record<string, string> {
+    const changed: Record<string, string> = {};
+    for (const key of Object.keys(form) as (keyof TablePropertiesValue)[])
+        if (form[key] !== initial[key]) changed[key] = form[key];
+    return changed;
 }
 
 export function getTableProperties(
@@ -194,8 +255,18 @@ export function navigateTableCell(root: HTMLElement, backwards: boolean): boolea
     if (!cell || !table) return false;
     const cells = [...table.querySelectorAll<HTMLElement>('td,th')];
     const index = cells.indexOf(cell);
-    const next = cells[index + (backwards ? -1 : 1)];
-    if (!next) return false;
+    let next = cells[index + (backwards ? -1 : 1)];
+    // The key stays in the table at both ends: Shift+Tab in the first cell does
+    // nothing, and Tab in the last cell adds a row and goes to its first cell.
+    if (!next && backwards) return true;
+    if (!next) {
+        const lastRow = table.rows.item(table.rows.length - 1);
+        if (!lastRow) return true;
+        const added = emptyRow(lastRow);
+        lastRow.after(added);
+        next = added.cells.item(0) ?? undefined;
+    }
+    if (!next) return true;
     const range = document.createRange();
     range.selectNodeContents(next);
     range.collapse(true);

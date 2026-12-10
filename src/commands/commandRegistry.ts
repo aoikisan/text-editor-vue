@@ -1,4 +1,4 @@
-import { executeClipboardCommand } from './clipboardCommands';
+import { executeClipboardCommand, type ClipboardCommandOptions } from './clipboardCommands';
 import { insertChecklist, isChecklistActive } from './checklistCommands';
 import { executeFormatCommand, queryFormatState } from './formatCommands';
 import { normalizeMovedBlocks, setListStyle, toggleList } from './listCommands';
@@ -52,12 +52,14 @@ export async function executeAsyncEditorCommand(
     root: HTMLElement,
     id: string,
     executeCommand: NativeEditorCommand,
+    options: ClipboardCommandOptions = {},
 ): Promise<boolean> {
     return ['cut', 'copy', 'paste', 'pasteText'].includes(id)
         ? executeClipboardCommand(
               root,
               id as 'cut' | 'copy' | 'paste' | 'pasteText',
               executeCommand,
+              options,
           )
         : false;
 }

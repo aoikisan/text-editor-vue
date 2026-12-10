@@ -41,6 +41,32 @@
     background: var(--erag-editor-surface-muted);
 }
 
+.erag-editor__notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--erag-editor-border-color);
+    background: var(--erag-editor-panel);
+    color: var(--erag-editor-danger-text);
+    font-size: 13px;
+}
+
+.erag-editor__notice-text {
+    flex: 1 1 auto;
+}
+
+.erag-editor__notice-close {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 .erag-editor__content-wrap {
     position: relative;
     flex: 1 1 auto;

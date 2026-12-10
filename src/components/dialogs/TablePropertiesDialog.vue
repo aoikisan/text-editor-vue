@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue';
+import { changedTableProperties } from '../../commands/tableCommands';
 import type { TablePropertiesValue } from '../../types';
 import BaseDialog from './BaseDialog.vue';
 
@@ -82,7 +83,7 @@ const propertyFields = [
             <button
                 type="button"
                 class="erag-button erag-button--primary"
-                @click="emit('save', { ...form })"
+                @click="emit('save', changedTableProperties(props.initial, form))"
             >
                 Apply
             </button>

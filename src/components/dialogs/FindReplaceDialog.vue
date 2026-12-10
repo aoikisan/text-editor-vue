@@ -9,7 +9,11 @@ const replacement = shallowRef('');
 const matchCase = shallowRef(false);
 const wholeWord = shallowRef(false);
 const index = shallowRef(-1);
+// The text of the editor is not reactive. This number is raised after a replace, so
+// the matches are counted again and the dialog does not show the count from before.
+const revision = shallowRef(0);
 const matches = computed(() => {
+    void revision.value;
     if (!find.value) return [];
     const flags = matchCase.value ? 'g' : 'gi';
     const source = wholeWord.value ? `\\b${escapeRegExp(find.value)}\\b` : escapeRegExp(find.value);
@@ -26,6 +30,8 @@ function replace(all: boolean): void {
     const flags = `${matchCase.value ? '' : 'i'}${all ? 'g' : ''}`;
     const source = wholeWord.value ? `\\b${escapeRegExp(find.value)}\\b` : escapeRegExp(find.value);
     replaceTextInElement(props.root, new RegExp(source, flags), replacement.value, all);
+    revision.value += 1;
+    index.value = -1;
     emit('changed');
 }
 function escapeRegExp(value: string): string {

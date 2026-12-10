@@ -132,15 +132,31 @@ async function dragCells(from, to) {
     const rows = content().querySelectorAll('tr');
     const first = must(rows[from[0]]?.cells[from[1]], 'the first cell of the drag');
     const last = must(rows[to[0]]?.cells[to[1]], 'the last cell of the drag');
-    const fire = (target, name) =>
+    // The editor follows a drag over cells by its pointer events, and finds the cell
+    // under the pointer from the point, so each event carries the middle of its cell.
+    const fire = (target, name) => {
+        const box = target.getBoundingClientRect();
         target.dispatchEvent(
-            new MouseEvent(name, { bubbles: true, cancelable: true, view: window, buttons: 1 }),
+            new PointerEvent(name, {
+                bubbles: true,
+                cancelable: true,
+                view: window,
+                button: 0,
+                buttons: name === 'pointerup' ? 0 : 1,
+                clientX: box.left + box.width / 2,
+                clientY: box.top + box.height / 2,
+            }),
         );
-    fire(first, 'mousedown');
-    fire(last, 'mousemove');
-    fire(last, 'mouseover');
+    };
+    fire(first, 'pointerdown');
+    fire(last, 'pointermove');
     await settle();
-    fire(last, 'mouseup');
+    fire(last, 'pointerup');
+    await settle();
+    // A drag that selected nothing would be read as "the control ignores the selection".
+    const shown = all('.erag-table-cell-selection').length;
+    if (first !== last && shown < 2)
+        throw new Error(`The drag from ${from} to ${to} selected ${shown} cell(s), not two or more`);
 }
 async function setup(html, how) {
     const root = content();

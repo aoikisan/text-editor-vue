@@ -80,25 +80,69 @@ async function writeSelection(
     return true;
 }
 
-async function readSystemClipboard(): Promise<string | null> {
-    if (!navigator.clipboard?.readText) return null;
+/** What the menu's Paste needs from the editor around it. */
+export interface ClipboardCommandOptions {
+    /** Makes clipboard HTML safe to insert. Without it, HTML is pasted as its text. */
+    clean?: (html: string) => string;
+    /** Called when nothing could be pasted because the browser gave no clipboard. */
+    onBlocked?: () => void;
+}
+
+/** The message for a Paste of the menu that the browser did not allow. */
+export const PASTE_BLOCKED_MESSAGE =
+    'The browser did not let the editor read the clipboard. Press Ctrl+V (Cmd+V on a Mac) to paste.';
+
+/**
+ * The system clipboard as the page may read it: its HTML when the formatting is wanted
+ * and there is some, and its text. Null when the browser has no such reading or does
+ * not allow it.
+ */
+async function readSystemClipboard(withHtml: boolean): Promise<Partial<ClipboardContent> | null> {
+    const clipboard = navigator.clipboard as Clipboard | undefined;
+    if (!clipboard) return null;
     try {
-        return await navigator.clipboard.readText();
+        if (withHtml && typeof clipboard.read === 'function') {
+            for (const item of await clipboard.read()) {
+                if (item.types.includes('text/html'))
+                    return { html: await (await item.getType('text/html')).text() };
+                if (item.types.includes('text/plain'))
+                    return { text: await (await item.getType('text/plain')).text() };
+            }
+            return null;
+        }
+        if (typeof clipboard.readText !== 'function') return null;
+        return { text: await clipboard.readText() };
     } catch {
         return null;
     }
 }
 
+function textAsHtml(text: string): string {
+    return escapeHtml(text).replaceAll('\n', '<br>');
+}
+
+/**
+ * Paste of the menu. Paste keeps the formatting of what was copied; Paste as plain text
+ * inserts its text only. Where the browser gives no clipboard, what the editor itself
+ * copied last is pasted, and with nothing of its own either the editor is told, so it
+ * can say why nothing happened.
+ */
 async function pasteSelection(
     root: HTMLElement,
     plainText: boolean,
     executeCommand: NativeEditorCommand,
+    options: ClipboardCommandOptions,
 ): Promise<boolean> {
     if (executeCommand('paste')) return true;
-    const systemText = await readSystemClipboard();
-    if (systemText !== null) return insertAtSelection(root, escapeHtml(systemText));
-    if (!editorClipboard) return false;
-    const html = plainText ? escapeHtml(editorClipboard.text) : editorClipboard.html;
+    const system = await readSystemClipboard(!plainText && Boolean(options.clean));
+    if (system?.html !== undefined && options.clean)
+        return insertAtSelection(root, options.clean(system.html));
+    if (system?.text !== undefined) return insertAtSelection(root, textAsHtml(system.text));
+    if (!editorClipboard) {
+        options.onBlocked?.();
+        return false;
+    }
+    const html = plainText ? textAsHtml(editorClipboard.text) : editorClipboard.html;
     return insertAtSelection(root, html);
 }
 
@@ -106,13 +150,14 @@ export async function executeClipboardCommand(
     root: HTMLElement,
     id: 'cut' | 'copy' | 'paste' | 'pasteText',
     executeCommand: NativeEditorCommand,
+    options: ClipboardCommandOptions = {},
 ): Promise<boolean> {
     try {
         if (id === 'copy' || id === 'cut') {
-            return writeSelection(root, id === 'cut', executeCommand);
+            return await writeSelection(root, id === 'cut', executeCommand);
         }
 
-        return pasteSelection(root, id === 'pasteText', executeCommand);
+        return await pasteSelection(root, id === 'pasteText', executeCommand, options);
     } catch {
         return false;
     }

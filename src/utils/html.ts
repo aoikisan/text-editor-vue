@@ -25,13 +25,19 @@ export function getTextCounts(root: HTMLElement): { words: number; characters: n
     const words = (root.innerText ?? text).trim();
     return { words: words ? words.split(/\s+/u).length : 0, characters: text.length };
 }
-export function getDetailedTextCounts(value: string): TextCountStatistics {
+/**
+ * With `trimEnds`, for the whole document, the characters are counted as the status bar
+ * counts them: a break between two blocks is not a character, and the text is trimmed.
+ * The words are still split on those breaks.
+ */
+export function getDetailedTextCounts(value: string, trimEnds = false): TextCountStatistics {
     const text = value.replace(/\u00a0/g, ' ');
     const trimmed = text.trim();
+    const counted = (trimEnds ? trimmed : text).replace(/[\r\n]/g, '');
     return {
         words: trimmed ? trimmed.split(/\s+/u).length : 0,
         charactersWithoutSpaces: text.replace(/\s/gu, '').length,
-        characters: text.length,
+        characters: counted.length,
     };
 }
 export function escapeHtml(value: string): string {

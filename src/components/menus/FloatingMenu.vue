@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef } from 'vue';
+import { computed, nextTick, onMounted, useTemplateRef } from 'vue';
 import { useFloatingPosition, VIEWPORT_PADDING } from '../../composables/useFloatingPosition';
 import { resolveMenuItemIcon } from '../../config/menuIcons';
 import { isReadOnlyAction } from '../../constants/editorCommands';
@@ -15,9 +15,20 @@ const props = defineProps<{
     insideTable: boolean;
     level?: number;
     anchor?: HTMLElement | null;
+    /** The first item takes the focus when the menu opens, so the arrow keys work at once. */
+    focusOnOpen?: boolean;
 }>();
 const emit = defineEmits<{ select: [item: MenuItemDefinition]; close: [] }>();
 const menu = useTemplateRef<HTMLElement>('menu');
+onMounted(async () => {
+    if (!props.focusOnOpen) return;
+    await nextTick();
+    menu.value
+        ?.querySelector<HTMLElement>(
+            ':scope > .erag-menu__entry > .erag-menu__item:not([aria-disabled="true"])',
+        )
+        ?.focus({ preventScroll: true });
+});
 const anchor = computed(() => props.anchor ?? null);
 const floatingStyle =
     (props.level ?? 0) === 0 ? useFloatingPosition(anchor, menu).style : undefined;
@@ -79,6 +90,8 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
         : [];
     const index = buttons.indexOf(target);
     if (event.key === 'Escape') {
+        // The menu bar also hears this key on the document; one close is enough.
+        event.stopPropagation();
         emit('close');
         return;
     }

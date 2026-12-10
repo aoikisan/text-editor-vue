@@ -14,7 +14,10 @@ export function executeFormatCommand(
     if (id === 'fontfamily') return executeWithCss(executeCommand, 'fontName', value ?? 'Arial');
     if (id === 'fontsize') return applyInlineStyle(root, 'fontSize', value ?? '12pt');
     if (id === 'lineheight') return applyInlineStyle(root, 'lineHeight', value ?? '1.5');
-    if (id === 'forecolor') return executeWithCss(executeCommand, 'foreColor', value ?? '#000000');
+    if (id === 'forecolor')
+        return value === ''
+            ? removeTextColor(root, executeCommand)
+            : executeWithCss(executeCommand, 'foreColor', value ?? '#000000');
     if (id === 'backcolor') return executeCommand('hiliteColor', value ?? 'transparent');
     if (id === 'inlineCode') return toggleInlineCode(root);
     if (id === 'changeCase' && isTextCaseMode(value)) return changeSelectionCase(root, value);
@@ -37,6 +40,42 @@ function executeWithCss(
     } finally {
         executeCommand('styleWithCSS', 'false');
     }
+}
+
+/** A color no palette offers. It marks the runs whose color is to be taken away. */
+const NO_COLOR_HEX = '#010203';
+const NO_COLOR_RGB = 'rgb(1, 2, 3)';
+
+/**
+ * Takes the text color off the selection. The browser has no command for that, and
+ * writing black instead stores a color nobody chose. So the selection is first given a
+ * marker color, which also overwrites every color inside it, and each element that
+ * then holds the marker loses its color, and itself when nothing else is left on it.
+ */
+export function removeTextColor(root: HTMLElement, executeCommand: NativeEditorCommand): boolean {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return false;
+    if (!root.contains(selection.getRangeAt(0).commonAncestorContainer)) return false;
+    executeWithCss(executeCommand, 'foreColor', NO_COLOR_HEX);
+    let removed = false;
+    for (const element of root.querySelectorAll<HTMLElement>('[style],font[color]')) {
+        let marked = false;
+        if (element.style.color === NO_COLOR_RGB) {
+            element.style.removeProperty('color');
+            if (!element.style.length) element.removeAttribute('style');
+            marked = true;
+        }
+        if (element.getAttribute('color')?.toLowerCase() === NO_COLOR_HEX) {
+            element.removeAttribute('color');
+            marked = true;
+        }
+        if (!marked) continue;
+        removed = true;
+        const tag = element.tagName.toLowerCase();
+        if ((tag === 'span' || tag === 'font') && !element.attributes.length)
+            element.replaceWith(...element.childNodes);
+    }
+    return removed;
 }
 
 function toggleInlineCode(root: HTMLElement): boolean {

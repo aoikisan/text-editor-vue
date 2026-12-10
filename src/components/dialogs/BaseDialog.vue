@@ -19,7 +19,13 @@ const panel = useTemplateRef<HTMLElement>('panel');
 useScrollLock();
 onMounted(async () => {
     await nextTick();
-    focusableElements(panel.value as HTMLElement)[0]?.focus();
+    // The first field of the dialog takes the focus, so what is typed next goes into
+    // it. A dialog with nothing to fill in gives it to its first button.
+    const body = panel.value?.querySelector<HTMLElement>('.erag-dialog__body');
+    const first =
+        (body ? focusableElements(body)[0] : undefined) ??
+        focusableElements(panel.value as HTMLElement)[0];
+    first?.focus();
 });
 function keydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {

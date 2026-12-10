@@ -173,7 +173,8 @@ function options(item: ToolbarItemDefinition): { label: string; value: string }[
     return props.config.fontSizeFormats;
 }
 function chooseColor(type: string, color: string): void {
-    emit('command', type, color || (type === 'forecolor' ? '#000000' : 'transparent'));
+    // An empty text color takes the color away; it is not written as black.
+    emit('command', type, color || (type === 'forecolor' ? '' : 'transparent'));
     open.value = null;
 }
 onMounted(() => document.addEventListener('pointerdown', outside));
