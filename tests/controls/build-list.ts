@@ -266,7 +266,13 @@ function toolbarEntries(): ControlEntry[] {
                 label: `${label}: ${option.label}`,
                 drive: TOOLBAR_ITEMS[name as keyof typeof TOOLBAR_ITEMS].select
                     ? { type: 'toolbar-select', label, value: option.value }
-                    : { type: 'toolbar-dropdown', label, option: option.label },
+                    : {
+                          type: 'toolbar-dropdown',
+                          // The list styles open from the arrow beside the list button.
+                          label:
+                              name === 'bullist' || name === 'numlist' ? `${label} styles` : label,
+                          option: option.label,
+                      },
             });
     };
     const listStyles = (array: string) =>

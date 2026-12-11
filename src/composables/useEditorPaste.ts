@@ -29,6 +29,12 @@ export function clipboardFragment(html: string): string {
     return start >= 0 && end > start ? html.slice(start + FRAGMENT_START.length, end) : html;
 }
 
+function selectionInside(root: HTMLElement): boolean {
+    const selection = root.ownerDocument.defaultView?.getSelection();
+    if (!selection?.rangeCount) return false;
+    return root.contains(selection.getRangeAt(0).commonAncestorContainer);
+}
+
 export function useEditorPaste(options: EditorPasteOptions) {
     const { upload, cancel } = useEditorUpload(options.config);
 
@@ -67,7 +73,9 @@ export function useEditorPaste(options: EditorPasteOptions) {
         const html = event.clipboardData?.getData('text/html');
         const text = event.clipboardData?.getData('text/plain') ?? '';
         event.preventDefault();
-        options.selection.restore();
+        // The browser's selection is where the caret is now. The saved one is a frame
+        // behind it, so it is put back only when the browser's is not in the editor.
+        if (!selectionInside(root)) options.selection.restore();
         insertAtSelection(
             root,
             html

@@ -412,7 +412,7 @@
     {"editorWrites":"<p style=\"text-align: justify;\">alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","align":"justify","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"kept","holds":["\"align\":\"justify\""]}
   ],
   "toolbar.bullist": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"toolbar popover, more row","verdict":"not content","reason":"Opens the list of list styles."}
+    {"editorWrites":"<ul><li>alpha beta gamma</li></ul>","document":{"version":2,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"list\",\"kind\":\"bulleted\",\"items\""]}
   ],
   "toolbar.bullist:default": [
     {"editorWrites":"<ul><li>alpha beta gamma</li></ul>","document":{"version":2,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"list\",\"kind\":\"bulleted\",\"items\""]}
@@ -427,7 +427,7 @@
     {"editorWrites":"<ul style=\"list-style-type: square;\"><li>alpha beta gamma</li></ul>","document":{"version":2,"content":[{"type":"list","kind":"bulleted","style":"square","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"list\",\"kind\":\"bulleted\",\"style\":\"square\""]}
   ],
   "toolbar.numlist": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"toolbar popover, more row","verdict":"not content","reason":"Opens the list of list styles."}
+    {"editorWrites":"<ol><li>alpha beta gamma</li></ol>","document":{"version":2,"content":[{"type":"list","kind":"numbered","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"list\",\"kind\":\"numbered\",\"items\""]}
   ],
   "toolbar.numlist:decimal": [
     {"editorWrites":"<ol style=\"list-style-type: decimal;\"><li>alpha beta gamma</li></ol>","document":{"version":2,"content":[{"type":"list","kind":"numbered","style":"decimal","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]},"seen":"more row","verdict":"kept","holds":["\"type\":\"list\",\"kind\":\"numbered\",\"style\":\"decimal\""]}
@@ -557,16 +557,16 @@
     {"editorWrites":"<p>alpha </p><hr><p><br></p><p> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"rule"},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["{\"type\":\"rule\"}"]}
   ],
   "menu.insert.anchor": [
-    {"editorWrites":"<p>alpha <a id=\"b34ecc31-0a3f-49c6-8fcf-d78d5dc20d75\" name=\"anchor\"></a> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"b34ecc31-0a3f-49c6-8fcf-d78d5dc20d75"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
+    {"editorWrites":"<p>alpha <a id=\"14816eff-5061-4d53-8e9a-e5bfa8867280\" name=\"anchor\"></a> gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"14816eff-5061-4d53-8e9a-e5bfa8867280"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
   ],
   "menu.insert.date-time.0": [
-    {"editorWrites":"<p>alpha 17:04:50 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 17:04:50 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 17:51:30 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 17:51:30 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.1": [
     {"editorWrites":"<p>alpha 2026-12-10 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2026-12-10 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.2": [
-    {"editorWrites":"<p>alpha 5:04:51 PM gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 5:04:51 PM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 5:51:31 PM gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 5:51:31 PM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.3": [
     {"editorWrites":"<p>alpha 12/10/2026 gamma</p>","document":{"version":2,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 12/10/2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}

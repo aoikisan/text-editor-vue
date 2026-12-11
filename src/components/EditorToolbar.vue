@@ -17,6 +17,7 @@ import ColorPalette from './toolbar/ColorPalette.vue';
 import CaseChangeMenu from './toolbar/CaseChangeMenu.vue';
 import LineHeightMenu from './toolbar/LineHeightMenu.vue';
 import ListMenu from './toolbar/ListMenu.vue';
+import ListStyleArrow from './toolbar/ListStyleArrow.vue';
 import ToolbarButton from './toolbar/ToolbarButton.vue';
 
 const props = defineProps<{
@@ -92,8 +93,6 @@ function activate(item: ToolbarItemDefinition, event: MouseEvent): void {
         togglePopover('lineheight', event);
     } else if (item.name === 'alignment') {
         togglePopover('alignment', event);
-    } else if (item.name === 'bullist' || item.name === 'numlist') {
-        togglePopover(item.name, event);
     } else if (item.command) emit('command', item.command);
     else if (item.dialog) {
         if (item.dialog === 'forecolor' || item.dialog === 'backcolor')
@@ -114,6 +113,9 @@ function chooseLineHeight(value: string): void {
 function chooseAlignment(command: TextAlignmentCommand): void {
     emit('command', command);
     open.value = null;
+}
+function isListCommand(name: string): name is ListCommand {
+    return name === 'bullist' || name === 'numlist';
 }
 function chooseList(command: ListCommand, style: string): void {
     selectedListStyles.value = {
@@ -156,8 +158,6 @@ function isActive(item: ToolbarItemDefinition): boolean {
     if (item.name === 'casechange') return open.value === 'casechange';
     if (item.name === 'lineheight') return open.value === 'lineheight';
     if (item.name === 'alignment') return open.value === 'alignment';
-    if (item.name === 'bullist' || item.name === 'numlist')
-        return open.value === item.name || Boolean(props.activeCommands[item.name]);
     return Boolean(item.command && !isDisabled(item) && props.activeCommands[item.command]);
 }
 function selectValue(item: ToolbarItemDefinition, event: Event): void {
@@ -230,6 +230,13 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside));
                     :disabled="isDisabled(TOOLBAR_ITEMS[name])"
                     @activate="activate"
                 />
+                <ListStyleArrow
+                    v-if="isListCommand(name) && available(TOOLBAR_ITEMS[name])"
+                    :label="TOOLBAR_ITEMS[name].label"
+                    :expanded="open === name"
+                    :disabled="isDisabled(TOOLBAR_ITEMS[name])"
+                    @toggle="togglePopover(name, $event)"
+                />
             </template>
         </div>
         <div
@@ -283,6 +290,13 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside));
                         :available="isAvailable(TOOLBAR_ITEMS[name])"
                         :disabled="isDisabled(TOOLBAR_ITEMS[name])"
                         @activate="activate"
+                    />
+                    <ListStyleArrow
+                        v-if="isListCommand(name)"
+                        :label="TOOLBAR_ITEMS[name].label"
+                        :expanded="open === name"
+                        :disabled="isDisabled(TOOLBAR_ITEMS[name])"
+                        @toggle="togglePopover(name, $event)"
                     />
                 </template>
             </div>

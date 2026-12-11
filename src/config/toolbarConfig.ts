@@ -106,14 +106,12 @@ export const TOOLBAR_ITEMS: Record<EditorToolbarItemName, ToolbarItemDefinition>
         label: 'Bulleted list',
         icon: 'list',
         command: 'bullist',
-        dropdown: true,
     },
     numlist: {
         name: 'numlist',
         label: 'Numbered list',
         icon: 'numbered-list',
         command: 'numlist',
-        dropdown: true,
     },
     checklist: {
         name: 'checklist',

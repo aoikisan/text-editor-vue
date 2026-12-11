@@ -39,6 +39,21 @@ export function toggleList(
 export function normalizeMovedBlocks(root: HTMLElement, executeCommand: NativeEditorCommand): void {
     liftNestedBlocks(closestElement(root, 'li')?.parentElement?.parentElement ?? null);
     const selection = window.getSelection();
+    // In an empty editor Chrome leaves the caret on the root, before the list it made.
+    // It goes into the list's first item, so that formatBlock below does not wrap the
+    // list in a paragraph and the keys typed next go into the item.
+    if (selection?.anchorNode === root && selection.isCollapsed) {
+        const block = root.childNodes[selection.anchorOffset];
+        const item =
+            block instanceof Element && block.matches('ul,ol') ? block.querySelector('li') : null;
+        if (item) {
+            const range = document.createRange();
+            range.selectNodeContents(item);
+            range.collapse(true);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+    }
     const anchor = selection?.anchorNode;
     const element = anchor instanceof Element ? anchor : anchor?.parentElement;
     if (element && root.contains(element) && element.closest(TEXT_BLOCK_SELECTOR) === root) {

@@ -1367,7 +1367,7 @@
       "label": "Bulleted list: Default bullets",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Bulleted list",
+        "label": "Bulleted list styles",
         "option": "Default bullets"
       }
     },
@@ -1377,7 +1377,7 @@
       "label": "Bulleted list: Circle bullets",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Bulleted list",
+        "label": "Bulleted list styles",
         "option": "Circle bullets"
       }
     },
@@ -1387,7 +1387,7 @@
       "label": "Bulleted list: Disc bullets",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Bulleted list",
+        "label": "Bulleted list styles",
         "option": "Disc bullets"
       }
     },
@@ -1397,7 +1397,7 @@
       "label": "Bulleted list: Square bullets",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Bulleted list",
+        "label": "Bulleted list styles",
         "option": "Square bullets"
       }
     },
@@ -1416,7 +1416,7 @@
       "label": "Numbered list: Decimal numbers",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Decimal numbers"
       }
     },
@@ -1426,7 +1426,7 @@
       "label": "Numbered list: Lower alpha",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Lower alpha"
       }
     },
@@ -1436,7 +1436,7 @@
       "label": "Numbered list: Lower greek",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Lower greek"
       }
     },
@@ -1446,7 +1446,7 @@
       "label": "Numbered list: Lower roman",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Lower roman"
       }
     },
@@ -1456,7 +1456,7 @@
       "label": "Numbered list: Upper alpha",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Upper alpha"
       }
     },
@@ -1466,7 +1466,7 @@
       "label": "Numbered list: Upper roman",
       "drive": {
         "type": "toolbar-dropdown",
-        "label": "Numbered list",
+        "label": "Numbered list styles",
         "option": "Upper roman"
       }
     },

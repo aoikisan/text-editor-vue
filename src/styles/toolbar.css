@@ -56,6 +56,10 @@
     width: 44px;
     gap: 1px;
 }
+.erag-toolbar__button--split-arrow {
+    width: 16px;
+    margin-inline-start: -2px;
+}
 .erag-toolbar__button:hover:not(:disabled) {
     background: var(--erag-editor-hover-bg);
 }
