@@ -65,7 +65,7 @@ The document is a closed set of nodes:
 - Blocks: `paragraph`, `heading`, `quote`, `codeBlock`, `list` (`bulleted`, `numbered`, `checklist`), `table`, `rule`.
 - Inline: `text` with marks (`bold`, `italic`, `underline`, `strike`, `sup`, `sub`, `code`) and an optional `color`, `background` and `size`; `link`; `image`; `break`.
 
-From 1.5.0 the document is version 2: each editor control that sets something on the content has a field. The schema passes a version 1 document unchanged, and `htmlToDoc` writes version 2.
+From 1.5.0 the document is version 2: each editor control that sets something on the content has a field. The schema passes a version 1 document and reads it as the current version; `htmlToDoc` writes version 3 (below).
 
 | Node                   | Field                              | Values                                                                                                                                |
 | ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -87,6 +87,34 @@ From 1.5.0 the document is version 2: each editor control that sets something on
 `docToHtml` writes an anchor's id, and a link to that anchor inside the same document, with the prefix `doc-`, so an id typed in the editor cannot take the name of something a page's scripts look up. The editor's Increase indent is read as `indent`, not as a `quote`.
 
 `docToHtml` writes every image with `style="max-width:100%;height:auto"` beside its `width` and `height`. The image then keeps its own ratio on any page: without it, a page that narrows images squashes one that has a `height`, and the shape depends on that page's stylesheet.
+
+### Bulma parts, document version 3
+
+The document is version 3: it adds seven Bulma parts. A version 1 or 2 document still passes and is read as version 3; a version 1 or 2 document that holds a Bulma part is refused. No node stores a class name or markup: each setting is a field with a closed list of values, and `docToHtml` writes the Bulma 1.0.4 classes. The package ships no Bulma CSS; the page that shows the HTML loads it.
+
+| Node                | Fields                                                                                                                                                                |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `box`               | `content`: blocks.                                                                                                                                                    |
+| `notification`      | `color`, `light`, `close`, `content`.                                                                                                                                 |
+| `message`           | `color`, `size`, `close`, an optional `title` (inline), `content`.                                                                                                    |
+| `button` (inline)   | `href`, `newTab`, `color`, `size`, `light`, `outlined`, `rounded`, `content` (text).                                                                                  |
+| `tags`              | `size` (`normal`, `medium`, `large`) and 1 to 50 `items`, each `text` (up to 100 characters), `color`, `light`, `rounded`.                                            |
+| `columns`, `column` | `gap` (0 to 8, or none for Bulma's own), `vcentered`, `centered`, `from` (`mobile`, `tablet`, `desktop`), 1 to 12 `columns`, each with an optional `size` and blocks. |
+| `card`              | An optional `image` (`src`, `alt`), an optional `title`, `content`, and 0 to 3 `footer` links (`href`, `text`, `newTab`).                                             |
+
+A `color` is `default`, `primary`, `link`, `info`, `success`, `warning` or `danger`; a `size` is `small`, `normal`, `medium` or `large`; a column `size` is `narrow`, `one-quarter`, `one-third`, `half`, `two-thirds`, `three-quarters` or `full`. `htmlToDoc` reads Bulma markup back into these nodes and drops the classes it does not know.
+
+Two editor options, both off by default:
+
+```vue
+<Editor
+    v-model="html"
+    :init="{ bulmaParts: ['notification', 'columns', 'card'], quickActions: 'floating' }"
+/>
+```
+
+- `bulmaParts`: `true` for all seven, or a list of part names. The toolbar's "+ Bulma" menu inserts them, and a settings panel beside the content changes the part at the caret: colors, sizes, switches, columns, tags, footer links, the card image, and "Remove part", which keeps the part's text. A panel change is made on the part directly, as the table properties are, and is not on the browser's undo stack.
+- `quickActions`: `'floating'` puts a bar of actions at the title, paragraph, list item or link at the caret; `'static'` puts it between the toolbar and the content and names the element.
 
 The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
 

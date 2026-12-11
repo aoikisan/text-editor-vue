@@ -14,9 +14,7 @@ import {
 } from '../utils/bulmaParts';
 import { selectionElement } from '../utils/selection';
 import type { ResolvedEditorInit } from '../types';
-
-/** The kinds of element quick actions are offered for. */
-export type QuickKind = 'title' | 'paragraph' | 'list' | 'link';
+import type { QuickKind } from '../components/bulma/quickActionList';
 
 export interface QuickTarget {
     kind: QuickKind;
@@ -66,8 +64,8 @@ function placeCaretIn(element: Element): void {
 
 /**
  * The Bulma part and the quick action target at the caret, and the changes the settings
- * panel and the quick actions make. Every change to a part goes through the browser's own
- * insert, so it is one step of undo.
+ * panel and the quick actions make. A change to a part is made on the element directly, as
+ * the table and image properties are; see `replaceElement`.
  */
 export function useBulmaEditing(options: Options) {
     const { root, config, locked } = options;
@@ -97,7 +95,7 @@ export function useBulmaEditing(options: Options) {
         const copy = element.cloneNode(true) as HTMLElement;
         if (!change(copy)) return;
         copy.setAttribute(CURRENT, 'true');
-        replaceElement(element, copy.outerHTML, options.execute);
+        replaceElement(element, copy.outerHTML);
         const again = editorRoot.querySelector<HTMLElement>(`[${CURRENT}]`);
         again?.removeAttribute(CURRENT);
         if (again) placeCaretIn(again.querySelector('p,li,h1,h2,h3,h4,h5,h6,.tag') ?? again);
@@ -126,7 +124,7 @@ export function useBulmaEditing(options: Options) {
         const element = part.value;
         const editorRoot = root.value;
         if (locked.value || !element || !editorRoot?.contains(element)) return;
-        replaceElement(element, unwrappedHtml(element) || '<p><br></p>', options.execute);
+        replaceElement(element, unwrappedHtml(element) || '<p><br></p>');
         options.saveSelection();
         options.changed();
         refresh();

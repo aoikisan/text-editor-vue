@@ -4416,6 +4416,763 @@
         },
         "button": "Cancel image upload"
       }
+    },
+    {
+      "id": "bulma.insert:box",
+      "where": "Bulma menu",
+      "label": "Insert box",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "box"
+      }
+    },
+    {
+      "id": "bulma.insert:notification",
+      "where": "Bulma menu",
+      "label": "Insert notification",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "notification"
+      }
+    },
+    {
+      "id": "bulma.insert:message",
+      "where": "Bulma menu",
+      "label": "Insert message",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "message"
+      }
+    },
+    {
+      "id": "bulma.insert:button",
+      "where": "Bulma menu",
+      "label": "Insert button",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "button"
+      }
+    },
+    {
+      "id": "bulma.insert:tags",
+      "where": "Bulma menu",
+      "label": "Insert tags",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "tags"
+      }
+    },
+    {
+      "id": "bulma.insert:columns",
+      "where": "Bulma menu",
+      "label": "Insert columns",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "columns"
+      }
+    },
+    {
+      "id": "bulma.insert:card",
+      "where": "Bulma menu",
+      "label": "Insert card",
+      "drive": {
+        "type": "bulma-insert",
+        "part": "card"
+      }
+    },
+    {
+      "id": "bulma.panel:color:default",
+      "where": "Bulma settings panel",
+      "label": "color: default",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "default"
+      }
+    },
+    {
+      "id": "bulma.panel:color:primary",
+      "where": "Bulma settings panel",
+      "label": "color: primary",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "primary"
+      }
+    },
+    {
+      "id": "bulma.panel:color:link",
+      "where": "Bulma settings panel",
+      "label": "color: link",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "link"
+      }
+    },
+    {
+      "id": "bulma.panel:color:info",
+      "where": "Bulma settings panel",
+      "label": "color: info",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "info"
+      }
+    },
+    {
+      "id": "bulma.panel:color:success",
+      "where": "Bulma settings panel",
+      "label": "color: success",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "success"
+      }
+    },
+    {
+      "id": "bulma.panel:color:warning",
+      "where": "Bulma settings panel",
+      "label": "color: warning",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "warning"
+      }
+    },
+    {
+      "id": "bulma.panel:color:danger",
+      "where": "Bulma settings panel",
+      "label": "color: danger",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "color",
+        "value": "danger"
+      }
+    },
+    {
+      "id": "bulma.panel:size:small",
+      "where": "Bulma settings panel",
+      "label": "size: small",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "size",
+        "value": "small"
+      }
+    },
+    {
+      "id": "bulma.panel:size:normal",
+      "where": "Bulma settings panel",
+      "label": "size: normal",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "size",
+        "value": "normal"
+      }
+    },
+    {
+      "id": "bulma.panel:size:medium",
+      "where": "Bulma settings panel",
+      "label": "size: medium",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "size",
+        "value": "medium"
+      }
+    },
+    {
+      "id": "bulma.panel:size:large",
+      "where": "Bulma settings panel",
+      "label": "size: large",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "size",
+        "value": "large"
+      }
+    },
+    {
+      "id": "bulma.panel:from:mobile",
+      "where": "Bulma settings panel",
+      "label": "from: mobile",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "from",
+        "value": "mobile"
+      }
+    },
+    {
+      "id": "bulma.panel:from:tablet",
+      "where": "Bulma settings panel",
+      "label": "from: tablet",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "from",
+        "value": "tablet"
+      }
+    },
+    {
+      "id": "bulma.panel:from:desktop",
+      "where": "Bulma settings panel",
+      "label": "from: desktop",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "from",
+        "value": "desktop"
+      }
+    },
+    {
+      "id": "bulma.panel:light",
+      "where": "Bulma settings panel",
+      "label": "light",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "light"
+      }
+    },
+    {
+      "id": "bulma.panel:outlined",
+      "where": "Bulma settings panel",
+      "label": "outlined",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "outlined"
+      }
+    },
+    {
+      "id": "bulma.panel:rounded",
+      "where": "Bulma settings panel",
+      "label": "rounded",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "rounded"
+      }
+    },
+    {
+      "id": "bulma.panel:editAddress",
+      "where": "Bulma settings panel",
+      "label": "editAddress",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "editAddress"
+      }
+    },
+    {
+      "id": "bulma.panel:close",
+      "where": "Bulma settings panel",
+      "label": "close",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "close"
+      }
+    },
+    {
+      "id": "bulma.panel:tagColor",
+      "where": "Bulma settings panel",
+      "label": "tagColor",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "tagColor"
+      }
+    },
+    {
+      "id": "bulma.panel:tagLight",
+      "where": "Bulma settings panel",
+      "label": "tagLight",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "tagLight"
+      }
+    },
+    {
+      "id": "bulma.panel:tagRounded",
+      "where": "Bulma settings panel",
+      "label": "tagRounded",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "tagRounded"
+      }
+    },
+    {
+      "id": "bulma.panel:removeTag",
+      "where": "Bulma settings panel",
+      "label": "removeTag",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "removeTag"
+      }
+    },
+    {
+      "id": "bulma.panel:addTag",
+      "where": "Bulma settings panel",
+      "label": "addTag",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "addTag"
+      }
+    },
+    {
+      "id": "bulma.panel:gap",
+      "where": "Bulma settings panel",
+      "label": "gap",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "gap"
+      }
+    },
+    {
+      "id": "bulma.panel:vcentered",
+      "where": "Bulma settings panel",
+      "label": "vcentered",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "vcentered"
+      }
+    },
+    {
+      "id": "bulma.panel:centered",
+      "where": "Bulma settings panel",
+      "label": "centered",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "centered"
+      }
+    },
+    {
+      "id": "bulma.panel:columnSize",
+      "where": "Bulma settings panel",
+      "label": "columnSize",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "columnSize"
+      }
+    },
+    {
+      "id": "bulma.panel:addColumn",
+      "where": "Bulma settings panel",
+      "label": "addColumn",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "addColumn"
+      }
+    },
+    {
+      "id": "bulma.panel:removeColumn",
+      "where": "Bulma settings panel",
+      "label": "removeColumn",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "removeColumn"
+      }
+    },
+    {
+      "id": "bulma.panel:addImage",
+      "where": "Bulma settings panel",
+      "label": "addImage",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "addImage"
+      }
+    },
+    {
+      "id": "bulma.panel:removeImage",
+      "where": "Bulma settings panel",
+      "label": "removeImage",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "removeImage"
+      }
+    },
+    {
+      "id": "bulma.panel:addFooterLink",
+      "where": "Bulma settings panel",
+      "label": "addFooterLink",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "addFooterLink"
+      }
+    },
+    {
+      "id": "bulma.panel:removeFooterLink",
+      "where": "Bulma settings panel",
+      "label": "removeFooterLink",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "removeFooterLink"
+      }
+    },
+    {
+      "id": "bulma.panel:remove",
+      "where": "Bulma settings panel",
+      "label": "remove",
+      "drive": {
+        "type": "bulma-panel",
+        "control": "remove"
+      }
+    },
+    {
+      "id": "quick.title:formatBlock:h1",
+      "where": "Quick actions",
+      "label": "title: Heading 1",
+      "drive": {
+        "type": "quick",
+        "action": "formatBlock:h1"
+      }
+    },
+    {
+      "id": "quick.title:formatBlock:h2",
+      "where": "Quick actions",
+      "label": "title: Heading 2",
+      "drive": {
+        "type": "quick",
+        "action": "formatBlock:h2"
+      }
+    },
+    {
+      "id": "quick.title:formatBlock:h3",
+      "where": "Quick actions",
+      "label": "title: Heading 3",
+      "drive": {
+        "type": "quick",
+        "action": "formatBlock:h3"
+      }
+    },
+    {
+      "id": "quick.title:bold",
+      "where": "Quick actions",
+      "label": "title: Bold",
+      "drive": {
+        "type": "quick",
+        "action": "bold"
+      }
+    },
+    {
+      "id": "quick.title:alignleft",
+      "where": "Quick actions",
+      "label": "title: Align left",
+      "drive": {
+        "type": "quick",
+        "action": "alignleft"
+      }
+    },
+    {
+      "id": "quick.title:aligncenter",
+      "where": "Quick actions",
+      "label": "title: Align center",
+      "drive": {
+        "type": "quick",
+        "action": "aligncenter"
+      }
+    },
+    {
+      "id": "quick.title:forecolor",
+      "where": "Quick actions",
+      "label": "title: Text color",
+      "drive": {
+        "type": "quick",
+        "action": "forecolor"
+      }
+    },
+    {
+      "id": "quick.title:link",
+      "where": "Quick actions",
+      "label": "title: Add link",
+      "drive": {
+        "type": "quick",
+        "action": "link"
+      }
+    },
+    {
+      "id": "quick.paragraph:bold",
+      "where": "Quick actions",
+      "label": "paragraph: Bold",
+      "drive": {
+        "type": "quick",
+        "action": "bold"
+      }
+    },
+    {
+      "id": "quick.paragraph:italic",
+      "where": "Quick actions",
+      "label": "paragraph: Italic",
+      "drive": {
+        "type": "quick",
+        "action": "italic"
+      }
+    },
+    {
+      "id": "quick.paragraph:underline",
+      "where": "Quick actions",
+      "label": "paragraph: Underline",
+      "drive": {
+        "type": "quick",
+        "action": "underline"
+      }
+    },
+    {
+      "id": "quick.paragraph:alignleft",
+      "where": "Quick actions",
+      "label": "paragraph: Align left",
+      "drive": {
+        "type": "quick",
+        "action": "alignleft"
+      }
+    },
+    {
+      "id": "quick.paragraph:aligncenter",
+      "where": "Quick actions",
+      "label": "paragraph: Align center",
+      "drive": {
+        "type": "quick",
+        "action": "aligncenter"
+      }
+    },
+    {
+      "id": "quick.paragraph:link",
+      "where": "Quick actions",
+      "label": "paragraph: Add link",
+      "drive": {
+        "type": "quick",
+        "action": "link"
+      }
+    },
+    {
+      "id": "quick.list:bullist",
+      "where": "Quick actions",
+      "label": "list: Bulleted list",
+      "drive": {
+        "type": "quick",
+        "action": "bullist"
+      }
+    },
+    {
+      "id": "quick.list:numlist",
+      "where": "Quick actions",
+      "label": "list: Numbered list",
+      "drive": {
+        "type": "quick",
+        "action": "numlist"
+      }
+    },
+    {
+      "id": "quick.list:outdent",
+      "where": "Quick actions",
+      "label": "list: Decrease indent",
+      "drive": {
+        "type": "quick",
+        "action": "outdent"
+      }
+    },
+    {
+      "id": "quick.list:indent",
+      "where": "Quick actions",
+      "label": "list: Increase indent",
+      "drive": {
+        "type": "quick",
+        "action": "indent"
+      }
+    },
+    {
+      "id": "quick.list:bold",
+      "where": "Quick actions",
+      "label": "list: Bold",
+      "drive": {
+        "type": "quick",
+        "action": "bold"
+      }
+    },
+    {
+      "id": "quick.list:italic",
+      "where": "Quick actions",
+      "label": "list: Italic",
+      "drive": {
+        "type": "quick",
+        "action": "italic"
+      }
+    },
+    {
+      "id": "quick.link:editAddress",
+      "where": "Quick actions",
+      "label": "link: Edit address",
+      "drive": {
+        "type": "quick",
+        "action": "editAddress"
+      }
+    },
+    {
+      "id": "quick.link:open",
+      "where": "Quick actions",
+      "label": "link: Open link",
+      "drive": {
+        "type": "quick",
+        "action": "open"
+      }
+    },
+    {
+      "id": "quick.link:newTab",
+      "where": "Quick actions",
+      "label": "link: Open in a new tab",
+      "drive": {
+        "type": "quick",
+        "action": "newTab"
+      }
+    },
+    {
+      "id": "quick.link:button",
+      "where": "Quick actions",
+      "label": "link: Make a Bulma button",
+      "drive": {
+        "type": "quick",
+        "action": "button"
+      }
+    },
+    {
+      "id": "quick.link:unlink",
+      "where": "Quick actions",
+      "label": "link: Remove link",
+      "drive": {
+        "type": "quick",
+        "action": "unlink"
+      }
+    },
+    {
+      "id": "quick.paragraph:turnInto:h1",
+      "where": "Quick actions",
+      "label": "paragraph: Turn into Heading 1",
+      "drive": {
+        "type": "quick-select",
+        "field": "turnInto",
+        "value": "h1"
+      }
+    },
+    {
+      "id": "quick.paragraph:turnInto:h2",
+      "where": "Quick actions",
+      "label": "paragraph: Turn into Heading 2",
+      "drive": {
+        "type": "quick-select",
+        "field": "turnInto",
+        "value": "h2"
+      }
+    },
+    {
+      "id": "quick.paragraph:turnInto:h3",
+      "where": "Quick actions",
+      "label": "paragraph: Turn into Heading 3",
+      "drive": {
+        "type": "quick-select",
+        "field": "turnInto",
+        "value": "h3"
+      }
+    },
+    {
+      "id": "quick.paragraph:turnInto:bullist",
+      "where": "Quick actions",
+      "label": "paragraph: Turn into Bulleted list",
+      "drive": {
+        "type": "quick-select",
+        "field": "turnInto",
+        "value": "bullist"
+      }
+    },
+    {
+      "id": "quick.paragraph:turnInto:numlist",
+      "where": "Quick actions",
+      "label": "paragraph: Turn into Numbered list",
+      "drive": {
+        "type": "quick-select",
+        "field": "turnInto",
+        "value": "numlist"
+      }
+    },
+    {
+      "id": "quick.list:marker:disc",
+      "where": "Quick actions",
+      "label": "list: Marker disc",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "disc"
+      }
+    },
+    {
+      "id": "quick.list:marker:circle",
+      "where": "Quick actions",
+      "label": "list: Marker circle",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "circle"
+      }
+    },
+    {
+      "id": "quick.list:marker:square",
+      "where": "Quick actions",
+      "label": "list: Marker square",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "square"
+      }
+    },
+    {
+      "id": "quick.list:marker:decimal",
+      "where": "Quick actions",
+      "label": "list: Marker decimal",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "decimal"
+      }
+    },
+    {
+      "id": "quick.list:marker:lower-alpha",
+      "where": "Quick actions",
+      "label": "list: Marker lower-alpha",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "lower-alpha"
+      }
+    },
+    {
+      "id": "quick.list:marker:upper-alpha",
+      "where": "Quick actions",
+      "label": "list: Marker upper-alpha",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "upper-alpha"
+      }
+    },
+    {
+      "id": "quick.list:marker:lower-roman",
+      "where": "Quick actions",
+      "label": "list: Marker lower-roman",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "lower-roman"
+      }
+    },
+    {
+      "id": "quick.list:marker:upper-roman",
+      "where": "Quick actions",
+      "label": "list: Marker upper-roman",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "upper-roman"
+      }
+    },
+    {
+      "id": "quick.list:marker:lower-greek",
+      "where": "Quick actions",
+      "label": "list: Marker lower-greek",
+      "drive": {
+        "type": "quick-select",
+        "field": "marker",
+        "value": "lower-greek"
+      }
     }
   ],
   "excluded": [

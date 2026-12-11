@@ -485,10 +485,10 @@
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"dialog \"Preview\", more row","verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed."}
   ],
   "toolbar.fullscreen": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"fullscreen","verdict":"not content","reason":"Shows the editor over the whole window."}
+    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row, fullscreen","verdict":"not content","reason":"Shows the editor over the whole window."}
   ],
   "toolbar.more": [
-    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"more row","verdict":"not content","reason":"Shows the row of controls the toolbar has no room for."}
+    {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Shows the row of controls the toolbar has no room for."}
   ],
   "menu.file.new": [
     {"editorWrites":"","document":{"version":3,"content":[]},"verdict":"kept","holds":["\"content\":[]"],"lacks":["\"text\":\"alpha beta gamma\""]}
@@ -557,22 +557,22 @@
     {"editorWrites":"<p>alpha </p><hr><p><br></p><p> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"rule"},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["{\"type\":\"rule\"}"]}
   ],
   "menu.insert.anchor": [
-    {"editorWrites":"<p>alpha <a id=\"14816eff-5061-4d53-8e9a-e5bfa8867280\" name=\"anchor\"></a> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"14816eff-5061-4d53-8e9a-e5bfa8867280"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
+    {"editorWrites":"<p>alpha <a id=\"2e48ec4c-a01a-4d7f-bb84-d8b4ee8e3cab\" name=\"anchor\"></a> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"anchor","id":"2e48ec4c-a01a-4d7f-bb84-d8b4ee8e3cab"},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"type\":\"anchor\""]}
   ],
   "menu.insert.date-time.0": [
-    {"editorWrites":"<p>alpha 17:51:30 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 17:51:30 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 02:39:19 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 02:39:19 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.1": [
-    {"editorWrites":"<p>alpha 2026-12-10 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2026-12-10 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 2026-12-11 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2026-12-11 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.2": [
-    {"editorWrites":"<p>alpha 5:51:31 PM gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 5:51:31 PM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 2:39:19 AM gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 2:39:19 AM gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.3": [
-    {"editorWrites":"<p>alpha 12/10/2026 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 12/10/2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha 12/11/2026 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha 12/11/2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.insert.date-time.4": [
-    {"editorWrites":"<p>alpha December 10, 2026 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha December 10, 2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
+    {"editorWrites":"<p>alpha December 11, 2026 gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha December 11, 2026 gamma"}]}]},"verdict":"kept","holds":["\"text\":\"alpha "],"lacks":["\"text\":\"alpha beta gamma\""],"reason":"The date or time of the run replaces the selected word, so the text differs from run to run."}
   ],
   "menu.format.bold": [
     {"editorWrites":"<p>alpha <b>beta</b> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["bold"]},{"type":"text","text":" gamma"}]}]},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"]}
@@ -1115,5 +1115,248 @@
   ],
   "image.button.cancel-image-upload": [
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Closes the dialog or the panel; nothing is written."}
+  ],
+  "bulma.insert:box": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"box\""],"editorWrites":"<p>alpha </p><div class=\"box\"><p>A box.</p></div><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"box","content":[{"type":"paragraph","content":[{"type":"text","text":"A box."}]}]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:notification": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\""],"editorWrites":"<p>alpha </p><div class=\"notification\"><p>A notification.</p></div><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"notification","color":"default","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"A notification."}]}]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:message": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"message\""],"editorWrites":"<p>alpha </p><article class=\"message\"><div class=\"message-header\"><p>Message title</p></div><div class=\"message-body\"><p>The body of the message.</p></div></article><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"message","color":"default","size":"normal","close":false,"title":[{"type":"text","text":"Message title"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"The body of the message."}]}]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:button": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"button\""],"editorWrites":"<p>alpha <a class=\"button\" href=\"#\">Button</a>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"button","href":"#","newTab":false,"color":"default","size":"normal","light":false,"outlined":false,"rounded":false,"content":[{"type":"text","text":"Button"}]},{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:tags": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"tags\""],"editorWrites":"<p>alpha </p><div class=\"tags\"><span class=\"tag\">Tag</span></div><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"tags","size":"normal","items":[{"text":"Tag","color":"default","light":false,"rounded":false}]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:columns": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"columns\""],"editorWrites":"<p>alpha </p><div class=\"columns\"><div class=\"column\"><p>First column</p></div><div class=\"column\"><p>Second column</p></div></div><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"columns","vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"First column"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"Second column"}]}]}]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.insert:card": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"card\""],"editorWrites":"<p>alpha </p><div class=\"card\"><header class=\"card-header\"><p class=\"card-header-title\">Card title</p></header><div class=\"card-content\"><div class=\"content\"><p>The card's content.</p></div></div></div><p><br></p><p>beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "}]},{"type":"card","title":[{"type":"text","text":"Card title"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"The card's content."}]}],"footer":[]},{"type":"paragraph","content":[{"type":"break"}]},{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}}
+  ],
+  "bulma.panel:color:default": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"default\""],"editorWrites":"<div class=\"notification\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"default","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:primary": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"primary\""],"editorWrites":"<div class=\"notification is-primary\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"primary","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:link": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"link\""],"editorWrites":"<div class=\"notification is-link\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"link","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:info": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"info\""],"editorWrites":"<div class=\"notification is-info\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"info","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:success": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"success\""],"editorWrites":"<div class=\"notification is-success\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"success","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:warning": [
+    {"setup":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"warning\""],"editorWrites":"<div class=\"notification is-warning\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"warning","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:color:danger": [
+    {"setup":"<div class=\"notification is-info\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"danger\""],"editorWrites":"<div class=\"notification is-danger\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"danger","light":false,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:size:small": [
+    {"setup":"<article class=\"message is-large\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":\"small\""],"editorWrites":"<article class=\"message is-small\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","document":{"version":3,"content":[{"type":"message","color":"default","size":"small","close":false,"title":[{"type":"text","text":"Head"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:size:normal": [
+    {"setup":"<article class=\"message is-large\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":\"normal\""],"editorWrites":"<article class=\"message\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","document":{"version":3,"content":[{"type":"message","color":"default","size":"normal","close":false,"title":[{"type":"text","text":"Head"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:size:medium": [
+    {"setup":"<article class=\"message is-large\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":\"medium\""],"editorWrites":"<article class=\"message is-medium\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","document":{"version":3,"content":[{"type":"message","color":"default","size":"medium","close":false,"title":[{"type":"text","text":"Head"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:size:large": [
+    {"setup":"<article class=\"message is-small\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":\"large\""],"editorWrites":"<article class=\"message is-large\"><div class=\"message-header\"><p>Head</p></div><div class=\"message-body\"><p>alpha beta gamma</p></div></article>","document":{"version":3,"content":[{"type":"message","color":"default","size":"large","close":false,"title":[{"type":"text","text":"Head"}],"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:from:mobile": [
+    {"setup":"<div class=\"columns is-desktop\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"from\":\"mobile\""],"editorWrites":"<div class=\"columns is-mobile\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"mobile","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:from:tablet": [
+    {"setup":"<div class=\"columns is-mobile\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"from\":\"tablet\""],"editorWrites":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:from:desktop": [
+    {"setup":"<div class=\"columns is-mobile\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"from\":\"desktop\""],"editorWrites":"<div class=\"columns is-desktop\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"desktop","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:light": [
+    {"setup":"<div class=\"notification\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"notification\",\"color\":\"default\",\"light\":true"],"editorWrites":"<div class=\"notification is-light\"><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"default","light":true,"close":false,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:outlined": [
+    {"setup":"<p><a class=\"button\" href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"outlined\":true"],"editorWrites":"<p><a class=\"button is-outlined\" href=\"https://example.com/\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"button","href":"https://example.com/","newTab":false,"color":"default","size":"normal","light":false,"outlined":true,"rounded":false,"content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:rounded": [
+    {"setup":"<p><a class=\"button\" href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"rounded\":true"],"editorWrites":"<p><a class=\"button is-rounded\" href=\"https://example.com/\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"button","href":"https://example.com/","newTab":false,"color":"default","size":"normal","light":false,"outlined":false,"rounded":true,"content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:editAddress": [
+    {"setup":"<p><a class=\"button\" href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed.","editorWrites":"<p><a class=\"button\" href=\"https://example.com/\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"button","href":"https://example.com/","newTab":false,"color":"default","size":"normal","light":false,"outlined":false,"rounded":false,"content":[{"type":"text","text":"alpha beta gamma"}]}]}]},"seen":"dialog \"Insert/edit link\""}
+  ],
+  "bulma.panel:close": [
+    {"setup":"<div class=\"notification\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"close\":true"],"editorWrites":"<div class=\"notification\"><button class=\"delete\" type=\"button\" aria-label=\"Close\" contenteditable=\"false\"></button><p>alpha beta gamma</p></div>","document":{"version":3,"content":[{"type":"notification","color":"default","light":false,"close":true,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "bulma.panel:tagColor": [
+    {"setup":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\",\"color\":\"info\""],"value":"info","editorWrites":"<div class=\"tags\"><span class=\"tag is-info\">alpha</span><span class=\"tag\">beta</span></div>","document":{"version":3,"content":[{"type":"tags","size":"normal","items":[{"text":"alpha","color":"info","light":false,"rounded":false},{"text":"beta","color":"default","light":false,"rounded":false}]}]}}
+  ],
+  "bulma.panel:tagLight": [
+    {"setup":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\",\"color\":\"default\",\"light\":true"],"editorWrites":"<div class=\"tags\"><span class=\"tag is-light\">alpha</span><span class=\"tag\">beta</span></div>","document":{"version":3,"content":[{"type":"tags","size":"normal","items":[{"text":"alpha","color":"default","light":true,"rounded":false},{"text":"beta","color":"default","light":false,"rounded":false}]}]}}
+  ],
+  "bulma.panel:tagRounded": [
+    {"setup":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\",\"color\":\"default\",\"light\":false,\"rounded\":true"],"editorWrites":"<div class=\"tags\"><span class=\"tag is-rounded\">alpha</span><span class=\"tag\">beta</span></div>","document":{"version":3,"content":[{"type":"tags","size":"normal","items":[{"text":"alpha","color":"default","light":false,"rounded":true},{"text":"beta","color":"default","light":false,"rounded":false}]}]}}
+  ],
+  "bulma.panel:removeTag": [
+    {"setup":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"beta\""],"lacks":["\"text\":\"alpha\""],"editorWrites":"<div class=\"tags\"><span class=\"tag\">beta</span></div>","document":{"version":3,"content":[{"type":"tags","size":"normal","items":[{"text":"beta","color":"default","light":false,"rounded":false}]}]}}
+  ],
+  "bulma.panel:addTag": [
+    {"setup":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"Tag\""],"editorWrites":"<div class=\"tags\"><span class=\"tag\">alpha</span><span class=\"tag\">beta</span><span class=\"tag\">Tag</span></div>","document":{"version":3,"content":[{"type":"tags","size":"normal","items":[{"text":"alpha","color":"default","light":false,"rounded":false},{"text":"beta","color":"default","light":false,"rounded":false},{"text":"Tag","color":"default","light":false,"rounded":false}]}]}}
+  ],
+  "bulma.panel:gap": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"gap\":3"],"value":"3","editorWrites":"<div class=\"columns is-3\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","gap":3,"vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:vcentered": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"vcentered\":true"],"editorWrites":"<div class=\"columns is-vcentered\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":true,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:centered": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"centered\":true"],"editorWrites":"<div class=\"columns is-centered\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":true,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:columnSize": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"size\":\"half\""],"value":"half","editorWrites":"<div class=\"columns\"><div class=\"column is-half\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","size":"half","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:addColumn": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"beta\"}]}]},{\"type\":\"column\""],"editorWrites":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div><div class=\"column\"><p><br></p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]},{"type":"column","content":[{"type":"paragraph","content":[{"type":"break"}]}]}]}]}}
+  ],
+  "bulma.panel:removeColumn": [
+    {"setup":"<div class=\"columns\"><div class=\"column\"><p>alpha</p></div><div class=\"column\"><p>beta</p></div></div>","select":{"text":"alpha","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"beta\""],"editorWrites":"<div class=\"columns\"><div class=\"column\"><p>alpha</p><p>beta</p></div></div>","document":{"version":3,"content":[{"type":"columns","vcentered":false,"centered":false,"from":"tablet","columns":[{"type":"column","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]},{"type":"paragraph","content":[{"type":"text","text":"beta"}]}]}]}]}}
+  ],
+  "bulma.panel:addImage": [
+    {"setup":"<div class=\"card\"><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div></div>","select":{"text":"beta","caret":true},"verdict":"not content","reason":"Opens the image panel; nothing is written until an image is chosen.","editorWrites":"<div class=\"card\"><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div></div>","document":{"version":3,"content":[{"type":"card","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}],"footer":[]}]},"seen":"image panel"}
+  ],
+  "bulma.panel:removeImage": [
+    {"setup":"<div class=\"card\"><div class=\"card-image\"><figure class=\"image\"><img src=\"https://example.com/a.png\" alt=\"\"></figure></div><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div><footer class=\"card-footer\"><a class=\"card-footer-item\" href=\"https://example.com/\">More</a></footer></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"card\""],"lacks":["\"image\""],"editorWrites":"<div class=\"card\"><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div><footer class=\"card-footer\"><a class=\"card-footer-item\" href=\"https://example.com/\">More</a></footer></div>","document":{"version":3,"content":[{"type":"card","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}],"footer":[{"href":"https://example.com/","text":"More","newTab":false}]}]}}
+  ],
+  "bulma.panel:addFooterLink": [
+    {"setup":"<div class=\"card\"><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"footer\":[{\"href\":\"#\",\"text\":\"Link\",\"newTab\":false}]"],"editorWrites":"<div class=\"card\"><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div><footer class=\"card-footer\"><a class=\"card-footer-item\" href=\"#\">Link</a></footer></div>","document":{"version":3,"content":[{"type":"card","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}],"footer":[{"href":"#","text":"Link","newTab":false}]}]}}
+  ],
+  "bulma.panel:removeFooterLink": [
+    {"setup":"<div class=\"card\"><div class=\"card-image\"><figure class=\"image\"><img src=\"https://example.com/a.png\" alt=\"\"></figure></div><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div><footer class=\"card-footer\"><a class=\"card-footer-item\" href=\"https://example.com/\">More</a></footer></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"footer\":[]"],"editorWrites":"<div class=\"card\"><div class=\"card-image\"><figure class=\"image\"><img src=\"https://example.com/a.png\" alt=\"\"></figure></div><div class=\"card-content\"><div class=\"content\"><p>alpha beta gamma</p></div></div></div>","document":{"version":3,"content":[{"type":"card","image":{"src":"https://example.com/a.png"},"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}],"footer":[]}]}}
+  ],
+  "bulma.panel:remove": [
+    {"setup":"<div class=\"notification\"><p>alpha beta gamma</p></div>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"text\":\"alpha beta gamma\""],"lacks":["\"notification\""],"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:formatBlock:h1": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":1"],"editorWrites":"<h1>alpha beta gamma</h1>","document":{"version":3,"content":[{"type":"heading","level":1,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:formatBlock:h2": [
+    {"setup":"<h3>alpha beta gamma</h3>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":2"],"editorWrites":"<h2>alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:formatBlock:h3": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":3"],"editorWrites":"<h3>alpha beta gamma</h3>","document":{"version":3,"content":[{"type":"heading","level":3,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:bold": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta"},"verdict":"dropped","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"],"editorWrites":"<h2>alpha <span style=\"font-weight: normal;\">beta</span> gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta"},{"type":"text","text":" gamma"}]}]},"reason":"A heading is bold already: the browser's bold command takes the weight away with font-weight: normal, which the document keeps as no mark. The toolbar's Bold does the same."}
+  ],
+  "quick.title:alignleft": [
+    {"setup":"<h2 style=\"text-align: center;\">alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"heading\""],"lacks":["\"align\":\"center\""],"editorWrites":"<h2 style=\"text-align: left;\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"align":"left","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:aligncenter": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"align\":\"center\""],"editorWrites":"<h2 style=\"text-align: center;\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"align":"center","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:forecolor": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta"},"verdict":"not content","reason":"Opens the color palette; nothing is written until a color is chosen.","editorWrites":"<h2>alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"dialog \"Text color\""}
+  ],
+  "quick.title:link": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta"},"verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed.","editorWrites":"<h2>alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"dialog \"Insert/edit link\""}
+  ],
+  "quick.paragraph:bold": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"],"editorWrites":"<p>alpha <b>beta</b> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["bold"]},{"type":"text","text":" gamma"}]}]}}
+  ],
+  "quick.paragraph:italic": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"italic\"]"],"editorWrites":"<p>alpha <i>beta</i> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["italic"]},{"type":"text","text":" gamma"}]}]}}
+  ],
+  "quick.paragraph:underline": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"underline\"]"],"editorWrites":"<p>alpha <u>beta</u> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["underline"]},{"type":"text","text":" gamma"}]}]}}
+  ],
+  "quick.paragraph:alignleft": [
+    {"setup":"<p style=\"text-align: center;\">alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"paragraph\""],"lacks":["\"align\":\"center\""],"editorWrites":"<p style=\"text-align: left;\">alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","align":"left","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:aligncenter": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"align\":\"center\""],"editorWrites":"<p style=\"text-align: center;\">alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","align":"center","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:link": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta"},"verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed.","editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"dialog \"Insert/edit link\""}
+  ],
+  "quick.list:bullist": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"kind\":\"bulleted\""],"editorWrites":"<ul><li>alpha beta gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:numlist": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"kind\":\"numbered\""],"editorWrites":"<ol><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:outdent": [
+    {"setup":"<ul><li>alpha<ul><li>beta gamma</li></ul></li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\"}]}]},{\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"beta gamma\""],"editorWrites":"<ul><li>alpha<li>beta gamma</li></li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]}]},{"content":[{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:indent": [
+    {"setup":"<ul><li>alpha</li><li>beta gamma</li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"text\":\"alpha\"}]},{\"type\":\"list\""],"editorWrites":"<ul><li>alpha</li><ul><li>beta gamma</li></ul></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha"}]},{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"beta gamma"}]}]}]}]}]}]}}
+  ],
+  "quick.list:bold": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"],"editorWrites":"<ul><li>alpha <b>beta</b> gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["bold"]},{"type":"text","text":" gamma"}]}]}]}]}}
+  ],
+  "quick.list:italic": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"italic\"]"],"editorWrites":"<ul><li>alpha <i>beta</i> gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["italic"]},{"type":"text","text":" gamma"}]}]}]}]}}
+  ],
+  "quick.link:editAddress": [
+    {"setup":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"not content","reason":"Opens a dialog or a panel; nothing is written until it is confirmed.","editorWrites":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"link","href":"https://example.com/","content":[{"type":"text","text":"alpha beta gamma"}]}]}]},"seen":"dialog \"Insert/edit link\""}
+  ],
+  "quick.link:open": [
+    {"setup":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"not content","reason":"Opens the address in a new tab; the content is not changed.","editorWrites":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"link","href":"https://example.com/","content":[{"type":"text","text":"alpha beta gamma"}]}]}]},"seen":"open called 1"}
+  ],
+  "quick.link:newTab": [
+    {"setup":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"newTab\":true"],"editorWrites":"<p><a href=\"https://example.com/\" target=\"_blank\" rel=\"noopener noreferrer\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"link","href":"https://example.com/","newTab":true,"content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "quick.link:button": [
+    {"setup":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"button\",\"href\":\"https://example.com/\""],"editorWrites":"<p><a href=\"https://example.com/\" class=\"button\">alpha beta gamma</a></p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"button","href":"https://example.com/","newTab":false,"color":"default","size":"normal","light":false,"outlined":false,"rounded":false,"content":[{"type":"text","text":"alpha beta gamma"}]}]}]}}
+  ],
+  "quick.link:unlink": [
+    {"setup":"<p><a href=\"https://example.com/\">alpha beta gamma</a></p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"text\":\"alpha beta gamma\""],"lacks":["\"type\":\"link\""],"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:turnInto:h1": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":1"],"value":"h1","editorWrites":"<h1>alpha beta gamma</h1>","document":{"version":3,"content":[{"type":"heading","level":1,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:turnInto:h2": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":2"],"value":"h2","editorWrites":"<h2>alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:turnInto:h3": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":3"],"value":"h3","editorWrites":"<h3>alpha beta gamma</h3>","document":{"version":3,"content":[{"type":"heading","level":3,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:turnInto:bullist": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"kind\":\"bulleted\""],"value":"bullist","editorWrites":"<ul><li>alpha beta gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.paragraph:turnInto:numlist": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"kind\":\"numbered\""],"value":"numlist","editorWrites":"<ol><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:disc": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"disc\""],"value":"disc","editorWrites":"<ul style=\"list-style-type: disc;\"><li>alpha beta gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","style":"disc","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:circle": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"circle\""],"value":"circle","editorWrites":"<ul style=\"list-style-type: circle;\"><li>alpha beta gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","style":"circle","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:square": [
+    {"setup":"<ul><li>alpha beta gamma</li></ul>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"square\""],"value":"square","editorWrites":"<ul style=\"list-style-type: square;\"><li>alpha beta gamma</li></ul>","document":{"version":3,"content":[{"type":"list","kind":"bulleted","style":"square","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:decimal": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"decimal\""],"value":"decimal","editorWrites":"<ol style=\"list-style-type: decimal;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"decimal","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:lower-alpha": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"lower-alpha\""],"value":"lower-alpha","editorWrites":"<ol style=\"list-style-type: lower-alpha;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"lower-alpha","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:upper-alpha": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"upper-alpha\""],"value":"upper-alpha","editorWrites":"<ol style=\"list-style-type: upper-alpha;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"upper-alpha","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:lower-roman": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"lower-roman\""],"value":"lower-roman","editorWrites":"<ol style=\"list-style-type: lower-roman;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"lower-roman","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:upper-roman": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"upper-roman\""],"value":"upper-roman","editorWrites":"<ol style=\"list-style-type: upper-roman;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"upper-roman","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.list:marker:lower-greek": [
+    {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"lower-greek\""],"value":"lower-greek","editorWrites":"<ol style=\"list-style-type: lower-greek;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"lower-greek","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
   ]
 }

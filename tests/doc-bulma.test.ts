@@ -144,6 +144,8 @@ describe('the Bulma parts of document version 3', () => {
     });
 
     it.each(PARTS)('refuses a $part whose field is outside its list', ({ block, bad }) => {
+        // The part as it is passes first, so the refusal is the field's, not the node's.
+        expect(docSchema.safeParse(docOf(block)).success).toBe(true);
         const [field, value] = bad;
         const changed = { ...block, [field]: value };
         expect(refusedPaths(docOf(changed as Block)).length).toBeGreaterThan(0);
@@ -247,6 +249,14 @@ describe('htmlToDoc and Bulma markup it was not written by', () => {
     });
 
     it('reads a card with more than three footer links as the blocks it holds', () => {
+        // With three links the same card is a card, so four is what makes it blocks.
+        const three = [1, 2, 3].map((n) => `<a class="card-footer-item" href="/${n}">L${n}</a>`);
+        expect(
+            htmlToDoc(
+                `<div class="card"><div class="card-content"><p>a</p></div>` +
+                    `<footer class="card-footer">${three.join('')}</footer></div>`,
+            ).content[0]?.type,
+        ).toBe('card');
         const links = [1, 2, 3, 4].map((n) => `<a class="card-footer-item" href="/${n}">L${n}</a>`);
         const doc = htmlToDoc(
             `<div class="card"><div class="card-content"><p>a</p></div>` +

@@ -449,19 +449,12 @@ export function changeStructure(element: HTMLElement, change: PartChange): boole
 export type NativeInsert = (commandId: string, value?: string) => boolean;
 
 /**
- * Puts HTML in the place of an element through the browser's own insert, so the change
- * is one step of its undo. Where the browser has no such command, the element is
- * replaced directly.
+ * Puts HTML in the place of an element, directly, as the table and image properties do.
+ * The browser's own insert is not used: measured in Chrome on 2026-12-11, `insertHTML`
+ * over a selected block part nests the new part inside the old one's first child and
+ * merges its body into the next paragraph, however the range is drawn. A direct change
+ * is not on the browser's undo stack.
  */
-export function replaceElement(element: HTMLElement, html: string, execute: NativeInsert): void {
-    const selection = element.ownerDocument.defaultView?.getSelection();
-    if (selection) {
-        const range = element.ownerDocument.createRange();
-        range.selectNode(element);
-        selection.removeAllRanges();
-        selection.addRange(range);
-        if (execute('insertHTML', html)) return;
-    }
-    const fragment = fragmentOf(html);
-    element.replaceWith(fragment);
+export function replaceElement(element: HTMLElement, html: string): void {
+    element.replaceWith(fragmentOf(html));
 }

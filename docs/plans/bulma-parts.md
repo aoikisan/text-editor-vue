@@ -56,8 +56,11 @@ writing document version 3.
 7. **Settings panel** - the panel for the innermost part at the caret: closed lists as
    buttons and swatches, booleans as switches, addresses through the existing link and
    image dialogs, adding and removing columns, tags and footer links within their
-   limits, and "Remove part". Each change is one undo step; the panel follows read-only
-   mode (decided 2026-12-11, O73).
+   limits, and "Remove part". The panel follows read-only mode (decided 2026-12-11,
+   O73). A change is made on the part directly, as the table and image properties are,
+   and is not on the browser's undo stack: measured in Chrome on 2026-12-11,
+   `insertHTML` over a part nests or merges it however the range is drawn, so the
+   planned "one undo step" could not be kept with the editor's native undo.
 8. **Controls and docs** - the control list and a case for each new control; the README
    names the options and the nodes.
 9. **Proof** - each test run against `main` to show it fails there, then the full check
