@@ -16,14 +16,14 @@ describe('htmlToDoc', () => {
 
     it('reads the HTML docToHtml writes back into the same document', () => {
         // The sample is a version 1 document; htmlToDoc writes the newest version.
-        expect(htmlToDoc(docToHtml(sampleDoc()))).toEqual({ ...sampleDoc(), version: 2 });
+        expect(htmlToDoc(docToHtml(sampleDoc()))).toEqual({ ...sampleDoc(), version: 3 });
     });
 
     it('gives a document that passes the schema and holds none of the hostile parts', () => {
         const doc = htmlToDoc(HOSTILE);
         expect(docSchema.safeParse(doc).success).toBe(true);
         expect(doc).toEqual({
-            version: 2,
+            version: 3,
             content: [
                 {
                     type: 'paragraph',

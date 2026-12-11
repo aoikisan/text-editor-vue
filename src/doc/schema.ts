@@ -7,12 +7,71 @@ import { asBrowserReads, isSafeUrl } from '../utils/url';
  * HTML from it with `docToHtml`. Every node is one of a closed set of kinds, and an
  * object with a key this file does not name is refused.
  *
- * Version 2 adds a field for each editor control that version 1 dropped. The schema
- * passes both numbers; `htmlToDoc` writes the newest.
+ * Version 2 adds a field for each editor control that version 1 dropped. Version 3 adds
+ * the Bulma parts: box, notification, message, button, tags, columns and card. The
+ * schema passes all three numbers, refuses a Bulma part in a document of version 1 or 2,
+ * and gives every document it passes back as version 3. `htmlToDoc` writes the newest.
  */
-export const DOC_VERSION = 2;
-export const DOC_VERSIONS = [1, 2] as const;
+export const DOC_VERSION = 3;
+export const DOC_VERSIONS = [1, 2, 3] as const;
 export type DocVersion = (typeof DOC_VERSIONS)[number];
+
+/** The colors a Bulma part may have. `default` writes no color class. */
+export const BULMA_COLORS = [
+    'default',
+    'primary',
+    'link',
+    'info',
+    'success',
+    'warning',
+    'danger',
+] as const;
+export type BulmaColor = (typeof BULMA_COLORS)[number];
+
+/** The sizes of a message and a button. `normal` writes no size class. */
+export const BULMA_SIZES = ['small', 'normal', 'medium', 'large'] as const;
+export type BulmaSize = (typeof BULMA_SIZES)[number];
+
+/** The sizes of a group of tags. `normal` writes no size class. */
+export const TAG_SIZES = ['normal', 'medium', 'large'] as const;
+export type TagSize = (typeof TAG_SIZES)[number];
+
+/** From which screen width columns sit side by side. `tablet` is Bulma's own default. */
+export const COLUMNS_FROM = ['mobile', 'tablet', 'desktop'] as const;
+export type ColumnsFrom = (typeof COLUMNS_FROM)[number];
+
+/** The width of one column. A column with none shares the row with the others. */
+export const COLUMN_SIZES = [
+    'narrow',
+    'one-quarter',
+    'one-third',
+    'half',
+    'two-thirds',
+    'three-quarters',
+    'full',
+] as const;
+export type ColumnSize = (typeof COLUMN_SIZES)[number];
+
+/** The Bulma parts, by the name of their node. */
+export const BULMA_PARTS = [
+    'box',
+    'notification',
+    'message',
+    'button',
+    'tags',
+    'columns',
+    'card',
+] as const;
+export type BulmaPart = (typeof BULMA_PARTS)[number];
+
+export const MAX_COLUMN_GAP = 8;
+export const MAX_COLUMNS = 12;
+export const MAX_TAGS = 50;
+export const MAX_TAG_LENGTH = 100;
+export const MAX_CARD_FOOTER_LINKS = 3;
+/** Bulma's title sizes are `is-1` to `is-6`. */
+export const MAX_TITLE_SIZE = 6;
+export const MAX_FOOTER_TEXT_LENGTH = 100;
 
 export const MARKS = ['bold', 'italic', 'underline', 'strike', 'sup', 'sub', 'code'] as const;
 export type Mark = (typeof MARKS)[number];
@@ -98,13 +157,27 @@ export interface LinkNode {
     newTab?: boolean | undefined;
     content: LinkContent[];
 }
+/** A link drawn as a Bulma button, in a line of text. */
+export interface ButtonNode {
+    type: 'button';
+    href: string;
+    newTab: boolean;
+    color: BulmaColor;
+    size: BulmaSize;
+    light: boolean;
+    outlined: boolean;
+    rounded: boolean;
+    content: TextNode[];
+}
 export type Inline =
-    TextNode | BreakNode | ImageNode | LinkNode | AnchorNode | VideoNode | AudioNode;
+    TextNode | BreakNode | ImageNode | LinkNode | AnchorNode | VideoNode | AudioNode | ButtonNode;
 
 export interface ParagraphNode {
     type: 'paragraph';
     align?: Alignment | undefined;
     indent?: number | undefined;
+    /** Version 3: a larger paragraph, written as Bulma's `is-size-5`. */
+    lead?: true | undefined;
     content: Inline[];
 }
 export interface HeadingNode {
@@ -112,6 +185,8 @@ export interface HeadingNode {
     level: 1 | 2 | 3 | 4 | 5 | 6;
     align?: Alignment | undefined;
     indent?: number | undefined;
+    /** Version 3: Bulma's title size 1 to 6, written as `title is-<size>`. */
+    size?: number | undefined;
     content: Inline[];
 }
 export interface QuoteNode {
@@ -162,8 +237,77 @@ export interface TableNode {
 export interface RuleNode {
     type: 'rule';
 }
+export interface BoxNode {
+    type: 'box';
+    content: Block[];
+}
+export interface NotificationNode {
+    type: 'notification';
+    color: BulmaColor;
+    light: boolean;
+    close: boolean;
+    content: Block[];
+}
+export interface MessageNode {
+    type: 'message';
+    color: BulmaColor;
+    size: BulmaSize;
+    close: boolean;
+    title?: Inline[] | undefined;
+    content: Block[];
+}
+export interface TagItem {
+    text: string;
+    color: BulmaColor;
+    light: boolean;
+    rounded: boolean;
+}
+export interface TagsNode {
+    type: 'tags';
+    size: TagSize;
+    items: TagItem[];
+}
+export interface ColumnNode {
+    type: 'column';
+    size?: ColumnSize | undefined;
+    content: Block[];
+}
+export interface ColumnsNode {
+    type: 'columns';
+    /** Bulma's gap step, 0 to 8. With none the gap is Bulma's default. */
+    gap?: number | undefined;
+    vcentered: boolean;
+    centered: boolean;
+    from: ColumnsFrom;
+    columns: ColumnNode[];
+}
+export interface CardImage {
+    src: string;
+    alt?: string | undefined;
+}
+export interface CardFooterLink {
+    href: string;
+    text: string;
+    newTab: boolean;
+}
+export interface CardNode {
+    type: 'card';
+    image?: CardImage | undefined;
+    title?: Inline[] | undefined;
+    content: Block[];
+    footer: CardFooterLink[];
+}
+export type BulmaBlock =
+    BoxNode | NotificationNode | MessageNode | TagsNode | ColumnsNode | CardNode;
 export type Block =
-    ParagraphNode | HeadingNode | QuoteNode | CodeBlockNode | ListNode | TableNode | RuleNode;
+    | ParagraphNode
+    | HeadingNode
+    | QuoteNode
+    | CodeBlockNode
+    | ListNode
+    | TableNode
+    | RuleNode
+    | BulmaBlock;
 
 export interface Doc {
     version: DocVersion;
@@ -350,6 +494,19 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         poster: mediaAddress.optional(),
     });
     const audio = z.strictObject({ type: z.literal('audio'), src: mediaAddress });
+    const bulmaColor = z.enum(BULMA_COLORS);
+    const bulmaSize = z.enum(BULMA_SIZES);
+    const button = z.strictObject({
+        type: z.literal('button'),
+        href: linkAddress,
+        newTab: z.boolean(),
+        color: bulmaColor,
+        size: bulmaSize,
+        light: z.boolean(),
+        outlined: z.boolean(),
+        rounded: z.boolean(),
+        content: z.array(text),
+    });
     const inline = z.discriminatedUnion('type', [
         text,
         lineBreak,
@@ -358,17 +515,95 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         anchor,
         video,
         audio,
+        button,
     ]);
 
     const block: z.ZodType<Block> = z.lazy(() =>
-        z.discriminatedUnion('type', [paragraph, heading, quote, codeBlock, list, table, rule]),
+        z.discriminatedUnion('type', [
+            paragraph,
+            heading,
+            quote,
+            codeBlock,
+            list,
+            table,
+            rule,
+            box,
+            notification,
+            message,
+            tags,
+            columns,
+            card,
+        ]),
     );
     const blocks = z.array(block);
+
+    const box = z.strictObject({ type: z.literal('box'), content: blocks });
+    const notification = z.strictObject({
+        type: z.literal('notification'),
+        color: bulmaColor,
+        light: z.boolean(),
+        close: z.boolean(),
+        content: blocks,
+    });
+    const message = z.strictObject({
+        type: z.literal('message'),
+        color: bulmaColor,
+        size: bulmaSize,
+        close: z.boolean(),
+        title: z.array(inline).optional(),
+        content: blocks,
+    });
+    const tags = z.strictObject({
+        type: z.literal('tags'),
+        size: z.enum(TAG_SIZES),
+        items: z
+            .array(
+                z.strictObject({
+                    text: z.string().min(1).max(MAX_TAG_LENGTH),
+                    color: bulmaColor,
+                    light: z.boolean(),
+                    rounded: z.boolean(),
+                }),
+            )
+            .min(1)
+            .max(MAX_TAGS),
+    });
+    const column = z.strictObject({
+        type: z.literal('column'),
+        size: z.enum(COLUMN_SIZES).optional(),
+        content: blocks,
+    });
+    const columns = z.strictObject({
+        type: z.literal('columns'),
+        gap: z.int().min(0).max(MAX_COLUMN_GAP).optional(),
+        vcentered: z.boolean(),
+        centered: z.boolean(),
+        from: z.enum(COLUMNS_FROM),
+        columns: z.array(column).min(1).max(MAX_COLUMNS),
+    });
+    const card = z.strictObject({
+        type: z.literal('card'),
+        image: z
+            .strictObject({ src: imageAddress, alt: z.string().max(MAX_ALT_LENGTH).optional() })
+            .optional(),
+        title: z.array(inline).optional(),
+        content: blocks,
+        footer: z
+            .array(
+                z.strictObject({
+                    href: linkAddress,
+                    text: z.string().min(1).max(MAX_FOOTER_TEXT_LENGTH),
+                    newTab: z.boolean(),
+                }),
+            )
+            .max(MAX_CARD_FOOTER_LINKS),
+    });
 
     const paragraph = z.strictObject({
         type: z.literal('paragraph'),
         align: alignment.optional(),
         indent: indent.optional(),
+        lead: z.literal(true).optional(),
         content: z.array(inline),
     });
     const heading = z.strictObject({
@@ -383,6 +618,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         ]),
         align: alignment.optional(),
         indent: indent.optional(),
+        size: z.int().min(1).max(MAX_TITLE_SIZE).optional(),
         content: z.array(inline),
     });
     const quote = z.strictObject({ type: z.literal('quote'), content: blocks });
@@ -431,10 +667,17 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
     });
     const rule = z.strictObject({ type: z.literal('rule') });
 
-    const doc = z.strictObject({
-        version: z.union([z.literal(1), z.literal(2)]),
-        content: blocks,
-    });
+    const doc = z
+        .strictObject({
+            version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+            content: blocks,
+        })
+        .refine((value) => value.version === 3 || !holdsBulmaPart(value.content), {
+            message: 'a Bulma part, a heading size or a lead needs a document of version 3',
+            path: ['version'],
+        })
+        // Every node of version 1 and 2 is a node of version 3, so the upgrade is the number.
+        .transform((value): Doc => ({ version: DOC_VERSION, content: value.content }));
 
     return z
         .unknown()
@@ -443,6 +686,35 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
             if (problem) context.addIssue({ code: 'custom', message: problem });
         })
         .pipe(doc);
+}
+
+const BULMA_BLOCK_TYPES = new Set<string>(BULMA_PARTS);
+
+/**
+ * Whether the blocks hold anything of version 3 anywhere: a Bulma part, a button inside a
+ * line of text, a heading's `size` or a paragraph's `lead`.
+ */
+export function holdsBulmaPart(blocks: Block[]): boolean {
+    const inlineHolds = (nodes: Inline[]): boolean => nodes.some((node) => node.type === 'button');
+    return blocks.some((block) => {
+        if (BULMA_BLOCK_TYPES.has(block.type)) return true;
+        switch (block.type) {
+            case 'paragraph':
+                return block.lead !== undefined || inlineHolds(block.content);
+            case 'heading':
+                return block.size !== undefined || inlineHolds(block.content);
+            case 'quote':
+                return holdsBulmaPart(block.content);
+            case 'list':
+                return block.items.some((item) => holdsBulmaPart(item.content));
+            case 'table':
+                return block.rows.some((row) =>
+                    row.cells.some((cell) => holdsBulmaPart(cell.content)),
+                );
+            default:
+                return false;
+        }
+    });
 }
 
 /** The schema with the default limits. `createDocSchema` takes other limits. */

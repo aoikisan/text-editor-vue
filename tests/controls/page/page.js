@@ -34,12 +34,21 @@ createApp({
             modelValue: model.value,
             'onUpdate:modelValue': (value) => (model.value = value),
             'aria-label': 'Page text',
+            // Every control is on the page: the Bulma menu and panel, and the quick actions
+            // in the static bar, which the page can find without a hover.
+            init: { bulmaParts: true, quickActions: 'static' },
         }),
 }).mount('#editor');
 
 let printed = 0;
 window.print = () => {
     printed += 1;
+};
+// "Open link" opens no tab during a run; the page counts the calls.
+let opened = 0;
+window.open = () => {
+    opened += 1;
+    return null;
 };
 // The page's clipboard is a stand-in: a run then needs no permission, gives the same
 // result each time, and leaves the clipboard of the person at the machine alone. The
@@ -249,7 +258,31 @@ async function drive(step, value) {
         else
             press(must(palette.querySelector(`[aria-label="${step.color}"]`), `swatch ${step.color}`));
     } else if (step.type === 'menu') await menu(step.path, step.index);
-    else throw new Error(`No way to drive a ${step.type}`);
+    else if (step.type === 'bulma-insert') {
+        press(must(document.querySelector('#editor [data-erag-bulma-insert]'), 'the Bulma button'));
+        await settle();
+        press(must(document.querySelector(`[data-erag-bulma-part="${step.part}"]`), `Bulma part ${step.part}`));
+    } else if (step.type === 'bulma-panel') {
+        await caretShown();
+        const scope = must(document.querySelector('#editor .erag-bulma-panel'), 'the Bulma settings panel');
+        const control = step.value
+            ? scope.querySelector(`[data-erag-bulma-${step.control}="${step.value}"]`)
+            : scope.querySelector(
+                  `[data-erag-bulma-setting="${step.control}"], [data-erag-bulma-action="${step.control}"]`,
+              );
+        const found = must(control, `panel control ${step.control}${step.value ? `: ${step.value}` : ''}`);
+        if (found.tagName === 'SELECT') type(found, value ?? '');
+        else press(found);
+    } else if (step.type === 'quick' || step.type === 'quick-select') {
+        await caretShown();
+        const name = step.type === 'quick' ? step.action : step.field;
+        const found = must(
+            document.querySelector(`#editor .erag-quick-actions [data-erag-quick="${name}"]`),
+            `quick action ${name}`,
+        );
+        if (step.type === 'quick-select') type(found, step.value);
+        else press(found);
+    } else throw new Error(`No way to drive a ${step.type}`);
     await settle();
 }
 
@@ -342,6 +375,12 @@ async function each(entry, testCase) {
     return `${right} of ${titles.length} inserted a character`;
 }
 
+/** Tells the editor where the caret is, as the click that put it there would. */
+async function caretShown() {
+    content().dispatchEvent(new MouseEvent('mouseup', { bubbles: true, view: window }));
+    await settle();
+}
+
 async function cleanup() {
     for (let turn = 0; turn < 3 && surface(); turn += 1) {
         const open = surface();
@@ -374,6 +413,7 @@ function seen() {
     if (all('.erag-menubar > .erag-menubar__entry > .erag-menu').some(shown)) parts.push('menu');
     if (document.querySelector('#editor [class*="fullscreen"]')) parts.push('fullscreen');
     if (printed) parts.push(`print called ${printed}`);
+    if (opened) parts.push(`open called ${opened}`);
     if (clipboard !== clipboardBefore) parts.push(`clipboard "${clipboard}"`);
     return parts.join(', ');
 }
@@ -382,6 +422,7 @@ let byId = new Map();
 let clipboardBefore = '';
 async function runCase(entry, testCase) {
     printed = 0;
+    opened = 0;
     clipboard = clipboardBefore = testCase.clipboard ?? '';
     await cleanup();
     const how = testCase.select ?? (entry.table ? { cell: [0, 0] } : { text: 'beta' });

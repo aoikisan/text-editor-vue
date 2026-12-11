@@ -12,7 +12,10 @@ import type {
     TextAlignmentCommand,
     ToolbarItemDefinition,
 } from '../types';
+import type { BulmaPart } from '../doc/schema';
+import { offeredParts } from '../utils/bulmaParts';
 import AlignmentMenu from './toolbar/AlignmentMenu.vue';
+import BulmaPartMenu from './toolbar/BulmaPartMenu.vue';
 import ColorPalette from './toolbar/ColorPalette.vue';
 import CaseChangeMenu from './toolbar/CaseChangeMenu.vue';
 import LineHeightMenu from './toolbar/LineHeightMenu.vue';
@@ -70,6 +73,15 @@ const groups = computed(() =>
         }))
         .filter((group) => group.items.length > 0),
 );
+const bulmaParts = computed(() => offeredParts(props.config));
+function toggleBulma(event: MouseEvent): void {
+    if (props.disabled || props.locked) return;
+    togglePopover('bulma', event);
+}
+function chooseBulmaPart(part: BulmaPart): void {
+    emit('command', 'bulmaPart', part);
+    open.value = null;
+}
 const count = computed(() => groups.value.length);
 const layoutKey = computed(() =>
     groups.value.map((group) => `${group.name}:${group.items.join(',')}`).join('|'),
@@ -348,7 +360,27 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside));
                 label="Background color"
                 @select="chooseColor('backcolor', $event)"
             />
+            <BulmaPartMenu
+                v-if="open === 'bulma'"
+                :parts="bulmaParts"
+                @select="chooseBulmaPart"
+                @close="open = null"
+            />
         </div>
+        <button
+            v-if="bulmaParts.length"
+            type="button"
+            class="erag-toolbar__bulma"
+            :class="{ 'erag-is-active': open === 'bulma' }"
+            :disabled="disabled || locked"
+            aria-haspopup="menu"
+            :aria-expanded="open === 'bulma'"
+            data-erag-bulma-insert
+            @mousedown.prevent="$emit('command', 'saveSelection')"
+            @click="toggleBulma"
+        >
+            + Bulma
+        </button>
         <div
             v-if="$slots.end"
             class="erag-toolbar__slot erag-toolbar__slot--end"

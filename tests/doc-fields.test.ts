@@ -259,6 +259,11 @@ function version2(blocks: Block[]): Doc {
     return { version: 2, content: blocks };
 }
 
+/** What the schema and htmlToDoc give back: every document comes out as version 3. */
+function version3(blocks: Block[]): Doc {
+    return { version: 3, content: blocks };
+}
+
 /** The paths the schema refuses in a value. It throws when the value passes. */
 function refusedPaths(value: unknown): string[] {
     const result = docSchema.safeParse(value);
@@ -273,12 +278,11 @@ describe('a field for every editor control', () => {
     });
 
     it.each(ROWS)('reads $control', ({ html, blocks }) => {
-        expect(htmlToDoc(html)).toEqual(version2(blocks));
+        expect(htmlToDoc(html)).toEqual(version3(blocks));
     });
 
     it.each(ROWS)('writes $control so that it is read back the same', ({ blocks }) => {
-        const doc = version2(blocks);
-        expect(htmlToDoc(docToHtml(doc))).toEqual(doc);
+        expect(htmlToDoc(docToHtml(version2(blocks)))).toEqual(version3(blocks));
     });
 
     it('reads the first family of a quoted list of fonts', () => {
@@ -377,22 +381,21 @@ describe('what docToHtml writes for the new fields', () => {
     });
 });
 
-describe('the schema and the two versions', () => {
-    it('passes a version 1 document unchanged, and the same document as version 2', () => {
+describe('the schema and the three versions', () => {
+    it('passes a version 1 and a version 2 document, each given back as version 3', () => {
         const first = docSchema.safeParse(sampleDoc());
         if (!first.success) throw new Error(JSON.stringify(first.error.issues));
-        expect(first.data).toEqual(sampleDoc());
-        expect(first.data.version).toBe(1);
+        expect(first.data).toEqual({ ...sampleDoc(), version: 3 });
         const second = { ...sampleDoc(), version: 2 };
-        expect(docSchema.parse(second)).toEqual(second);
+        expect(docSchema.parse(second)).toEqual({ ...sampleDoc(), version: 3 });
     });
 
     it('passes every row of the table above', () => {
         for (const row of ROWS) expect(docSchema.parse(version2(row.blocks))).toBeTruthy();
     });
 
-    it('htmlToDoc writes version 2', () => {
-        expect(htmlToDoc('<p>a</p>').version).toBe(2);
+    it('htmlToDoc writes version 3', () => {
+        expect(htmlToDoc('<p>a</p>').version).toBe(3);
     });
 
     const inline = (node: unknown): unknown => paragraphOf(node as never);

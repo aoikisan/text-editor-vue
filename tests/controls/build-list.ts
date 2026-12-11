@@ -11,6 +11,13 @@ import {
     DEFAULT_FONT_SIZES,
     DEFAULT_LINE_HEIGHTS,
 } from '../../src/constants/editorDefaults';
+import {
+    MARKER_STYLES,
+    QUICK_ACTIONS,
+    TURN_INTO,
+    type QuickKind,
+} from '../../src/components/bulma/quickActionList';
+import { BULMA_COLORS, BULMA_PARTS, BULMA_SIZES, COLUMNS_FROM, TAG_SIZES } from '../../src/doc';
 import type { MenuItemDefinition } from '../../src/types';
 import { mergeDateTimeFormats } from '../../src/utils/dateTime';
 
@@ -31,7 +38,11 @@ export type Drive =
     | { type: 'field'; open: Drive; field: string; input: string }
     | { type: 'option'; open: Drive; field: string; value: string }
     | { type: 'button'; open: Drive; button: string }
-    | { type: 'each'; open: Drive; each: string };
+    | { type: 'each'; open: Drive; each: string }
+    | { type: 'bulma-insert'; part: string }
+    | { type: 'bulma-panel'; control: string; value?: string }
+    | { type: 'quick'; action: string }
+    | { type: 'quick-select'; field: string; value: string };
 
 export interface ControlEntry {
     id: string;
@@ -425,8 +436,86 @@ function surfaceEntries(): ControlEntry[] {
     return entries;
 }
 
+/**
+ * The Bulma insert menu, the settings panel and the quick actions. The panel's controls
+ * are read from the data attributes of its template; the quick actions from the list the
+ * bar itself shows.
+ */
+function bulmaEntries(): ControlEntry[] {
+    const entries: ControlEntry[] = [];
+    for (const part of BULMA_PARTS)
+        entries.push({
+            id: `bulma.insert:${part}`,
+            where: 'Bulma menu',
+            label: `Insert ${part}`,
+            drive: { type: 'bulma-insert', part },
+        });
+    const panel = read('src/components/bulma/BulmaPartPanel.vue');
+    const where = 'Bulma settings panel';
+    const choices: Record<string, readonly string[]> = {
+        color: BULMA_COLORS,
+        size: [...new Set([...BULMA_SIZES, ...TAG_SIZES])],
+        from: COLUMNS_FROM,
+    };
+    for (const [control, values] of Object.entries(choices)) {
+        if (!panel.includes(`:data-erag-bulma-${control}=`))
+            throw new Error(`BulmaPartPanel.vue has no ${control} buttons`);
+        for (const value of values)
+            entries.push({
+                id: `bulma.panel:${control}:${value}`,
+                where,
+                label: `${control}: ${value}`,
+                drive: { type: 'bulma-panel', control, value },
+            });
+    }
+    const named = [...panel.matchAll(/data-erag-bulma-(?:setting|action)="(\w+)"/g)].map(
+        (match) => match[1] ?? '',
+    );
+    if (!named.length) throw new Error('BulmaPartPanel.vue names no settings and no actions');
+    for (const control of new Set(named))
+        entries.push({
+            id: `bulma.panel:${control}`,
+            where,
+            label: control,
+            drive: { type: 'bulma-panel', control },
+        });
+    for (const [kind, actions] of Object.entries(QUICK_ACTIONS) as [QuickKind, typeof actions][]) {
+        for (const action of actions)
+            if (action.options)
+                for (const option of action.options)
+                    entries.push({
+                        id: `quick.${kind}:${action.id}:${option.value || 'default'}`,
+                        where: 'Quick actions',
+                        label: `${kind}: ${action.label} ${option.label}`,
+                        drive: { type: 'quick-select', field: action.id, value: option.value },
+                    });
+            else
+                entries.push({
+                    id: `quick.${kind}:${action.id}`,
+                    where: 'Quick actions',
+                    label: `${kind}: ${action.label}`,
+                    drive: { type: 'quick', action: action.id },
+                });
+    }
+    for (const option of TURN_INTO)
+        entries.push({
+            id: `quick.paragraph:turnInto:${option.value}`,
+            where: 'Quick actions',
+            label: `paragraph: Turn into ${option.label}`,
+            drive: { type: 'quick-select', field: 'turnInto', value: option.value },
+        });
+    for (const style of new Set([...MARKER_STYLES.bulleted, ...MARKER_STYLES.numbered]))
+        entries.push({
+            id: `quick.list:marker:${style}`,
+            where: 'Quick actions',
+            label: `list: Marker ${style}`,
+            drive: { type: 'quick-select', field: 'marker', value: style },
+        });
+    return entries;
+}
+
 export function buildControlList(): ControlList {
-    const entries = [...toolbarEntries(), ...menuEntries(), ...surfaceEntries()];
+    const entries = [...toolbarEntries(), ...menuEntries(), ...surfaceEntries(), ...bulmaEntries()];
     const seen = new Set<string>();
     for (const entry of entries) {
         if (seen.has(entry.id)) throw new Error(`Two controls have the id ${entry.id}`);

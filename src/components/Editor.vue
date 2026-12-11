@@ -28,6 +28,7 @@ import { useEditorInstance } from '../composables/useEditorInstance';
 import { clipboardFragment, useEditorPaste } from '../composables/useEditorPaste';
 import { useEditorResize } from '../composables/useEditorResize';
 import { useEditorSelection } from '../composables/useEditorSelection';
+import { useBulmaEditing } from '../composables/useBulmaEditing';
 import { useNativeEditorCommand } from '../composables/useNativeEditorCommand';
 import { useFullscreen } from '../composables/useFullscreen';
 import { useImageResize } from '../composables/useImageResize';
@@ -58,6 +59,8 @@ import EditorDialogs from './EditorDialogs.vue';
 import EditorMenuBar from './EditorMenuBar.vue';
 import EditorStatusBar from './EditorStatusBar.vue';
 import EditorToolbar from './EditorToolbar.vue';
+import BulmaPartPanel from './bulma/BulmaPartPanel.vue';
+import QuickActions from './bulma/QuickActions.vue';
 import MentionDropdown from './mentions/MentionDropdown.vue';
 import MentionHoverCard from './mentions/MentionHoverCard.vue';
 import MergeTagDropdown from './merge-tags/MergeTagDropdown.vue';
@@ -170,6 +173,16 @@ const { initial: linkInitial, getSelectedAnchor } = useLinkInitial(
     editor.root,
     selection.savedRange,
 );
+const bulma = useBulmaEditing({
+    root: editor.root,
+    config,
+    locked,
+    execute: executeNativeCommand,
+    saveSelection: selection.save,
+    changed: () => syncInput(),
+    runCommand: restoreAndRun,
+    openDialog,
+});
 
 watch(
     () => props.modelValue,
@@ -211,6 +224,7 @@ function syncInput(event?: InputEvent): void {
     selection.update();
     history.update();
     imageResize.refresh();
+    bulma.refresh();
 }
 function handleInput(event: InputEvent): void {
     notice.value = '';
@@ -448,6 +462,7 @@ function handleKeydown(event: KeyboardEvent): void {
 }
 function selectionChanged(): void {
     selection.update();
+    bulma.refresh();
     mentions.handleSelectionChange();
     mergeTags.handleSelectionChange();
     const current = window.getSelection();
@@ -570,10 +585,49 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 x
             </button>
         </p>
+        <QuickActions
+            v-if="bulma.quick.value && bulma.quickMode.value === 'static'"
+            :target="bulma.quick.value"
+            mode="static"
+            :disabled="locked"
+            :active-commands="activeCommands"
+            :offer-button="bulma.parts.value.includes('button')"
+            @command="restoreAndRun"
+            @dialog="openDialog"
+            @link="bulma.linkAction"
+            @edit-address="bulma.editAddress()"
+            @element="bulma.elementAction"
+        />
         <div
             ref="contentWrap"
             class="erag-editor__content-wrap"
+            :class="{ 'erag-editor__content-wrap--bulma-panel': bulma.panelShown.value }"
         >
+            <QuickActions
+                v-if="bulma.quick.value && bulma.quickMode.value === 'floating'"
+                :target="bulma.quick.value"
+                mode="floating"
+                :disabled="locked"
+                :active-commands="activeCommands"
+                :offer-button="bulma.parts.value.includes('button')"
+                :boundary="contentWrap"
+                @command="restoreAndRun"
+                @dialog="openDialog"
+                @link="bulma.linkAction"
+                @edit-address="bulma.editAddress()"
+                @element="bulma.elementAction"
+            />
+            <BulmaPartPanel
+                v-if="bulma.panelShown.value && bulma.node.value && bulma.part.value"
+                :node="bulma.node.value"
+                :element="bulma.part.value"
+                :disabled="locked"
+                @settings="bulma.setSettings"
+                @change="bulma.changePart"
+                @remove="bulma.removePart"
+                @add-image="bulma.addCardImage"
+                @edit-address="bulma.editAddress(bulma.part.value)"
+            />
             <EditorContent
                 :id="props.id"
                 :html="editor.html.value"

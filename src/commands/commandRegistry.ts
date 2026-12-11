@@ -2,6 +2,7 @@ import { executeClipboardCommand, type ClipboardCommandOptions } from './clipboa
 import { insertChecklist, isChecklistActive } from './checklistCommands';
 import { executeFormatCommand, queryFormatState } from './formatCommands';
 import { normalizeMovedBlocks, setListStyle, toggleList } from './listCommands';
+import { isBulmaPart, partHtml } from '../utils/bulmaParts';
 import { insertAtSelection } from '../utils/html';
 import { executeTableCommand } from './tableCommands';
 import { printEditorContent } from './printCommands';
@@ -40,6 +41,9 @@ export function executeEditorCommand(
         return changed;
     }
     if (id === 'hr') return insertAtSelection(root, '<hr><p><br></p>');
+    // The toolbar offers only the parts the configuration names; a name outside the list
+    // of parts inserts nothing.
+    if (id === 'bulmaPart') return isBulmaPart(value) && insertAtSelection(root, partHtml(value));
     if (id === 'anchor')
         return insertAtSelection(
             root,

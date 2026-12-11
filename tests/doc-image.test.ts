@@ -16,7 +16,7 @@ const IMAGES: Array<{ stored: string; image: ImageNode }> = [
 ];
 
 function docOf(image: ImageNode): Doc {
-    return { version: 2, content: [{ type: 'paragraph', content: [image] }] };
+    return { version: 3, content: [{ type: 'paragraph', content: [image] }] };
 }
 
 /** The one image element of the HTML, as a DOM reads it. It throws when there is none. */
@@ -58,7 +58,7 @@ describe('the ratio of an image docToHtml writes', () => {
 
     it('writes the same on an image inside a link', () => {
         const doc: Doc = {
-            version: 2,
+            version: 3,
             content: [
                 {
                     type: 'paragraph',

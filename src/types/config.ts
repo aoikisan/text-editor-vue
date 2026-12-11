@@ -1,3 +1,5 @@
+import type { BulmaPart } from '../doc/schema';
+
 export type EditorMenuName =
     | 'file'
     | 'edit'
@@ -116,6 +118,18 @@ export interface EditorInit {
     timeFormats?: DateTimeFormatOption[];
     tableGridSize?: number;
     helpShortcutText?: string;
+    /**
+     * The Bulma parts the toolbar's Bulma menu inserts: `true` for all seven, or a list of
+     * their names. With it set, a settings panel shows for the part at the caret. The
+     * package ships no Bulma CSS: the page loads it. Default `false`.
+     */
+    bulmaParts?: boolean | BulmaPart[];
+    /**
+     * Quick actions for the title, paragraph, list or link at the caret: in a bar at the
+     * element (`'floating'`) or between the toolbar and the content (`'static'`).
+     * Default `false`.
+     */
+    quickActions?: false | 'floating' | 'static';
     mentions?: boolean | MentionConfig;
     mergeTags?: boolean | MergeTagConfig;
     templates?: boolean | EditorTemplatesConfig;

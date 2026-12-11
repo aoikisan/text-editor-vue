@@ -26,7 +26,7 @@ const ALIGNED: Array<{ align: 'left' | 'center' | 'right'; editor: string; writt
 ];
 
 function docOf(image: ImageNode): Doc {
-    return { version: 2, content: [{ type: 'paragraph', content: [image] }] };
+    return { version: 3, content: [{ type: 'paragraph', content: [image] }] };
 }
 
 /** The one image node of what htmlToDoc reads. It throws when there is not exactly one. */
@@ -95,7 +95,7 @@ describe('the alignment of an image in the document', () => {
 
     it('keeps the alignment of an image inside a link', () => {
         const doc: Doc = {
-            version: 2,
+            version: 3,
             content: [
                 {
                     type: 'paragraph',
@@ -121,11 +121,17 @@ describe('the alignment of an image in the document', () => {
         ]);
     });
 
-    it.each(ALIGNED)('passes align $align, and the document stays version 2', ({ align }) => {
-        const parsed = docSchema.parse(docOf({ type: 'image', src: '/a.png', align }));
-        expect(parsed.version).toBe(2);
-        expect(htmlToDoc(`<p><img src="/a.png" style="${ALIGNED[1]!.editor}"></p>`).version).toBe(
-            2,
-        );
-    });
+    it.each(ALIGNED)(
+        'passes align $align in a version 2 document, read as version 3',
+        ({ align }) => {
+            const parsed = docSchema.parse({
+                ...docOf({ type: 'image', src: '/a.png', align }),
+                version: 2,
+            });
+            expect(parsed.version).toBe(3);
+            expect(
+                htmlToDoc(`<p><img src="/a.png" style="${ALIGNED[1]!.editor}"></p>`).version,
+            ).toBe(3);
+        },
+    );
 });
