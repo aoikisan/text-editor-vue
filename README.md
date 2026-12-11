@@ -104,6 +104,8 @@ The document is version 3: it adds seven Bulma parts. A version 1 or 2 document 
 
 A `color` is `default`, `primary`, `link`, `info`, `success`, `warning` or `danger`; a `size` is `small`, `normal`, `medium` or `large`; a column `size` is `narrow`, `one-quarter`, `one-third`, `half`, `two-thirds`, `three-quarters` or `full`. `htmlToDoc` reads Bulma markup back into these nodes and drops the classes it does not know.
 
+Version 3 also gives a `heading` an optional `size` from 1 to 6, written as `class="title is-<size>"`, and a `paragraph` an optional `lead: true`, written as `class="is-size-5"` (Bulma has no lead class). A version 1 or 2 document that holds either one is refused.
+
 Two editor options, both off by default:
 
 ```vue
@@ -114,7 +116,7 @@ Two editor options, both off by default:
 ```
 
 - `bulmaParts`: `true` for all seven, or a list of part names. The toolbar's "+ Bulma" menu inserts them, and a settings panel beside the content changes the part at the caret: colors, sizes, switches, columns, tags, footer links, the card image, and "Remove part", which keeps the part's text. A panel change is made on the part directly, as the table properties are, and is not on the browser's undo stack.
-- `quickActions`: `'floating'` puts a bar of actions at the title, paragraph, list item or link at the caret; `'static'` puts it between the toolbar and the content and names the element.
+- `quickActions`: `'floating'` puts a bar of actions at the title, paragraph, list item or link at the caret; `'static'` puts it between the toolbar and the content and names the element. A title gets a size select and a paragraph a "Lead" button, which change the element's class directly, as the panel does.
 
 The default limits are 64 levels of nesting, 20000 nodes, 100000 characters in one text, 2048 characters in an address and 2000000 in a data image.
 
