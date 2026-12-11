@@ -1,8 +1,10 @@
+import { LEAD_CLASS } from '../../doc/bulmaClasses';
 import { LIST_STYLES } from '../../doc/schema';
 
 /** The kinds of element quick actions are offered for. */
 export type QuickKind = 'title' | 'paragraph' | 'list' | 'link';
 export type LinkAction = 'open' | 'newTab' | 'button' | 'unlink';
+export type ElementAction = 'size' | 'lead';
 
 /**
  * One quick action: an editor command, a dialog, an action on a link, or the link dialog
@@ -17,12 +19,17 @@ export interface QuickAction {
     dialog?: string;
     link?: LinkAction;
     editAddress?: true;
+    /** A change to the element's own Bulma class: its title size, or lead on or off. */
+    element?: ElementAction;
+    /** Shown as a select of these options instead of a button. */
+    options?: { label: string; value: string }[];
     /** An active command, a heading level, or the kind of list. */
     pressed?:
         | { active: string }
         | { level: string }
         | { list: 'bulleted' | 'numbered' }
-        | { target: '_blank' };
+        | { target: '_blank' }
+        | { className: string };
 }
 
 const bold: QuickAction = {
@@ -69,6 +76,19 @@ export const QUICK_ACTIONS: Record<QuickKind, QuickAction[]> = {
         heading(1),
         heading(2),
         heading(3),
+        {
+            id: 'size',
+            text: 'Aa',
+            label: 'Title size',
+            element: 'size',
+            options: [
+                { label: 'Default size', value: '' },
+                ...[1, 2, 3, 4, 5, 6].map((size) => ({
+                    label: `Size ${size}`,
+                    value: String(size),
+                })),
+            ],
+        },
         bold,
         left,
         center,
@@ -84,6 +104,13 @@ export const QUICK_ACTIONS: Record<QuickKind, QuickAction[]> = {
             label: 'Underline',
             command: 'underline',
             pressed: { active: 'underline' },
+        },
+        {
+            id: 'lead',
+            text: 'Lead',
+            label: 'Lead size',
+            element: 'lead',
+            pressed: { className: LEAD_CLASS },
         },
         left,
         center,

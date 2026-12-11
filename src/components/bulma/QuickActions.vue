@@ -6,6 +6,7 @@ import {
     MARKER_STYLES,
     QUICK_ACTIONS,
     TURN_INTO,
+    type ElementAction,
     type LinkAction,
     type QuickAction,
 } from './quickActionList';
@@ -24,6 +25,7 @@ const emit = defineEmits<{
     dialog: [name: string];
     link: [action: LinkAction];
     editAddress: [];
+    element: [action: ElementAction, value?: string];
 }>();
 
 const NAMES: Record<QuickTarget['kind'], string> = {
@@ -59,7 +61,23 @@ function pressed(action: QuickAction): boolean | undefined {
     if ('active' in how) return Boolean(props.activeCommands[how.active]);
     if ('level' in how) return element.tagName.toLowerCase() === how.level;
     if ('list' in how) return listKind.value === how.list;
+    if ('className' in how) return element.classList.contains(how.className);
     return element.getAttribute('target') === how.target;
+}
+
+/** The title size the heading shows now, as its select's value; '' for none. */
+const titleSize = computed(() => {
+    const element = props.target.element;
+    if (!element.classList.contains('title')) return '';
+    return (
+        [1, 2, 3, 4, 5, 6].map(String).find((size) => element.classList.contains(`is-${size}`)) ??
+        ''
+    );
+});
+
+/** The select changes only the element's own class; it needs no caret of its own. */
+function chooseOption(action: QuickAction, event: Event): void {
+    if (action.element) emit('element', action.element, (event.target as HTMLSelectElement).value);
 }
 
 /** The address of a link is its button's text, so the bar shows where it goes. */
@@ -74,6 +92,7 @@ function run(action: QuickAction): void {
     else if (action.dialog) emit('dialog', action.dialog);
     else if (action.link) emit('link', action.link);
     else if (action.editAddress) emit('editAddress');
+    else if (action.element) emit('element', action.element);
 }
 
 const markerStyles = computed(() => MARKER_STYLES[listKind.value]);
@@ -107,22 +126,44 @@ function keepCaret(): void {
             class="erag-quick-actions__name"
             >{{ NAMES[target.kind] }}</span
         >
-        <button
+        <template
             v-for="action in actions"
             :key="action.id"
-            type="button"
-            class="erag-quick-actions__button"
-            :class="{ 'erag-is-active': pressed(action) }"
-            :disabled="disabled"
-            :aria-label="action.label"
-            :title="action.label"
-            :aria-pressed="pressed(action)"
-            :data-erag-quick="action.id"
-            @mousedown.prevent
-            @click="run(action)"
         >
-            {{ textOf(action) }}
-        </button>
+            <select
+                v-if="action.options"
+                class="erag-quick-actions__select"
+                :aria-label="action.label"
+                :title="action.label"
+                :value="titleSize"
+                :disabled="disabled"
+                :data-erag-quick="action.id"
+                @change="chooseOption(action, $event)"
+            >
+                <option
+                    v-for="option in action.options"
+                    :key="option.value"
+                    :value="option.value"
+                >
+                    {{ option.label }}
+                </option>
+            </select>
+            <button
+                v-else
+                type="button"
+                class="erag-quick-actions__button"
+                :class="{ 'erag-is-active': pressed(action) }"
+                :disabled="disabled"
+                :aria-label="action.label"
+                :title="action.label"
+                :aria-pressed="pressed(action)"
+                :data-erag-quick="action.id"
+                @mousedown.prevent
+                @click="run(action)"
+            >
+                {{ textOf(action) }}
+            </button>
+        </template>
         <select
             v-if="target.kind === 'paragraph'"
             class="erag-quick-actions__select"

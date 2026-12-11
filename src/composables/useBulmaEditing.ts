@@ -14,7 +14,10 @@ import {
 } from '../utils/bulmaParts';
 import { selectionElement } from '../utils/selection';
 import type { ResolvedEditorInit } from '../types';
-import type { QuickKind } from '../components/bulma/quickActionList';
+import type { ElementAction, QuickKind } from '../components/bulma/quickActionList';
+import { LEAD_CLASS } from '../doc/bulmaClasses';
+
+const TITLE_SIZES = ['1', '2', '3', '4', '5', '6'];
 
 export interface QuickTarget {
     kind: QuickKind;
@@ -190,6 +193,28 @@ export function useBulmaEditing(options: Options) {
         });
     }
 
+    /**
+     * A title's Bulma size ('' for none) or a paragraph's lead, changed on the element
+     * directly, as the panel's changes are. Only the size classes are touched.
+     */
+    function elementAction(action: ElementAction, value = ''): void {
+        const target = quick.value;
+        if (!target) return;
+        if (action === 'size' && target.kind === 'title')
+            replaceWithChanged(target.element, (copy) => {
+                copy.classList.remove('title', ...TITLE_SIZES.map((size) => `is-${size}`));
+                if (TITLE_SIZES.includes(value)) copy.classList.add('title', `is-${value}`);
+                if (!copy.classList.length) copy.removeAttribute('class');
+                return true;
+            });
+        if (action === 'lead' && target.kind === 'paragraph')
+            replaceWithChanged(target.element, (copy) => {
+                copy.classList.toggle(LEAD_CLASS);
+                if (!copy.classList.length) copy.removeAttribute('class');
+                return true;
+            });
+    }
+
     return {
         part,
         node,
@@ -204,5 +229,6 @@ export function useBulmaEditing(options: Options) {
         addCardImage,
         editAddress,
         linkAction,
+        elementAction,
     };
 }

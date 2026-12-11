@@ -596,6 +596,7 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
             @dialog="openDialog"
             @link="bulma.linkAction"
             @edit-address="bulma.editAddress()"
+            @element="bulma.elementAction"
         />
         <div
             ref="contentWrap"
@@ -614,6 +615,7 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 @dialog="openDialog"
                 @link="bulma.linkAction"
                 @edit-address="bulma.editAddress()"
+                @element="bulma.elementAction"
             />
             <BulmaPartPanel
                 v-if="bulma.panelShown.value && bulma.node.value && bulma.part.value"

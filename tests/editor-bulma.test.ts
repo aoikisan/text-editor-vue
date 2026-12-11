@@ -314,4 +314,72 @@ describe('quick actions', () => {
         await caretIn(content, must(content.querySelector('a'), 'the link'));
         expect(host.querySelector('[data-erag-quick="button"]')).toBeNull();
     });
+
+    it('sets a title size and takes it off again, keeping other classes (O74)', async () => {
+        const { host, content, published } = await mountEditor(
+            '<h2 class="has-text-centered">Open house</h2>',
+            { quickActions: 'static' },
+        );
+        await caretIn(content, must(content.querySelector('h2'), 'the heading'));
+        const size = must(
+            host.querySelector<HTMLSelectElement>('select[data-erag-quick="size"]'),
+            'the size select',
+        );
+        expect(size.value).toBe('');
+        size.value = '1';
+        size.dispatchEvent(new Event('change'));
+        await nextTick();
+        expect(content.querySelector('h2')?.className).toBe('has-text-centered title is-1');
+        expect(htmlToDoc(must(published.at(-1), 'a publish')).content[0]).toMatchObject({
+            type: 'heading',
+            level: 2,
+            size: 1,
+        });
+        const again = must(
+            host.querySelector<HTMLSelectElement>('select[data-erag-quick="size"]'),
+            'the size select, after the change',
+        );
+        expect(again.value).toBe('1');
+        again.value = '';
+        again.dispatchEvent(new Event('change'));
+        await nextTick();
+        expect(content.querySelector('h2')?.className).toBe('has-text-centered');
+    });
+
+    it('turns lead on and off for a paragraph, shown as pressed (O74)', async () => {
+        const { host, content, published } = await mountEditor('<p>Come and see.</p>', {
+            quickActions: 'static',
+        });
+        await caretIn(content, must(content.querySelector('p'), 'the paragraph'));
+        const lead = (): HTMLElement =>
+            must(host.querySelector<HTMLElement>('[data-erag-quick="lead"]'), 'the lead button');
+        expect(lead().getAttribute('aria-pressed')).toBe('false');
+        click(lead(), 'lead');
+        await nextTick();
+        expect(content.querySelector('p')?.className).toBe('is-size-5');
+        expect(lead().getAttribute('aria-pressed')).toBe('true');
+        expect(htmlToDoc(must(published.at(-1), 'a publish')).content[0]).toMatchObject({
+            type: 'paragraph',
+            lead: true,
+        });
+        click(lead(), 'lead');
+        await nextTick();
+        expect(content.querySelector('p')?.hasAttribute('class')).toBe(false);
+    });
+
+    it('changes no size or lead in readonly mode', async () => {
+        const { host, content } = await mountEditor('<p>Come.</p>', {
+            quickActions: 'static',
+            readonly: true,
+        });
+        await caretIn(content, must(content.querySelector('p'), 'the paragraph'));
+        const lead = must(
+            host.querySelector<HTMLButtonElement>('[data-erag-quick="lead"]'),
+            'lead',
+        );
+        expect(lead.disabled).toBe(true);
+        click(lead, 'lead');
+        await nextTick();
+        expect(content.querySelector('p')?.hasAttribute('class')).toBe(false);
+    });
 });
