@@ -44,7 +44,14 @@ import {
     type TextNode,
     type VideoNode,
 } from './schema';
-import { isBulmaButton, readBulmaPart, readButton, type PartReader } from './fromHtmlBulma';
+import {
+    isBulmaButton,
+    leadOf,
+    readBulmaPart,
+    readButton,
+    titleSizeOf,
+    type PartReader,
+} from './fromHtmlBulma';
 import { ANCHOR_PREFIX, INDENT_STEP, anchorIds, forEachInline } from './walk';
 
 interface Format {
@@ -550,6 +557,7 @@ function readBlock(element: Element, tag: string): Block[] {
                 type: 'paragraph',
                 ...(align ? { align } : {}),
                 ...(indent ? { indent } : {}),
+                ...leadOf(element),
                 content: readInlineChildren(element, formatOf(element, tag, PLAIN), false),
             },
         ];
@@ -564,6 +572,7 @@ function readBlock(element: Element, tag: string): Block[] {
                 level: Number(heading[1]) as 1 | 2 | 3 | 4 | 5 | 6,
                 ...(align ? { align } : {}),
                 ...(indent ? { indent } : {}),
+                ...titleSizeOf(element),
                 content: readInlineChildren(element, PLAIN, false),
             },
         ];

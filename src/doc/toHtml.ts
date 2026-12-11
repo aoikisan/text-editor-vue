@@ -21,10 +21,12 @@ import {
     buttonClasses,
     columnClasses,
     columnsClasses,
+    LEAD_CLASS,
     messageClasses,
     notificationClasses,
     tagClasses,
     tagsClasses,
+    titleClasses,
 } from './bulmaClasses';
 import { ANCHOR_PREFIX, INDENT_STEP, anchorIds } from './walk';
 
@@ -282,11 +284,14 @@ function blockToHtml(node: Block, anchors: Set<string>): string {
         content.map((child) => blockToHtml(child, anchors)).join('');
     switch (node.type) {
         case 'paragraph':
-            return `<p${blockStyle(node.align, node.indent)}>${inline(node.content)}</p>`;
+            return `<p${node.lead ? classAttribute(LEAD_CLASS) : ''}${blockStyle(
+                node.align,
+                node.indent,
+            )}>${inline(node.content)}</p>`;
         case 'heading':
-            return `<h${node.level}${blockStyle(node.align, node.indent)}>${inline(
-                node.content,
-            )}</h${node.level}>`;
+            return `<h${node.level}${
+                node.size === undefined ? '' : classAttribute(titleClasses(node.size))
+            }${blockStyle(node.align, node.indent)}>${inline(node.content)}</h${node.level}>`;
         case 'quote':
             return `<blockquote>${blocks(node.content)}</blockquote>`;
         case 'codeBlock':

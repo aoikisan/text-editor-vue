@@ -72,6 +72,14 @@ export function columnsClasses(node: Omit<ColumnsNode, 'type' | 'columns'>): str
     ]);
 }
 
+/** A heading's Bulma title size, or no class for a heading without one. */
+export function titleClasses(size: number | undefined): string {
+    return size === undefined ? '' : `title is-${size}`;
+}
+
+/** Bulma has no lead class: a lead paragraph is its `is-size-5`, 1.25rem. */
+export const LEAD_CLASS = 'is-size-5';
+
 export function columnClasses(node: Pick<ColumnNode, 'size'>): string {
     return names(['column', node.size ? `is-${node.size}` : '']);
 }

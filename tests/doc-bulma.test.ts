@@ -270,3 +270,51 @@ describe('htmlToDoc and Bulma markup it was not written by', () => {
         expect(htmlToDoc('<div class="tags"><span class="tag"> </span></div>')).toEqual(docOf());
     });
 });
+
+describe('a heading size and a lead paragraph (O74)', () => {
+    const title = (size?: number): Block => ({
+        type: 'heading',
+        level: 2,
+        ...(size === undefined ? {} : { size }),
+        content: [{ type: 'text', text: 'Open house' }],
+    });
+    const lead: Block = {
+        type: 'paragraph',
+        lead: true,
+        content: [{ type: 'text', text: 'Come.' }],
+    };
+
+    it.each([1, 2, 3, 4, 5, 6])(
+        'writes a heading of size %i as a Bulma title, and reads it back',
+        (size) => {
+            const html = docToHtml(docOf(title(size)));
+            expect(html).toBe(`<h2 class="title is-${size}">Open house</h2>`);
+            expect(htmlToDoc(html)).toEqual(docOf(title(size)));
+        },
+    );
+
+    it('writes a lead paragraph as is-size-5, and reads it back', () => {
+        const html = docToHtml(docOf(lead));
+        expect(html).toBe('<p class="is-size-5">Come.</p>');
+        expect(htmlToDoc(html)).toEqual(docOf(lead));
+    });
+
+    it('refuses a size outside 1 to 6, and a lead that is not true', () => {
+        expect(docSchema.safeParse(docOf(title(3))).success).toBe(true);
+        for (const size of [0, 7, 2.5])
+            expect(refusedPaths(docOf(title(size)))).toEqual(['content.0.size']);
+        expect(refusedPaths(docOf({ ...lead, lead: false } as never))).toEqual(['content.0.lead']);
+    });
+
+    it('refuses either field in a document of version 2', () => {
+        expect(docSchema.safeParse({ version: 2, content: [title()] }).success).toBe(true);
+        expect(refusedPaths({ version: 2, content: [title(1)] })).toEqual(['version']);
+        expect(refusedPaths({ version: 2, content: [lead] })).toEqual(['version']);
+    });
+
+    it('reads a bare title class, or a size it does not know, as no size', () => {
+        expect(htmlToDoc('<h2 class="title">Open house</h2>')).toEqual(docOf(title()));
+        expect(htmlToDoc('<h2 class="title is-7">Open house</h2>')).toEqual(docOf(title()));
+        expect(htmlToDoc('<h2 class="is-3">Open house</h2>')).toEqual(docOf(title()));
+    });
+});

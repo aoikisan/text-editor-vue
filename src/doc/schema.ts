@@ -69,6 +69,8 @@ export const MAX_COLUMNS = 12;
 export const MAX_TAGS = 50;
 export const MAX_TAG_LENGTH = 100;
 export const MAX_CARD_FOOTER_LINKS = 3;
+/** Bulma's title sizes are `is-1` to `is-6`. */
+export const MAX_TITLE_SIZE = 6;
 export const MAX_FOOTER_TEXT_LENGTH = 100;
 
 export const MARKS = ['bold', 'italic', 'underline', 'strike', 'sup', 'sub', 'code'] as const;
@@ -174,6 +176,8 @@ export interface ParagraphNode {
     type: 'paragraph';
     align?: Alignment | undefined;
     indent?: number | undefined;
+    /** Version 3: a larger paragraph, written as Bulma's `is-size-5`. */
+    lead?: true | undefined;
     content: Inline[];
 }
 export interface HeadingNode {
@@ -181,6 +185,8 @@ export interface HeadingNode {
     level: 1 | 2 | 3 | 4 | 5 | 6;
     align?: Alignment | undefined;
     indent?: number | undefined;
+    /** Version 3: Bulma's title size 1 to 6, written as `title is-<size>`. */
+    size?: number | undefined;
     content: Inline[];
 }
 export interface QuoteNode {
@@ -597,6 +603,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         type: z.literal('paragraph'),
         align: alignment.optional(),
         indent: indent.optional(),
+        lead: z.literal(true).optional(),
         content: z.array(inline),
     });
     const heading = z.strictObject({
@@ -611,6 +618,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         ]),
         align: alignment.optional(),
         indent: indent.optional(),
+        size: z.int().min(1).max(MAX_TITLE_SIZE).optional(),
         content: z.array(inline),
     });
     const quote = z.strictObject({ type: z.literal('quote'), content: blocks });
@@ -665,7 +673,7 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
             content: blocks,
         })
         .refine((value) => value.version === 3 || !holdsBulmaPart(value.content), {
-            message: 'a Bulma part needs a document of version 3',
+            message: 'a Bulma part, a heading size or a lead needs a document of version 3',
             path: ['version'],
         })
         // Every node of version 1 and 2 is a node of version 3, so the upgrade is the number.
@@ -682,15 +690,19 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
 
 const BULMA_BLOCK_TYPES = new Set<string>(BULMA_PARTS);
 
-/** Whether the blocks hold a Bulma part anywhere, a button inside a line of text included. */
+/**
+ * Whether the blocks hold anything of version 3 anywhere: a Bulma part, a button inside a
+ * line of text, a heading's `size` or a paragraph's `lead`.
+ */
 export function holdsBulmaPart(blocks: Block[]): boolean {
     const inlineHolds = (nodes: Inline[]): boolean => nodes.some((node) => node.type === 'button');
     return blocks.some((block) => {
         if (BULMA_BLOCK_TYPES.has(block.type)) return true;
         switch (block.type) {
             case 'paragraph':
+                return block.lead !== undefined || inlineHolds(block.content);
             case 'heading':
-                return inlineHolds(block.content);
+                return block.size !== undefined || inlineHolds(block.content);
             case 'quote':
                 return holdsBulmaPart(block.content);
             case 'list':

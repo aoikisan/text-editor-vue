@@ -1,4 +1,5 @@
 import { isSafeUrl } from '../utils/url';
+import { LEAD_CLASS } from './bulmaClasses';
 import {
     BULMA_COLORS,
     BULMA_SIZES,
@@ -9,6 +10,7 @@ import {
     MAX_FOOTER_TEXT_LENGTH,
     MAX_TAG_LENGTH,
     MAX_TAGS,
+    MAX_TITLE_SIZE,
     type Block,
     type BulmaColor,
     type BulmaSize,
@@ -31,6 +33,19 @@ export interface PartReader {
 
 function hasClass(element: Element, name: string): boolean {
     return element.classList.contains(name);
+}
+
+/** A heading's Bulma title size: `title` with `is-1` to `is-6`. A bare `title` has none. */
+export function titleSizeOf(element: Element): { size: number } | Record<string, never> {
+    if (!hasClass(element, 'title')) return {};
+    for (let size = 1; size <= MAX_TITLE_SIZE; size += 1)
+        if (hasClass(element, `is-${size}`)) return { size };
+    return {};
+}
+
+/** A lead paragraph: Bulma's `is-size-5`, as `docToHtml` writes it. */
+export function leadOf(element: Element): { lead: true } | Record<string, never> {
+    return hasClass(element, LEAD_CLASS) ? { lead: true } : {};
 }
 
 function tagOf(element: Element): string {
