@@ -26,14 +26,15 @@ writing document version 3.
   fixed settings. A change there changes the part's classes, and so its node. The panel
   also adds and removes columns, tags and card footer links, and removes the part while
   keeping its text.
+- A heading has an optional `size` (1 to 6, written `title is-<n>`) and a paragraph an
+  optional `lead` (written `is-size-5`), in version 3 only; the title and paragraph
+  quick actions set them (decided 2026-12-11, O74, "Add them").
 - With both options unset, the editor renders as 1.9.0 does.
 - Each new test fails on `main` and passes on the branch; lint, typecheck, tests and
   build pass; the control list names the new controls.
 
 ## Out of scope
 
-- Heading size and lead text as quick actions (open point O74, left out unless
-  answered otherwise).
 - Everything of the page builder: elements, layers, inspector, drag and drop, locked
   zones.
 - Bulma parts not named above, and Bulma CSS in the package.
@@ -61,6 +62,8 @@ writing document version 3.
    and is not on the browser's undo stack: measured in Chrome on 2026-12-11,
    `insertHTML` over a part nests or merges it however the range is drawn, so the
    planned "one undo step" could not be kept with the editor's native undo.
+   7a. **Heading size and lead** (O74) - the two fields in the schema with the version
+   gate, their classes out and in, and the size and lead quick actions.
 8. **Controls and docs** - the control list and a case for each new control; the README
    names the options and the nodes.
 9. **Proof** - each test run against `main` to show it fails there, then the full check
