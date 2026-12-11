@@ -1,6 +1,6 @@
 # Bulma parts and quick actions
 
-**Status:** proposed
+**Status:** active
 
 ## What & Why
 
