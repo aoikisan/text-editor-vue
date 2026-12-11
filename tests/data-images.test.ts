@@ -12,7 +12,7 @@ const DATA_IMAGE =
 const REFUSAL = 'A data image is not allowed here. Enter the address of an image file.';
 
 function docWith(src: string): unknown {
-    return { version: 2, content: [{ type: 'paragraph', content: [{ type: 'image', src }] }] };
+    return { version: 3, content: [{ type: 'paragraph', content: [{ type: 'image', src }] }] };
 }
 
 function refusedPaths(value: unknown, schema = docSchema): string[] {

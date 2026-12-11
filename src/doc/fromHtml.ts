@@ -3,6 +3,7 @@ import {
     ALIGNMENTS,
     ANCHOR_ID_PATTERN,
     BORDER_STYLES,
+    type ButtonNode,
     CELL_SCOPES,
     COLOR_PATTERN,
     DOC_VERSION,
@@ -43,6 +44,7 @@ import {
     type TextNode,
     type VideoNode,
 } from './schema';
+import { isBulmaButton, readBulmaPart, readButton, type PartReader } from './fromHtmlBulma';
 import { ANCHOR_PREFIX, INDENT_STEP, anchorIds, forEachInline } from './walk';
 
 interface Format {
@@ -338,6 +340,10 @@ function readInline(element: Element, inherited: Format, inLink: boolean): Inlin
         return audio ? [audio] : [];
     }
     const format = formatOf(element, tag, inherited);
+    if (!inLink && isBulmaButton(element)) {
+        const button = buttonNode(element, format);
+        if (button) return [button];
+    }
     if (tag === 'a' && !inLink) {
         const anchorId = anchorIdOf(element);
         if (anchorId)
@@ -360,6 +366,24 @@ function readInline(element: Element, inherited: Format, inLink: boolean): Inlin
     if (BLOCKS.has(tag) && nodes.length > 0) nodes.push({ type: 'break' });
     return nodes;
 }
+
+/** A link drawn as a Bulma button keeps only its text, as a button node holds no more. */
+function buttonNode(element: Element, format: Format): ButtonNode | null {
+    const content = readInlineChildren(element, format, true).filter(
+        (node): node is TextNode => node.type === 'text',
+    );
+    return readButton(element, content);
+}
+
+const PART_READER: PartReader = {
+    blocks: (element) => readBlocks(element),
+    title: (element) => {
+        if (!element) return undefined;
+        const content = readInlineChildren(element, PLAIN, false);
+        return isBlank(content) ? undefined : content;
+    },
+    image: (element) => imageNode(element),
+};
 
 function isBlank(run: Inline[]): boolean {
     return run.every((node) => node.type === 'text' && node.text.trim() === '');
@@ -561,6 +585,10 @@ function readBlock(element: Element, tag: string): Block[] {
     if (tag === 'table') {
         const rows = readTableRows(element);
         return rows.length > 0 ? [{ type: 'table', ...readTableProperties(element), rows }] : [];
+    }
+    if (tag === 'div' || tag === 'article') {
+        const part = readBulmaPart(element, PART_READER);
+        if (part) return part;
     }
     // A container: its blocks are kept, and its alignment goes to those that have none.
     const align = alignOf(element);

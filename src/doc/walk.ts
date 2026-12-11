@@ -6,19 +6,37 @@ export const ANCHOR_PREFIX = 'doc-';
 /** The pixels one step of indent is: what the editor's own indent uses. */
 export const INDENT_STEP = 40;
 
-/** Calls `visit` with every inline node of the blocks, the content of a link included. */
+function visitRun(nodes: Inline[], visit: (node: Inline | LinkContent) => void): void {
+    for (const node of nodes) {
+        visit(node);
+        if (node.type === 'link') node.content.forEach(visit);
+        if (node.type === 'button') node.content.forEach(visit);
+    }
+}
+
+/**
+ * Calls `visit` with every inline node of the blocks: the content of a link and a button,
+ * and the titles of a message and a card, included.
+ */
 export function forEachInline(blocks: Block[], visit: (node: Inline | LinkContent) => void): void {
     for (const block of blocks) {
         switch (block.type) {
             case 'paragraph':
             case 'heading':
-                for (const node of block.content) {
-                    visit(node);
-                    if (node.type === 'link') node.content.forEach(visit);
-                }
+                visitRun(block.content, visit);
                 break;
             case 'quote':
+            case 'box':
+            case 'notification':
                 forEachInline(block.content, visit);
+                break;
+            case 'message':
+            case 'card':
+                visitRun(block.title ?? [], visit);
+                forEachInline(block.content, visit);
+                break;
+            case 'columns':
+                for (const column of block.columns) forEachInline(column.content, visit);
                 break;
             case 'list':
                 for (const item of block.items) forEachInline(item.content, visit);

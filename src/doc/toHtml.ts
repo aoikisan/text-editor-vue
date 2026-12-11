@@ -2,7 +2,15 @@ import {
     createDocSchema,
     docSchema,
     type Block,
+    type BulmaColor,
+    type BulmaSize,
+    type ButtonNode,
+    type CardNode,
+    type ColumnsNode,
     type DocLimits,
+    type MessageNode,
+    type NotificationNode,
+    type TagsNode,
     type ImageNode,
     type Inline,
     type LinkContent,
@@ -93,6 +101,47 @@ function imageStyle(align: ImageNode['align']): string {
     return styleAttribute([...margins, ...IMAGE_RATIO]);
 }
 
+/**
+ * A class attribute of the names that are not empty. Every name comes from the fixed
+ * lists of the schema, never from the document's text.
+ */
+function classAttribute(names: string[]): string {
+    return attribute('class', names.filter(Boolean).join(' '));
+}
+
+function colorClass(color: BulmaColor): string {
+    return color === 'default' ? '' : `is-${color}`;
+}
+
+function sizeClass(size: BulmaSize): string {
+    return size === 'normal' ? '' : `is-${size}`;
+}
+
+/** The close button of a notification or a message. It carries no script of its own. */
+export const CLOSE_BUTTON = '<button class="delete" type="button" aria-label="Close"></button>';
+
+/** A link's address, with the anchor's prefix when it points at an anchor of this document. */
+function linkHref(href: string, anchors: Set<string>): string {
+    const target = href.startsWith('#') ? href.slice(1) : null;
+    return target !== null && anchors.has(target) ? `#${ANCHOR_PREFIX}${target}` : href;
+}
+
+const NEW_TAB = ' target="_blank" rel="noopener noreferrer"';
+
+function buttonToHtml(node: ButtonNode, anchors: Set<string>): string {
+    return (
+        `<a${classAttribute([
+            'button',
+            colorClass(node.color),
+            sizeClass(node.size),
+            node.light ? 'is-light' : '',
+            node.outlined ? 'is-outlined' : '',
+            node.rounded ? 'is-rounded' : '',
+        ])}${attribute('href', linkHref(node.href, anchors))}${node.newTab ? NEW_TAB : ''}>` +
+        `${node.content.map(textToHtml).join('')}</a>`
+    );
+}
+
 function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string {
     switch (node.type) {
         case 'text':
@@ -107,18 +156,16 @@ function inlineToHtml(node: Inline | LinkContent, anchors: Set<string>): string 
                 imageStyle(node.align) +
                 '>'
             );
-        case 'link': {
+        case 'link':
             // A link to an anchor of this document follows the anchor's prefix.
-            const target = node.href.startsWith('#') ? node.href.slice(1) : null;
-            const href =
-                target !== null && anchors.has(target) ? `#${ANCHOR_PREFIX}${target}` : node.href;
             return (
-                `<a${attribute('href', href)}` +
+                `<a${attribute('href', linkHref(node.href, anchors))}` +
                 (node.title ? attribute('title', node.title) : '') +
-                (node.newTab ? ' target="_blank" rel="noopener noreferrer"' : '') +
+                (node.newTab ? NEW_TAB : '') +
                 `>${node.content.map((child) => inlineToHtml(child, anchors)).join('')}</a>`
             );
-        }
+        case 'button':
+            return buttonToHtml(node, anchors);
         case 'anchor':
             return `<a${attribute('id', `${ANCHOR_PREFIX}${node.id}`)}></a>`;
         case 'video':
@@ -176,6 +223,88 @@ function cellToHtml(cell: TableCell, padding: number | undefined, anchors: Set<s
     );
 }
 
+function notificationToHtml(node: NotificationNode, inner: string): string {
+    return (
+        `<div${classAttribute(['notification', colorClass(node.color), node.light ? 'is-light' : ''])}>` +
+        `${node.close ? CLOSE_BUTTON : ''}${inner}</div>`
+    );
+}
+
+function messageToHtml(node: MessageNode, title: string, inner: string): string {
+    const header =
+        node.title || node.close
+            ? `<div class="message-header">${node.title ? `<p>${title}</p>` : ''}${
+                  node.close ? CLOSE_BUTTON : ''
+              }</div>`
+            : '';
+    return (
+        `<article${classAttribute(['message', colorClass(node.color), sizeClass(node.size)])}>` +
+        `${header}<div class="message-body">${inner}</div></article>`
+    );
+}
+
+function tagsToHtml(node: TagsNode): string {
+    const items = node.items
+        .map(
+            (item) =>
+                `<span${classAttribute([
+                    'tag',
+                    colorClass(item.color),
+                    item.light ? 'is-light' : '',
+                    item.rounded ? 'is-rounded' : '',
+                ])}>${escapeHtml(item.text)}</span>`,
+        )
+        .join('');
+    const size = node.size === 'normal' ? '' : `are-${node.size}`;
+    return `<div${classAttribute(['tags', size])}>${items}</div>`;
+}
+
+function columnsToHtml(node: ColumnsNode, column: (content: Block[]) => string): string {
+    const columns = node.columns
+        .map(
+            (item) =>
+                `<div${classAttribute(['column', item.size ? `is-${item.size}` : ''])}>${column(
+                    item.content,
+                )}</div>`,
+        )
+        .join('');
+    return `<div${classAttribute([
+        'columns',
+        node.gap !== undefined ? `is-${node.gap}` : '',
+        node.vcentered ? 'is-vcentered' : '',
+        node.centered ? 'is-centered' : '',
+        node.from === 'tablet' ? '' : `is-${node.from}`,
+    ])}>${columns}</div>`;
+}
+
+function cardToHtml(node: CardNode, title: string, inner: string, anchors: Set<string>): string {
+    const image = node.image
+        ? `<div class="card-image"><figure class="image"><img${attribute(
+              'src',
+              node.image.src,
+          )}${attribute('alt', node.image.alt ?? '')}></figure></div>`
+        : '';
+    const header = node.title
+        ? `<header class="card-header"><p class="card-header-title">${title}</p></header>`
+        : '';
+    const footer =
+        node.footer.length > 0
+            ? `<footer class="card-footer">${node.footer
+                  .map(
+                      (item) =>
+                          `<a class="card-footer-item"${attribute(
+                              'href',
+                              linkHref(item.href, anchors),
+                          )}${item.newTab ? NEW_TAB : ''}>${escapeHtml(item.text)}</a>`,
+                  )
+                  .join('')}</footer>`
+            : '';
+    return (
+        `<div class="card">${image}${header}` +
+        `<div class="card-content"><div class="content">${inner}</div></div>${footer}</div>`
+    );
+}
+
 function blockToHtml(node: Block, anchors: Set<string>): string {
     const inline = (content: Inline[]): string =>
         content.map((child) => inlineToHtml(child, anchors)).join('');
@@ -229,6 +358,18 @@ function blockToHtml(node: Block, anchors: Set<string>): string {
                 .join('');
             return `<table${tableStyle(node)}><tbody>${rows}</tbody></table>`;
         }
+        case 'box':
+            return `<div class="box">${blocks(node.content)}</div>`;
+        case 'notification':
+            return notificationToHtml(node, blocks(node.content));
+        case 'message':
+            return messageToHtml(node, inline(node.title ?? []), blocks(node.content));
+        case 'tags':
+            return tagsToHtml(node);
+        case 'columns':
+            return columnsToHtml(node, blocks);
+        case 'card':
+            return cardToHtml(node, inline(node.title ?? []), blocks(node.content), anchors);
     }
 }
 

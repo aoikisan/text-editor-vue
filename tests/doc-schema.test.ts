@@ -30,10 +30,10 @@ describe('docSchema, where there is no DOM', () => {
         expect(typeof DOMParser).toBe('undefined');
     });
 
-    it('passes a document that holds every kind of node, unchanged', () => {
+    it('passes a document that holds every kind of node, unchanged but for its version', () => {
         const result = docSchema.safeParse(sampleDoc());
         if (!result.success) throw new Error(JSON.stringify(result.error.issues));
-        expect(result.data).toEqual(sampleDoc());
+        expect(result.data).toEqual({ ...sampleDoc(), version: 3 });
     });
 
     it('refuses a node kind it does not know', () => {
@@ -118,7 +118,7 @@ describe('docSchema, where there is no DOM', () => {
     });
 
     it('refuses a version it does not know', () => {
-        expect(paths({ version: 3, content: [] })).toEqual(['version']);
+        expect(paths({ version: 4, content: [] })).toEqual(['version']);
     });
 
     it('refuses a link inside a link', () => {
