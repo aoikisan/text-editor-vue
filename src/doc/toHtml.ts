@@ -2,8 +2,6 @@ import {
     createDocSchema,
     docSchema,
     type Block,
-    type BulmaColor,
-    type BulmaSize,
     type ButtonNode,
     type CardNode,
     type ColumnsNode,
@@ -19,6 +17,15 @@ import {
     type TableNode,
     type TextNode,
 } from './schema';
+import {
+    buttonClasses,
+    columnClasses,
+    columnsClasses,
+    messageClasses,
+    notificationClasses,
+    tagClasses,
+    tagsClasses,
+} from './bulmaClasses';
 import { ANCHOR_PREFIX, INDENT_STEP, anchorIds } from './walk';
 
 const MARK_TAGS: Record<Mark, string> = {
@@ -101,20 +108,9 @@ function imageStyle(align: ImageNode['align']): string {
     return styleAttribute([...margins, ...IMAGE_RATIO]);
 }
 
-/**
- * A class attribute of the names that are not empty. Every name comes from the fixed
- * lists of the schema, never from the document's text.
- */
-function classAttribute(names: string[]): string {
-    return attribute('class', names.filter(Boolean).join(' '));
-}
-
-function colorClass(color: BulmaColor): string {
-    return color === 'default' ? '' : `is-${color}`;
-}
-
-function sizeClass(size: BulmaSize): string {
-    return size === 'normal' ? '' : `is-${size}`;
+/** A class attribute. Its names come from `bulmaClasses`, never from the document's text. */
+function classAttribute(names: string): string {
+    return attribute('class', names);
 }
 
 /** The close button of a notification or a message. It carries no script of its own. */
@@ -130,14 +126,8 @@ const NEW_TAB = ' target="_blank" rel="noopener noreferrer"';
 
 function buttonToHtml(node: ButtonNode, anchors: Set<string>): string {
     return (
-        `<a${classAttribute([
-            'button',
-            colorClass(node.color),
-            sizeClass(node.size),
-            node.light ? 'is-light' : '',
-            node.outlined ? 'is-outlined' : '',
-            node.rounded ? 'is-rounded' : '',
-        ])}${attribute('href', linkHref(node.href, anchors))}${node.newTab ? NEW_TAB : ''}>` +
+        `<a${classAttribute(buttonClasses(node))}` +
+        `${attribute('href', linkHref(node.href, anchors))}${node.newTab ? NEW_TAB : ''}>` +
         `${node.content.map(textToHtml).join('')}</a>`
     );
 }
@@ -225,7 +215,7 @@ function cellToHtml(cell: TableCell, padding: number | undefined, anchors: Set<s
 
 function notificationToHtml(node: NotificationNode, inner: string): string {
     return (
-        `<div${classAttribute(['notification', colorClass(node.color), node.light ? 'is-light' : ''])}>` +
+        `<div${classAttribute(notificationClasses(node))}>` +
         `${node.close ? CLOSE_BUTTON : ''}${inner}</div>`
     );
 }
@@ -238,43 +228,23 @@ function messageToHtml(node: MessageNode, title: string, inner: string): string 
               }</div>`
             : '';
     return (
-        `<article${classAttribute(['message', colorClass(node.color), sizeClass(node.size)])}>` +
+        `<article${classAttribute(messageClasses(node))}>` +
         `${header}<div class="message-body">${inner}</div></article>`
     );
 }
 
 function tagsToHtml(node: TagsNode): string {
     const items = node.items
-        .map(
-            (item) =>
-                `<span${classAttribute([
-                    'tag',
-                    colorClass(item.color),
-                    item.light ? 'is-light' : '',
-                    item.rounded ? 'is-rounded' : '',
-                ])}>${escapeHtml(item.text)}</span>`,
-        )
+        .map((item) => `<span${classAttribute(tagClasses(item))}>${escapeHtml(item.text)}</span>`)
         .join('');
-    const size = node.size === 'normal' ? '' : `are-${node.size}`;
-    return `<div${classAttribute(['tags', size])}>${items}</div>`;
+    return `<div${classAttribute(tagsClasses(node))}>${items}</div>`;
 }
 
 function columnsToHtml(node: ColumnsNode, column: (content: Block[]) => string): string {
     const columns = node.columns
-        .map(
-            (item) =>
-                `<div${classAttribute(['column', item.size ? `is-${item.size}` : ''])}>${column(
-                    item.content,
-                )}</div>`,
-        )
+        .map((item) => `<div${classAttribute(columnClasses(item))}>${column(item.content)}</div>`)
         .join('');
-    return `<div${classAttribute([
-        'columns',
-        node.gap !== undefined ? `is-${node.gap}` : '',
-        node.vcentered ? 'is-vcentered' : '',
-        node.centered ? 'is-centered' : '',
-        node.from === 'tablet' ? '' : `is-${node.from}`,
-    ])}>${columns}</div>`;
+    return `<div${classAttribute(columnsClasses(node))}>${columns}</div>`;
 }
 
 function cardToHtml(node: CardNode, title: string, inner: string, anchors: Set<string>): string {

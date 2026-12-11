@@ -1,4 +1,5 @@
 import { computed, shallowRef, type ComputedRef } from 'vue';
+import { offeredParts } from '../utils/bulmaParts';
 import { getPersistentHtml, getPersistentText, getTextCounts } from '../utils/html';
 import { canSanitizeHtml, sanitizeHtml } from '../utils/sanitizer';
 import { restoreSelection, saveSelection } from '../utils/selection';
@@ -21,6 +22,7 @@ export function useEditor(config: ComputedRef<ResolvedEditorInit>, initialHtml: 
                   allowedTags: config.value.allowedTags,
                   allowedAttributes: config.value.allowedAttributes,
                   allowRelativeUrls: config.value.relativeUrls,
+                  bulmaParts: offeredParts(config.value).length > 0,
               })
             : value;
     }

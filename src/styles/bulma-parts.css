@@ -1,0 +1,227 @@
+/* The Bulma insert menu, the quick actions and the settings panel. The parts themselves take
+   their look from the page's own Bulma CSS; the package ships none. */
+
+.erag-toolbar__bulma {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-inline: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--erag-editor-border-control);
+    border-radius: 6px;
+    background: var(--erag-editor-surface);
+    color: var(--erag-editor-text-secondary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.erag-toolbar__bulma:hover:not(:disabled),
+.erag-toolbar__bulma.erag-is-active {
+    border-color: var(--erag-editor-active-border);
+    background: var(--erag-editor-active-bg);
+    color: var(--erag-editor-active-color);
+}
+.erag-toolbar__bulma:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.erag-bulma-menu {
+    display: grid;
+    min-width: 260px;
+    padding: 6px;
+    border: 1px solid var(--erag-editor-border-muted);
+    border-radius: var(--erag-editor-radius);
+    background: var(--erag-editor-surface);
+    box-shadow: var(--erag-editor-shadow);
+}
+.erag-bulma-menu__title {
+    padding: 4px 8px 6px;
+    color: var(--erag-editor-text-muted);
+    font-size: 12px;
+}
+.erag-bulma-menu__item {
+    display: grid;
+    gap: 2px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--erag-editor-text-color);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.erag-bulma-menu__item:hover,
+.erag-bulma-menu__item:focus-visible {
+    background: var(--erag-editor-hover-bg);
+    outline: none;
+}
+.erag-bulma-menu__name {
+    font-size: 13px;
+    font-weight: 600;
+}
+.erag-bulma-menu__hint {
+    color: var(--erag-editor-text-muted);
+    font-size: 12px;
+}
+
+.erag-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+}
+.erag-quick-actions--floating {
+    z-index: 30;
+    border-radius: 8px;
+    background: var(--erag-editor-tooltip-surface);
+    box-shadow: var(--erag-editor-shadow-sm);
+}
+.erag-quick-actions--static {
+    padding-inline: 8px;
+    border-bottom: 1px solid var(--erag-editor-border-muted);
+    background: var(--erag-editor-panel);
+}
+.erag-quick-actions__name {
+    margin-inline-end: 6px;
+    color: var(--erag-editor-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+.erag-quick-actions__button,
+.erag-quick-actions__select {
+    max-width: 200px;
+    overflow: hidden;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: var(--erag-editor-text-color);
+    font: inherit;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.erag-quick-actions--floating .erag-quick-actions__button,
+.erag-quick-actions--floating .erag-quick-actions__select {
+    color: #ffffff;
+}
+.erag-quick-actions--floating .erag-quick-actions__select option {
+    color: var(--erag-editor-text-color);
+}
+.erag-quick-actions__button:hover:not(:disabled) {
+    background: var(--erag-editor-hover-bg);
+}
+.erag-quick-actions--floating .erag-quick-actions__button:hover:not(:disabled) {
+    background: rgb(255 255 255 / 14%);
+}
+.erag-quick-actions__button.erag-is-active {
+    background: var(--erag-editor-active-bg);
+    color: var(--erag-editor-active-color);
+}
+.erag-quick-actions__button:disabled,
+.erag-quick-actions__select:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.erag-editor {
+    --erag-bulma-panel-width: 240px;
+}
+.erag-editor__content-wrap--bulma-panel .erag-editor__canvas {
+    padding-inline-end: var(--erag-bulma-panel-width);
+}
+.erag-bulma-panel {
+    position: absolute;
+    z-index: 20;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    width: min(var(--erag-bulma-panel-width), 100%);
+    flex-direction: column;
+    gap: 10px;
+    overflow: auto;
+    padding: 12px;
+    border-inline-start: 1px solid var(--erag-editor-border-muted);
+    background: var(--erag-editor-panel);
+    color: var(--erag-editor-text-color);
+    font-size: 13px;
+}
+.erag-bulma-panel__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+.erag-bulma-panel__note,
+.erag-bulma-panel__hint {
+    color: var(--erag-editor-text-muted);
+    font-size: 12px;
+}
+.erag-bulma-panel__hint {
+    margin: 0;
+}
+.erag-bulma-panel__field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.erag-bulma-panel__field legend {
+    margin-bottom: 4px;
+    color: var(--erag-editor-text-muted);
+    font-size: 12px;
+}
+.erag-bulma-panel__swatches,
+.erag-bulma-panel__segments,
+.erag-bulma-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.erag-bulma-panel button,
+.erag-bulma-panel select {
+    padding: 3px 8px;
+    border: 1px solid var(--erag-editor-border-control);
+    border-radius: 5px;
+    background: var(--erag-editor-surface);
+    color: var(--erag-editor-text-color);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.erag-bulma-panel button[aria-pressed='true'] {
+    border-color: var(--erag-editor-active-color);
+    background: var(--erag-editor-active-bg);
+    color: var(--erag-editor-active-color);
+}
+.erag-bulma-panel button:disabled,
+.erag-bulma-panel select:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.erag-bulma-panel__switch,
+.erag-bulma-panel__select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.erag-bulma-panel__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+.erag-bulma-panel__row-name {
+    flex: 1 1 100%;
+    font-weight: 600;
+}
+.erag-bulma-panel__remove {
+    margin-top: auto;
+}
+.erag-bulma-panel .erag-bulma-panel__remove {
+    border-color: var(--erag-editor-danger-color);
+    color: var(--erag-editor-danger-text);
+}

@@ -105,6 +105,8 @@ export const defaultEditorConfig: ResolvedEditorInit = {
     ],
     tableGridSize: 10,
     helpShortcutText: 'Press Alt+0 for help',
+    bulmaParts: false,
+    quickActions: false,
     mentions: normalizeMentionConfig(false),
     mergeTags: normalizeMergeTagConfig(false),
     templates: normalizeEditorTemplatesConfig(false),

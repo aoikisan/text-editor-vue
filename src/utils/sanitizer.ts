@@ -5,6 +5,48 @@ export interface SanitizerOptions {
     allowedTags: string[];
     allowedAttributes: Record<string, string[]>;
     allowRelativeUrls: boolean;
+    /**
+     * Keeps the structure of the Bulma parts the editor inserts: a message's `article`, a
+     * card's `header` and `footer`, and the close button of a notification or a message.
+     * Nothing else of those tags is kept.
+     */
+    bulmaParts?: boolean;
+}
+
+/** The tags a Bulma part needs beyond the allowed ones, by the class that marks each. */
+const BULMA_STRUCTURE: Record<string, string> = {
+    article: 'message',
+    header: 'card-header',
+    footer: 'card-footer',
+};
+
+function isBulmaStructure(element: Element, tag: string): boolean {
+    const marker = BULMA_STRUCTURE[tag];
+    return Boolean(marker && element.classList.contains(marker));
+}
+
+/** The close button of a notification or of a message's header. */
+function isBulmaClose(element: Element, tag: string): boolean {
+    const parent = element.parentElement;
+    return (
+        tag === 'button' &&
+        element.classList.contains('delete') &&
+        Boolean(
+            parent &&
+            (parent.classList.contains('notification') ||
+                parent.classList.contains('message-header')),
+        )
+    );
+}
+
+/** Writes the close button afresh: its own four attributes and no content. */
+function normalizeBulmaClose(element: Element): void {
+    for (const attribute of [...element.attributes]) element.removeAttribute(attribute.name);
+    element.replaceChildren();
+    element.setAttribute('class', 'delete');
+    element.setAttribute('type', 'button');
+    element.setAttribute('aria-label', 'Close');
+    element.setAttribute('contenteditable', 'false');
 }
 
 export function canSanitizeHtml(): boolean {
@@ -67,7 +109,14 @@ function sanitizeElement(source: Element, options: SanitizerOptions): void {
         element.remove();
         return;
     }
-    if (!options.allowedTags.includes(tag)) {
+    if (options.bulmaParts && isBulmaClose(element, tag)) {
+        normalizeBulmaClose(element);
+        return;
+    }
+    if (
+        !options.allowedTags.includes(tag) &&
+        !(options.bulmaParts && isBulmaStructure(element, tag))
+    ) {
         element.replaceWith(...element.childNodes);
         return;
     }
