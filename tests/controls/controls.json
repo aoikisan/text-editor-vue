@@ -4837,6 +4837,76 @@
       }
     },
     {
+      "id": "quick.title:size:default",
+      "where": "Quick actions",
+      "label": "title: Title size Default size",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": ""
+      }
+    },
+    {
+      "id": "quick.title:size:1",
+      "where": "Quick actions",
+      "label": "title: Title size Size 1",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "1"
+      }
+    },
+    {
+      "id": "quick.title:size:2",
+      "where": "Quick actions",
+      "label": "title: Title size Size 2",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "2"
+      }
+    },
+    {
+      "id": "quick.title:size:3",
+      "where": "Quick actions",
+      "label": "title: Title size Size 3",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "3"
+      }
+    },
+    {
+      "id": "quick.title:size:4",
+      "where": "Quick actions",
+      "label": "title: Title size Size 4",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "4"
+      }
+    },
+    {
+      "id": "quick.title:size:5",
+      "where": "Quick actions",
+      "label": "title: Title size Size 5",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "5"
+      }
+    },
+    {
+      "id": "quick.title:size:6",
+      "where": "Quick actions",
+      "label": "title: Title size Size 6",
+      "drive": {
+        "type": "quick-select",
+        "field": "size",
+        "value": "6"
+      }
+    },
+    {
       "id": "quick.title:bold",
       "where": "Quick actions",
       "label": "title: Bold",
@@ -4906,6 +4976,15 @@
       "drive": {
         "type": "quick",
         "action": "underline"
+      }
+    },
+    {
+      "id": "quick.paragraph:lead",
+      "where": "Quick actions",
+      "label": "paragraph: Lead size",
+      "drive": {
+        "type": "quick",
+        "action": "lead"
       }
     },
     {

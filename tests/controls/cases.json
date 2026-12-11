@@ -1358,5 +1358,29 @@
   ],
   "quick.list:marker:lower-greek": [
     {"setup":"<ol><li>alpha beta gamma</li></ol>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"style\":\"lower-greek\""],"value":"lower-greek","editorWrites":"<ol style=\"list-style-type: lower-greek;\"><li>alpha beta gamma</li></ol>","document":{"version":3,"content":[{"type":"list","kind":"numbered","style":"lower-greek","items":[{"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]}]}]}}
+  ],
+  "quick.title:size:default": [
+    {"setup":"<h2 class=\"title is-3\">alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":2,\"content\""],"value":"","editorWrites":"<h2>alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.paragraph:lead": [
+    {"setup":"<p>alpha beta gamma</p>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"lead\":true"],"editorWrites":"<p class=\"is-size-5\">alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","lead":true,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:1": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":1"],"value":"1","editorWrites":"<h2 class=\"title is-1\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":1,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:2": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":2"],"value":"2","editorWrites":"<h2 class=\"title is-2\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":2,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:3": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":3"],"value":"3","editorWrites":"<h2 class=\"title is-3\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":3,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:4": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":4"],"value":"4","editorWrites":"<h2 class=\"title is-4\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":4,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:5": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":5"],"value":"5","editorWrites":"<h2 class=\"title is-5\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":5,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
+  ],
+  "quick.title:size:6": [
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"size\":6"],"value":"6","editorWrites":"<h2 class=\"title is-6\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"size":6,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
   ]
 }

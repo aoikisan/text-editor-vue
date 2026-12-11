@@ -481,12 +481,21 @@ function bulmaEntries(): ControlEntry[] {
         });
     for (const [kind, actions] of Object.entries(QUICK_ACTIONS) as [QuickKind, typeof actions][]) {
         for (const action of actions)
-            entries.push({
-                id: `quick.${kind}:${action.id}`,
-                where: 'Quick actions',
-                label: `${kind}: ${action.label}`,
-                drive: { type: 'quick', action: action.id },
-            });
+            if (action.options)
+                for (const option of action.options)
+                    entries.push({
+                        id: `quick.${kind}:${action.id}:${option.value || 'default'}`,
+                        where: 'Quick actions',
+                        label: `${kind}: ${action.label} ${option.label}`,
+                        drive: { type: 'quick-select', field: action.id, value: option.value },
+                    });
+            else
+                entries.push({
+                    id: `quick.${kind}:${action.id}`,
+                    where: 'Quick actions',
+                    label: `${kind}: ${action.label}`,
+                    drive: { type: 'quick', action: action.id },
+                });
     }
     for (const option of TURN_INTO)
         entries.push({
@@ -506,12 +515,7 @@ function bulmaEntries(): ControlEntry[] {
 }
 
 export function buildControlList(): ControlList {
-    const entries = [
-        ...toolbarEntries(),
-        ...menuEntries(),
-        ...surfaceEntries(),
-        ...bulmaEntries(),
-    ];
+    const entries = [...toolbarEntries(), ...menuEntries(), ...surfaceEntries(), ...bulmaEntries()];
     const seen = new Set<string>();
     for (const entry of entries) {
         if (seen.has(entry.id)) throw new Error(`Two controls have the id ${entry.id}`);
