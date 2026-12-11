@@ -22,14 +22,18 @@ writing document version 3.
   offered part at the caret.
 - With `quickActions` set to `floating` or `static`, a bar of actions for the title,
   paragraph, list or link at the caret shows at the element or above the content.
+- With the caret inside a part, a settings panel beside the content shows that part's
+  fixed settings. A change there changes the part's classes, and so its node. The panel
+  also adds and removes columns, tags and card footer links, and removes the part while
+  keeping its text.
 - With both options unset, the editor renders as 1.9.0 does.
 - Each new test fails on `main` and passes on the branch; lint, typecheck, tests and
   build pass; the control list names the new controls.
 
 ## Out of scope
 
-- A settings panel for a part already placed (open point O72).
-- Heading size and lead text as quick actions (open point O73).
+- Heading size and lead text as quick actions (open point O74, left out unless
+  answered otherwise).
 - Everything of the page builder: elements, layers, inspector, drag and drop, locked
   zones.
 - Bulma parts not named above, and Bulma CSS in the package.
@@ -49,9 +53,14 @@ writing document version 3.
 6. **Quick actions** - the `quickActions` option, the element at the caret, its actions
    mapped to existing commands, plus "open link" and "make a Bulma button"; the
    floating and the static bar.
-7. **Controls and docs** - the control list and a case for each new control; the README
+7. **Settings panel** - the panel for the innermost part at the caret: closed lists as
+   buttons and swatches, booleans as switches, addresses through the existing link and
+   image dialogs, adding and removing columns, tags and footer links within their
+   limits, and "Remove part". Each change is one undo step; the panel follows read-only
+   mode (decided 2026-12-11, O73).
+8. **Controls and docs** - the control list and a case for each new control; the README
    names the options and the nodes.
-8. **Proof** - each test run against `main` to show it fails there, then the full check
+9. **Proof** - each test run against `main` to show it fails there, then the full check
    on the branch; a pull request.
 
 ## Relevant files
@@ -69,5 +78,8 @@ writing document version 3.
 - `src/components/Editor.vue`
 - `src/composables/useFloatingPosition.ts`
 - `src/composables/useEditorSelection.ts`
+- `src/composables/useEditorHistory.ts`
+- `src/components/dialogs/LinkDialog.vue`
+- `src/components/dialogs/MediaDialog.vue`
 - `tests/doc-schema.test.ts`
 - `tests/controls/build-list.ts`
