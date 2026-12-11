@@ -1,6 +1,6 @@
 # Bulma parts and quick actions
 
-**Status:** active
+**Status:** done
 
 ## What & Why
 
@@ -89,3 +89,10 @@ writing document version 3.
 - `src/components/dialogs/MediaDialog.vue`
 - `tests/doc-schema.test.ts`
 - `tests/controls/build-list.ts`
+
+## Record
+
+- Built as planned, steps 1 to 9 and 7a, on the branch `bulma-parts`. Pull request 18
+  merged on 2026-12-11 as `6777aed`.
+- Published as version 1.10.0 from `cd3baac` (the merge of pull request 19, the version
+  bump), by the release `v1.10.0` and publish run 48791502237, which succeeded.
