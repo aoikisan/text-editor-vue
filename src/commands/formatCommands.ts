@@ -1,6 +1,7 @@
 import { FORMAT_COMMANDS } from '../constants/editorCommands';
 import type { NativeEditorCommand, TextCaseMode } from '../types';
 import { selectionElement } from '../utils/selection';
+import { isInlineMark, isInlineMarkActive, toggleInlineMark } from './inlineMarks';
 
 export function executeFormatCommand(
     root: HTMLElement,
@@ -21,6 +22,7 @@ export function executeFormatCommand(
     if (id === 'backcolor') return executeCommand('hiliteColor', value ?? 'transparent');
     if (id === 'inlineCode') return toggleInlineCode(root);
     if (id === 'changeCase' && isTextCaseMode(value)) return changeSelectionCase(root, value);
+    if (isInlineMark(id)) return toggleInlineMark(root, id);
     const command = FORMAT_COMMANDS[id];
     return command ? executeCommand(command) : false;
 }
@@ -171,7 +173,8 @@ function applyInlineStyle(
     return true;
 }
 
-export function queryFormatState(id: string): boolean {
+export function queryFormatState(id: string, root?: HTMLElement | null): boolean {
+    if (isInlineMark(id)) return root ? isInlineMarkActive(root, id) : false;
     const command = FORMAT_COMMANDS[id];
     if (!command) return false;
     try {

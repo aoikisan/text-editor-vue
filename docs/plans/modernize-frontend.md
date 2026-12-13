@@ -140,6 +140,15 @@ These are the user's: what a screen shows and where.
   Undo and Redo buttons and menu items, the exposed `undo` and `redo`, and the browser's
   own undo all go through it. A value set from outside starts the history again, as
   before.
+- Step 7, first group: the inline marks. Bold, italic, underline, strikethrough,
+  superscript and subscript are written by the editor on the range. They write the
+  elements the browser wrote (b, i, u, strike, sup, sub), so the recorded control cases
+  are unchanged, and they read strong, em, s and del as the same marks. A mark toggled
+  at a caret waits for the text typed there, as the browser's did, and the browser's own
+  mark input is taken in their place. A mark is read from the elements around the text,
+  not from the computed style, so bold on a heading wraps it in b where the browser
+  wrote a span that unbolds it. Typing through an input method does not take a waiting
+  mark. The next groups are alignment and indent, lists, and clearing the formatting.
 
 ## Relevant files
 
@@ -164,6 +173,8 @@ These are the user's: what a screen shows and where.
 - `src/components/bulma/BulmaPartPanel.vue`
 - `src/composables/useEditorHistory.ts`
 - `src/composables/useNativeEditorCommand.ts`
+- `src/commands/inlineMarks.ts`
+- `src/commands/formatCommands.ts`
 - `src/composables/useFloatingPosition.ts`
 - `src/composables/useBulmaEditing.ts`
 - `src/config/toolbarConfig.ts`
