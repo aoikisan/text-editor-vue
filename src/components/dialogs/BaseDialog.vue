@@ -2,6 +2,7 @@
 import { nextTick, onMounted, useTemplateRef } from 'vue';
 import { useScrollLock } from '../../composables/useScrollLock';
 import { focusableElements } from '../../utils/dom';
+import EditorPopin from './EditorPopin.vue';
 const props = withDefaults(
     defineProps<{
         title: string;
@@ -10,14 +11,25 @@ const props = withDefaults(
         closeLabel?: string;
         footerDivider?: boolean;
         bodyClass?: string;
+        /** With an element, the dialog opens as a popin anchored at it instead. */
+        anchor?: HTMLElement | null;
     }>(),
-    { bodyClass: '', closeLabel: 'Close', compact: false, footerDivider: true, wide: false },
+    {
+        anchor: null,
+        bodyClass: '',
+        closeLabel: 'Close',
+        compact: false,
+        footerDivider: true,
+        wide: false,
+    },
 );
 const emit = defineEmits<{ close: [] }>();
 defineSlots<{ default(): unknown; footer(): unknown }>();
 const panel = useTemplateRef<HTMLElement>('panel');
-useScrollLock();
+// A popin locks nothing: the page scrolls and the popin follows its anchor.
+if (!props.anchor) useScrollLock();
 onMounted(async () => {
+    if (props.anchor) return;
     await nextTick();
     // The first field of the dialog takes the focus, so what is typed next goes into
     // it. A dialog with nothing to fill in gives it to its first button.
@@ -46,7 +58,24 @@ function keydown(event: KeyboardEvent): void {
 }
 </script>
 <template>
-    <Teleport to="body">
+    <EditorPopin
+        v-if="props.anchor"
+        :title="title"
+        :anchor="props.anchor"
+        :close-label="props.closeLabel"
+        @close="emit('close')"
+    >
+        <slot />
+        <template
+            v-if="$slots.footer"
+            #footer
+            ><slot name="footer"
+        /></template>
+    </EditorPopin>
+    <Teleport
+        v-else
+        to="body"
+    >
         <div
             class="erag-dialog-backdrop"
             @mousedown.self="emit('close')"

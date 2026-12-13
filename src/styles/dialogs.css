@@ -615,3 +615,70 @@
         gap: 2px 12px;
     }
 }
+
+/* A popin: a small edit anchored at what it edits. The popover's own centering is
+   undone, since the popin is placed at its anchor. */
+.erag-popin,
+.erag-popin * {
+    box-sizing: border-box;
+}
+.erag-popin {
+    position: fixed;
+    z-index: 2147483100;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    width: min(320px, calc(100vw - 16px));
+    max-height: min(480px, calc(100vh - 16px));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--erag-editor-text-color);
+    font:
+        13px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+    background: var(--erag-editor-surface);
+    border: 1px solid var(--erag-editor-border-muted);
+    border-radius: 8px;
+    box-shadow: var(--erag-editor-shadow-lg);
+}
+.erag-popin__header {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px 0 12px;
+}
+.erag-popin__title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.erag-popin__close {
+    width: 26px;
+    height: 26px;
+    margin-inline-start: auto;
+    color: var(--erag-editor-text-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+}
+.erag-popin__close:hover {
+    background: var(--erag-editor-surface-muted);
+}
+.erag-popin__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow: auto;
+}
+.erag-popin__footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px 12px 10px;
+}

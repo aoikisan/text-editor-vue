@@ -4,6 +4,7 @@ import ColorDialog from './dialogs/ColorDialog.vue';
 import CellPropertiesDialog from './dialogs/CellPropertiesDialog.vue';
 import EmojiDialog from './dialogs/EmojiDialog.vue';
 import FindReplaceDialog from './dialogs/FindReplaceDialog.vue';
+import ImagePropertiesDialog from './dialogs/ImagePropertiesDialog.vue';
 import InfoDialog from './dialogs/InfoDialog.vue';
 import LinkDialog from './dialogs/LinkDialog.vue';
 import MediaDialog from './dialogs/MediaDialog.vue';
@@ -25,6 +26,7 @@ defineEmits<EditorDialogsEmits>();
         :initial="linkInitial"
         :allow-relative="config.relativeUrls"
         :can-unlink="Boolean(linkInitial.url)"
+        :anchor="popinAnchor"
         @close="$emit('close')"
         @save="$emit('saveLink', $event)"
         @unlink="$emit('unlink')"
@@ -89,8 +91,16 @@ defineEmits<EditorDialogsEmits>();
     <CellPropertiesDialog
         v-if="dialog === 'cell-properties'"
         :initial="cellPropertiesInitial"
+        :anchor="popinAnchor"
         @close="$emit('close')"
         @save="$emit('saveCellProperties', $event)"
+    />
+    <ImagePropertiesDialog
+        v-if="dialog === 'image-properties'"
+        :initial="imagePropertiesInitial"
+        :anchor="popinAnchor"
+        @close="$emit('close')"
+        @save="$emit('saveImageProperties', $event)"
     />
     <TemplateDialog
         v-if="dialog === 'templates'"
@@ -103,6 +113,7 @@ defineEmits<EditorDialogsEmits>();
         v-if="dialogMode"
         :mode="dialogMode"
         :colors="dialogMode === 'forecolor' ? config.textColors : config.backgroundColors"
+        :anchor="popinAnchor"
         @close="$emit('close')"
         @select="$emit('selectColor', $event)"
     />

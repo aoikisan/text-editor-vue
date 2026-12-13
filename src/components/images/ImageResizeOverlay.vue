@@ -13,6 +13,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     resizeStart: [event: PointerEvent, handle: ImageResizeHandle];
     delete: [];
+    properties: [];
 }>();
 const overlayStyle = computed(() => ({
     top: `${props.box.top}px`,
@@ -42,6 +43,16 @@ const deleteLabel = computed(
             :aria-label="`Resize image from ${handle.replace('-', ' ')}`"
             @pointerdown="emit('resizeStart', $event, handle)"
         />
+        <button
+            type="button"
+            class="erag-image-resize__properties"
+            aria-label="Alternative text and size"
+            data-erag-tooltip="Alternative text and size"
+            @pointerdown.prevent.stop
+            @click.stop="emit('properties')"
+        >
+            Alt
+        </button>
         <button
             type="button"
             class="erag-image-resize__delete"

@@ -3,7 +3,11 @@ import { reactive } from 'vue';
 import type { CellPropertiesValue } from '../../types';
 import BaseDialog from './BaseDialog.vue';
 
-const props = defineProps<{ initial: CellPropertiesValue }>();
+const props = defineProps<{
+    initial: CellPropertiesValue;
+    /** The cell: the dialog opens as a popin at it. */
+    anchor?: HTMLElement | null;
+}>();
 const emit = defineEmits<{ close: []; save: [values: CellPropertiesValue] }>();
 const form = reactive<CellPropertiesValue>({ ...props.initial });
 
@@ -15,6 +19,7 @@ function updateCellType(): void {
 <template>
     <BaseDialog
         title="Cell properties"
+        :anchor="anchor ?? null"
         @close="emit('close')"
     >
         <div class="erag-dialog__form erag-dialog__form--grid">

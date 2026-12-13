@@ -12,6 +12,7 @@ export type EditorDialogName =
     | 'word-count'
     | 'table-properties'
     | 'cell-properties'
+    | 'image-properties'
     | 'templates';
 export interface LinkValue {
     url: string;
@@ -33,6 +34,13 @@ export interface CellPropertiesValue {
     scope: '' | 'row' | 'col';
     horizontalAlign: '' | 'left' | 'center' | 'right';
     verticalAlign: '' | 'top' | 'middle' | 'bottom';
+}
+
+/** An image's alt text and size. A size left empty is taken off the image. */
+export interface ImagePropertiesValue {
+    alt: string;
+    width: string;
+    height: string;
 }
 
 export type TablePropertiesValue = {
@@ -57,6 +65,9 @@ export interface EditorDialogsProps {
     wordCountData: WordCountData;
     cellPropertiesInitial: CellPropertiesValue;
     tablePropertiesInitial: TablePropertiesValue;
+    imagePropertiesInitial: ImagePropertiesValue;
+    /** The element a small edit opens at, as a popin. */
+    popinAnchor: HTMLElement | null;
 }
 
 export interface EditorDialogsEmits {
@@ -70,6 +81,7 @@ export interface EditorDialogsEmits {
     changed: [];
     saveTableProperties: [values: Record<string, string>];
     saveCellProperties: [values: CellPropertiesValue];
+    saveImageProperties: [values: ImagePropertiesValue];
     selectColor: [color: string];
     insertTemplate: [item: EditorTemplateItem];
 }
