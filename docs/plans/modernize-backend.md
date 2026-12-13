@@ -28,8 +28,13 @@ It also gives a backend that is not written in JavaScript the same rules as a fi
 - A version 1 or version 2 document comes back from `parseDoc` as version 3, its
   content unchanged. No separate `migrateDoc` is added: the schema already raises the
   version when it parses, so a second function would only repeat it.
-- The package ships `doc.schema.json`, a JSON Schema generated from `docSchema` at build.
+- The package ships `doc.schema.json`, a JSON Schema generated from the document schema
+  by `npm run doc:schema` and exported as `./doc.schema.json`.
   - A check fails when the file is stale against the schema.
+  - It holds the shape, the node kinds, the closed lists and the length and number
+    limits. The checks that are code (a safe address, a Bulma part only in version 3,
+    depth and node count, a scope only on a header cell) are not in it; the README says
+    so, and `parseDoc` makes them.
 - `htmlToDoc` can be given a parser, such as a server DOM library, so a server can import
   old HTML.
   - Without one, it behaves as 1.10.0 does.

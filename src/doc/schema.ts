@@ -410,6 +410,24 @@ export function measureDoc(value: unknown, limits: DocLimits): string | null {
 }
 
 export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<Doc> {
+    return buildDocSchemas(overrides).checked;
+}
+
+/**
+ * The document as JSON Schema (draft 2020-12), for a backend that is not written in
+ * JavaScript. It holds the shape, the kinds of node, the closed lists of values and the
+ * limits on lengths and numbers. It cannot hold the checks that are code: a safe address,
+ * a Bulma part only in version 3, the depth and node count of the whole document, and a
+ * scope only on a header cell. `parseDoc` makes those as well.
+ */
+export function docJsonSchema(overrides: Partial<DocLimits> = {}): Record<string, unknown> {
+    return z.toJSONSchema(buildDocSchemas(overrides).shape, {
+        io: 'input',
+        unrepresentable: 'any',
+    }) as Record<string, unknown>;
+}
+
+function buildDocSchemas(overrides: Partial<DocLimits>) {
     const limits: DocLimits = { ...DEFAULT_DOC_LIMITS, ...overrides };
 
     const color = z.string().max(64).regex(COLOR_PATTERN);
@@ -667,11 +685,11 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
     });
     const rule = z.strictObject({ type: z.literal('rule') });
 
-    const doc = z
-        .strictObject({
-            version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-            content: blocks,
-        })
+    const shape = z.strictObject({
+        version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+        content: blocks,
+    });
+    const doc = shape
         .refine((value) => value.version === 3 || !holdsBulmaPart(value.content), {
             message: 'a Bulma part, a heading size or a lead needs a document of version 3',
             path: ['version'],
@@ -679,13 +697,14 @@ export function createDocSchema(overrides: Partial<DocLimits> = {}): z.ZodType<D
         // Every node of version 1 and 2 is a node of version 3, so the upgrade is the number.
         .transform((value): Doc => ({ version: DOC_VERSION, content: value.content }));
 
-    return z
+    const checked: z.ZodType<Doc> = z
         .unknown()
         .superRefine((value, context) => {
             const problem = measureDoc(value, limits);
             if (problem) context.addIssue({ code: 'custom', message: problem });
         })
         .pipe(doc);
+    return { checked, shape };
 }
 
 const BULMA_BLOCK_TYPES = new Set<string>(BULMA_PARTS);

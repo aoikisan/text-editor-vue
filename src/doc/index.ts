@@ -25,6 +25,7 @@ export {
     TABLE_ALIGNMENTS,
     VERTICAL_ALIGNMENTS,
     createDocSchema,
+    docJsonSchema,
     docSchema,
 } from './schema';
 export { docToHtml } from './toHtml';

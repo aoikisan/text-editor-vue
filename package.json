@@ -52,6 +52,7 @@
     ],
     "files": [
         "dist",
+        "doc.schema.json",
         "README.md",
         "LICENSE"
     ],
@@ -67,6 +68,7 @@
             "types": "./dist/doc.d.ts",
             "import": "./dist/doc.js"
         },
+        "./doc.schema.json": "./doc.schema.json",
         "./style.css": "./dist/style.css"
     },
     "sideEffects": [
@@ -82,6 +84,7 @@
         "typecheck": "tsc --noEmit -p tsconfig.json",
         "test": "vitest run",
         "doc:node": "node scripts/doc-node-check.mjs",
+        "doc:schema": "node scripts/doc-schema.mjs",
         "controls": "node scripts/controls.mjs",
         "controls:page": "node scripts/controls-page.mjs",
         "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build"
