@@ -1,5 +1,6 @@
 import { reactive, onBeforeUnmount, type ComputedRef } from 'vue';
 import type { ImageBlobInfo, ResolvedEditorInit, UploadState } from '../types';
+import { readUploadResponse } from '../utils/uploadContract';
 
 export function useEditorUpload(config: ComputedRef<ResolvedEditorInit>) {
     const state = reactive<UploadState>({ progress: 0, loading: false, error: '', previewUrl: '' });
@@ -44,19 +45,10 @@ export function useEditorUpload(config: ComputedRef<ResolvedEditorInit>) {
             body,
             signal,
         });
-        if (!response.ok) throw new Error(`Image upload failed (${response.status}).`);
-        const data: unknown = await response.json();
-        if (config.value.resolveUploadedImageUrl) return config.value.resolveUploadedImageUrl(data);
-        if (
-            typeof data === 'object' &&
-            data !== null &&
-            'url' in data &&
-            typeof data.url === 'string'
-        )
-            return data.url;
-        throw new Error(
-            'The upload response did not contain a URL. Configure resolveUploadedImageUrl.',
-        );
+        const data: unknown = await response.json().catch(() => null);
+        if (response.ok && config.value.resolveUploadedImageUrl)
+            return config.value.resolveUploadedImageUrl(data);
+        return readUploadResponse(response.ok, response.status, data);
     }
     function validate(file: File): void {
         if (!config.value.acceptedFormats.includes(file.type))

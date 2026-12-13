@@ -32,6 +32,9 @@ export { docToHtml } from './toHtml';
 export { htmlToDoc } from './fromHtml';
 export type { HtmlParser, HtmlToDocOptions } from './fromHtml';
 export { parseDoc } from './parse';
+// The upload contract is here as well, so a server reads it without the editor's styles.
+export { DEFAULT_UPLOAD_FIELD_NAME, readUploadResponse } from '../utils/uploadContract';
+export type { UploadRefusal, UploadSuccess } from '../utils/uploadContract';
 export type { DocIssue, DocIssueKind, ParseDocResult } from './parse';
 export type {
     Alignment,

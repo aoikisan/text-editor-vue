@@ -1,6 +1,6 @@
 # Modernize the server half of the editor
 
-**Status:** active
+**Status:** done
 
 ## What & Why
 
@@ -113,3 +113,20 @@ depend on parsing HTML back.
 - `vite.config.ts`
 - `package.json`
 - `README.md`
+
+## Record
+
+- Built on the branch `modernize-backend`, steps 1 to 8.
+- Step 3 diverged: no `migrateDoc`. The schema already raised a version 1 or 2 document
+  to version 3 when it parsed, so a test of `parseDoc` holds the claim instead.
+- Step 4: the JSON Schema is made from the document object inside the checked schema.
+  The checked schema starts from `unknown`, which JSON Schema reads as an empty schema.
+  The file is `doc.schema.json` at the package root, not in `dist`, because it is
+  committed and gated, not built.
+- Step 5: without a parser, `htmlToDoc` behaves as before. Its error now ends with
+  "pass options.parser".
+- Step 7 changed the editor in one place. A refused upload used to show
+  "Image upload failed (status)". It now shows the endpoint's own `error` sentence, and
+  falls back to the status when the body has none.
+- New checks in CI: `npm run doc:node` and `npm run doc:schema -- --check`, both after the
+  build.
