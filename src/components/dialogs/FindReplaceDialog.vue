@@ -2,7 +2,7 @@
 import { computed, shallowRef } from 'vue';
 import { replaceTextInElement } from '../../utils/dom';
 import BaseDialog from './BaseDialog.vue';
-const props = defineProps<{ root: HTMLElement }>();
+const props = defineProps<{ root: HTMLElement; drawer?: HTMLElement | null }>();
 const emit = defineEmits<{ close: []; changed: [] }>();
 const find = shallowRef('');
 const replacement = shallowRef('');
@@ -60,6 +60,7 @@ function selectTextOffset(root: HTMLElement, start: number, length: number): voi
 <template>
     <BaseDialog
         title="Find and replace"
+        :drawer="drawer ?? null"
         @close="emit('close')"
         ><div class="erag-dialog__form">
             <label class="erag-field"

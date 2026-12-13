@@ -119,6 +119,18 @@ These are the user's: what a screen shows and where.
   name. The image popin (alternative text, width and height in whole pixels) is new UI,
   opened from an "Alt" button placed beside the delete button on the selected image.
   The user approved that placement on 2026-12-13.
+- Step 5 is built. One drawer component sits at the end of the content area. Source,
+  preview, and find and replace open in it in place of a modal, and the content makes
+  room for them, so the text stays in view and can be edited. In an editor under 640 px
+  wide that drawer covers the content instead. The merge-tag sidebar and the Bulma
+  settings panel were already beside the content; they now use the same drawer and keep
+  their widths. The Bulma panel makes room as before, and the merge tags cover the end of
+  the content as before. Escape closes a
+  drawer, and the focus goes back to where it was when it opened. When a large task
+  closes, the editor puts the caret back where it was. The Bulma settings follow the
+  caret, so they have no close button, and Escape in them puts the caret back at the
+  start of the part. The control run finds a drawer opened in place of a dialog, the same
+  way it finds a popin.
 
 ## Relevant files
 
@@ -132,6 +144,9 @@ These are the user's: what a screen shows and where.
 - `src/components/EditorMenuBar.vue`
 - `src/components/EditorDialogs.vue`
 - `src/components/dialogs/EditorPopin.vue`
+- `src/components/dialogs/EditorDrawer.vue`
+- `src/components/merge-tags/MergeTagSidebar.vue`
+- `tests/controls/page/page.js`
 - `src/components/dialogs/BaseDialog.vue`
 - `src/components/dialogs/ImagePropertiesDialog.vue`
 - `src/components/images/ImageResizeOverlay.vue`

@@ -57,6 +57,7 @@ const {
     tablePropertiesInitial,
     imagePropertiesInitial,
     popinAnchor,
+    drawerOpen,
     bulma,
     mentions,
     mergeTags,
@@ -91,6 +92,7 @@ const {
     saveTableProperties,
     saveCellProperties,
     saveImageProperties,
+    leaveBulmaPanel,
     insertCharacter,
     insertTemplate,
     applyDialogColor,
@@ -231,6 +233,7 @@ defineExpose(editorInstance);
             :class="{
                 'erag-editor__content-wrap--bulma-panel':
                     bulma.panelShown.value || layout === 'panel',
+                'erag-editor__content-wrap--drawer': drawerOpen,
             }"
         >
             <QuickActions
@@ -257,6 +260,7 @@ defineExpose(editorInstance);
                 @remove="bulma.removePart"
                 @add-image="bulma.addCardImage"
                 @edit-address="bulma.editAddress(bulma.part.value)"
+                @leave="leaveBulmaPanel"
             />
             <aside
                 v-else-if="layout === 'panel'"
@@ -434,6 +438,7 @@ defineExpose(editorInstance);
         :table-properties-initial="tablePropertiesInitial"
         :image-properties-initial="imagePropertiesInitial"
         :popin-anchor="popinAnchor"
+        :drawer-host="contentWrap"
         @close="closeDialog"
         @save-link="saveLink"
         @unlink="unlink"

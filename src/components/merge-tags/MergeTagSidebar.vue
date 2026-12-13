@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted } from 'vue';
 import type { MergeTagItem } from '../../types';
 import { formatMergeTagValue } from '../../utils/mergeTag';
-import EditorIcon from '../icons/EditorIcon.vue';
+import EditorDrawer from '../dialogs/EditorDrawer.vue';
 
 const props = defineProps<{
     id: string;
@@ -33,26 +33,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', keydown));
 </script>
 
 <template>
-    <aside
+    <EditorDrawer
         :id="id"
         class="erag-merge-tag-sidebar"
-        aria-label="Merge tags"
+        title="Merge tags"
+        heading="Merge tag"
+        close-label="Close merge tags"
+        :focus-first="false"
+        @close="emit('close')"
     >
-        <header class="erag-merge-tag-sidebar__header">
-            <span class="erag-merge-tag-sidebar__title">Merge tag</span>
-            <button
-                type="button"
-                class="erag-merge-tag-sidebar__close"
-                aria-label="Close merge tags"
-                @mousedown.prevent
-                @click="emit('close')"
-            >
-                <EditorIcon
-                    name="close"
-                    :size="18"
-                />
-            </button>
-        </header>
         <div class="erag-merge-tag-sidebar__body">
             <section
                 v-for="group in groups"
@@ -96,5 +85,5 @@ onBeforeUnmount(() => document.removeEventListener('keydown', keydown));
                 No merge tags configured
             </p>
         </div>
-    </aside>
+    </EditorDrawer>
 </template>

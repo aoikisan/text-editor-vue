@@ -14,6 +14,7 @@ import {
     type TagItem,
 } from '../../doc/schema';
 import { PART_LABELS, type PartChange, type PartNode } from '../../utils/bulmaParts';
+import EditorDrawer from '../dialogs/EditorDrawer.vue';
 
 const props = defineProps<{
     node: PartNode;
@@ -26,6 +27,8 @@ const emit = defineEmits<{
     remove: [];
     addImage: [];
     editAddress: [];
+    /** Escape in the panel: the focus goes back to the part in the content. */
+    leave: [];
 }>();
 
 const COLOR_LABELS: Record<BulmaColor, string> = {
@@ -80,10 +83,13 @@ const footerCount = computed(() => (props.node.type === 'card' ? props.node.foot
 </script>
 
 <template>
-    <aside
+    <EditorDrawer
         class="erag-bulma-panel"
-        :aria-label="`${title} settings`"
+        :title="`${title} settings`"
+        :title-bar="false"
+        :focus-first="false"
         :data-erag-bulma-panel="node.type"
+        @close="emit('leave')"
     >
         <div class="erag-bulma-panel__head">
             <strong>{{ title }}</strong>
@@ -446,5 +452,5 @@ const footerCount = computed(() => (props.node.type === 'card' ? props.node.foot
         >
             Remove part
         </button>
-    </aside>
+    </EditorDrawer>
 </template>

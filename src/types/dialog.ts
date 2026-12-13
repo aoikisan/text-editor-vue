@@ -68,6 +68,8 @@ export interface EditorDialogsProps {
     imagePropertiesInitial: ImagePropertiesValue;
     /** The element a small edit opens at, as a popin. */
     popinAnchor: HTMLElement | null;
+    /** Where a large task opens as a drawer, beside the content; `null` opens it as a modal. */
+    drawerHost: HTMLElement | null;
 }
 
 export interface EditorDialogsEmits {

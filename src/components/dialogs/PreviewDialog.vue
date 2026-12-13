@@ -2,7 +2,7 @@
 import { useTemplateRef } from 'vue';
 import { printEditorContent } from '../../commands/printCommands';
 import BaseDialog from './BaseDialog.vue';
-defineProps<{ html: string; contentStyle: string }>();
+defineProps<{ html: string; contentStyle: string; drawer?: HTMLElement | null }>();
 defineEmits<{ close: [] }>();
 const preview = useTemplateRef<HTMLElement>('preview');
 function print(): void {
@@ -13,6 +13,7 @@ function print(): void {
     <BaseDialog
         title="Preview"
         wide
+        :drawer="drawer ?? null"
         @close="$emit('close')"
         ><div
             ref="preview"
