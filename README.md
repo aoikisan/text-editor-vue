@@ -226,6 +226,27 @@ With `imagesUploadUrl` set and no `imagesUploadHandler`, the editor posts each i
 
 The types `UploadSuccess` and `UploadRefusal`, and `readUploadResponse`, which reads an answer as above, are exported from both entries. On a server, import them from `@aoikisan/text-editor-vue/doc`, which loads no stylesheet.
 
+## Presets
+
+A preset shapes the editor for one purpose, so a site does not put a comment box or an email editor together from twenty options:
+
+```vue
+<Editor v-model="body" :init="{ preset: 'comment' }" />
+```
+
+A preset names the toolbar, the menus, the plugins and, for `comment`, the layout. Each of `toolbar`, `menubar`, `plugins` and `layout` given in `init` wins over the preset. The `merge-tags` and `templates` menus still show only when `init.mergeTags` or `init.templates` gives them items. The list is exported as `EDITOR_PRESETS`. The table below is written from that list by `npm run presets:table`.
+
+<!-- presets:start -->
+
+| Preset    | Purpose                                                                   | Layout    | Toolbar                                                                                                                                                                  | Menus                                             | Plugins                                                                                                                                              |
+| --------- | ------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `comment` | A reply or a comment: a few marks, lists and a link.                      | `inline`  | `bold italic`, `bullist numlist`, `link`                                                                                                                                 | none                                              | `history`, `formatting`, `lists`, `link`                                                                                                             |
+| `post`    | A blog post or an article: headings, lists, links, images and media.      | `classic` | `undo redo`, `blocks`, `bold italic underline strikethrough`, `bullist numlist`, `link image media`, `hr removeformat`, `preview fullscreen`                             | `edit`, `view`, `insert`, `format`                | `history`, `formatting`, `lists`, `link`, `image`, `media`, `horizontal-rule`, `preview`, `fullscreen`, `find-replace`, `special-character`, `emoji` |
+| `page`    | A page of a site: every tool and menu, the source view included.          | `classic` | the default toolbar                                                                                                                                                      | all                                               | the default list                                                                                                                                     |
+| `email`   | An email: fonts, colors, alignment, links, images, tables and merge tags. | `classic` | `undo redo`, `blocks fontfamily fontsize`, `bold italic underline`, `forecolor backcolor`, `alignment`, `bullist numlist`, `link image table`, `removeformat`, `preview` | `edit`, `insert`, `merge-tags`, `format`, `table` | `history`, `formatting`, `lists`, `link`, `image`, `table`, `preview`, `merge-tags`, `templates`, `special-character`                                |
+
+<!-- presets:end -->
+
 ## Documentation
 
 Complete installation, configuration, examples, feature guides, and API documentation:

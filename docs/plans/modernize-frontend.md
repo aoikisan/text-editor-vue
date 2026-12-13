@@ -105,6 +105,12 @@ These are the user's: what a screen shows and where.
   that is not a layout is `classic`. The open decision on which layouts ship first now
   decides only what a release carries. The README section for the layouts is written in
   step 10.
+- Step 3 is built, as `init.preset`, with the list in `src/config/presets.ts`, exported
+  as `EDITOR_PRESETS`. The buttons, menus and plugins of each preset, and `inline` as
+  the layout of `comment`, are the proposed answers to the open decisions below and wait
+  on the user's word in the pull request for step 3. The README table is written from
+  the list by `npm run presets:table`, and CI fails when it is stale. The menubar draws
+  its menus in its own order, so each list is written in that order.
 
 ## Relevant files
 
@@ -112,6 +118,8 @@ These are the user's: what a screen shows and where.
 - `src/composables/useEditorCore.ts`
 - `src/composables/useInlineToolbar.ts`
 - `src/components/InlineToolbar.vue`
+- `src/config/presets.ts`
+- `scripts/presets-table.mjs`
 - `src/components/EditorToolbar.vue`
 - `src/components/EditorMenuBar.vue`
 - `src/components/EditorDialogs.vue`

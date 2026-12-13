@@ -1,4 +1,5 @@
 import { defaultEditorConfig } from '../config/defaultConfig';
+import { resolvePreset } from '../config/presets';
 import { normalizeMentionConfig } from '../config/mentionConfig';
 import { normalizeMergeTagConfig } from '../config/mergeTagConfig';
 import { normalizeEditorTemplatesConfig } from '../config/templateConfig';
@@ -63,7 +64,17 @@ export function normalizeEditorConfig(init?: EditorInit): ResolvedEditorInit {
         }
         delete normalized[alias];
     }
-    return deepMerge(defaultEditorConfig, {
+    // A preset sits between the defaults and init: what init gives still wins.
+    const preset = resolvePreset(init.preset);
+    const base = preset
+        ? deepMerge(defaultEditorConfig, {
+              toolbar: preset.toolbar,
+              menubar: preset.menubar,
+              ...(preset.plugins ? { plugins: preset.plugins } : {}),
+              ...(preset.layout ? { layout: preset.layout } : {}),
+          })
+        : defaultEditorConfig;
+    return deepMerge(base, {
         ...normalized,
         mentions: normalizeMentionConfig(init.mentions),
         mergeTags: normalizeMergeTagConfig(init.mergeTags),

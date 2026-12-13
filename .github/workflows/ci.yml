@@ -41,3 +41,6 @@ jobs:
 
       - name: doc.schema.json is current
         run: npm run doc:schema -- --check
+
+      - name: README preset table is current
+        run: npm run presets:table -- --check

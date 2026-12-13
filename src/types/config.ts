@@ -69,7 +69,15 @@ import type { EditorToolbarGroup } from './toolbar';
  */
 export type EditorLayout = 'classic' | 'compact' | 'inline' | 'panel';
 
+/**
+ * What the editor is for. A preset names the toolbar, the menus, the plugins and, for
+ * `comment`, the layout; each of those given in init wins over it.
+ */
+export type EditorPreset = 'comment' | 'post' | 'page' | 'email';
+
 export interface EditorInit {
+    /** What the editor is for. Default none: the toolbar, menus and plugins of 1.10.0. */
+    preset?: EditorPreset;
     /** The frame drawn around the content. Default `'classic'`. */
     layout?: EditorLayout;
     height?: number | string;
@@ -159,6 +167,7 @@ export interface EditorInit {
 export type ResolvedEditorInit = Required<
     Omit<
         EditorInit,
+        | 'preset'
         | 'height'
         | 'maxHeight'
         | 'width'
@@ -184,6 +193,7 @@ export type ResolvedEditorInit = Required<
 > &
     Pick<
         EditorInit,
+        | 'preset'
         | 'height'
         | 'maxHeight'
         | 'width'
