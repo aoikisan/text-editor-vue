@@ -17,6 +17,7 @@ import type {
     EditorDialogName,
     EditorEmits,
     EditorInit,
+    EditorLayout,
     EditorTemplateItem,
     LinkValue,
     MediaValue,
@@ -44,6 +45,13 @@ import { useMergeTagSidebar } from './useMergeTagSidebar';
 import { useNativeEditorCommand } from './useNativeEditorCommand';
 import { useTableInteractions } from './useTableInteractions';
 import { useWordCount } from './useWordCount';
+
+const LAYOUTS: readonly EditorLayout[] = ['classic', 'compact', 'inline', 'panel'];
+
+/** The layout init asks for; a value that is not one of the four is `classic`. */
+export function resolveLayout(value: unknown): EditorLayout {
+    return LAYOUTS.includes(value as EditorLayout) ? (value as EditorLayout) : 'classic';
+}
 
 /** The props of the editor that the core reads. Defaults are applied by the frame. */
 export interface EditorCoreProps {
@@ -99,9 +107,12 @@ export function useEditorCore(
         (image) => emit('image-remove', image),
     );
     const tableInteractions = useTableInteractions(editor.root, contentWrap, locked, syncInput);
-    const menubar = computed(() => config.value.menubar);
+    const layout = computed(() => resolveLayout(config.value.layout));
+    // Compact and inline draw no menubar and no status bar, whatever init says of them.
+    const framed = computed(() => layout.value === 'classic' || layout.value === 'panel');
+    const menubar = computed(() => (framed.value ? config.value.menubar : false));
     const toolbar = computed(() => config.value.toolbar);
-    const statusbar = computed(() => config.value.statusbar);
+    const statusbar = computed(() => (framed.value ? config.value.statusbar : false));
     const mentionConfig = computed(() => config.value.mentions);
     const mergeTagConfig = computed(() => config.value.mergeTags);
     const mentions = useMentions(
@@ -520,6 +531,7 @@ export function useEditorCore(
         editor,
         selection,
         locked,
+        layout,
         menubar,
         toolbar,
         statusbar,

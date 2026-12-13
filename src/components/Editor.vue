@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { useTemplateRef } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import { useEditorCore } from '../composables/useEditorCore';
+import { useInlineToolbar } from '../composables/useInlineToolbar';
 import type { EditorEmits, EditorProps, EditorSlots } from '../types';
 import EditorContent from './EditorContent.vue';
 import EditorDialogs from './EditorDialogs.vue';
 import EditorMenuBar from './EditorMenuBar.vue';
 import EditorStatusBar from './EditorStatusBar.vue';
 import EditorToolbar from './EditorToolbar.vue';
+import InlineToolbar from './InlineToolbar.vue';
 import BulmaPartPanel from './bulma/BulmaPartPanel.vue';
 import QuickActions from './bulma/QuickActions.vue';
 import MentionDropdown from './mentions/MentionDropdown.vue';
@@ -18,8 +20,10 @@ import InlineImageUploadPortal from './images/InlineImageUploadPortal.vue';
 import TableContextMenu from './tables/TableContextMenu.vue';
 import TableInteractionOverlay from './tables/TableInteractionOverlay.vue';
 
-// The classic frame: menubar, toolbar, content and status bar around the editing core.
-// Everything the editor does lives in useEditorCore; this file only draws and wires.
+// The frames around the editing core: classic (menubar, toolbar, content, status bar),
+// compact (the toolbar only), inline (a toolbar at the selection) and panel (classic with
+// the settings panel kept beside the content). Everything the editor does lives in
+// useEditorCore; this file only draws and wires.
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<EditorProps>(), {
     modelValue: '',
@@ -36,6 +40,7 @@ const {
     editor,
     selection,
     locked,
+    layout,
     menubar,
     toolbar,
     statusbar,
@@ -87,6 +92,15 @@ const {
     insertTemplate,
     applyDialogColor,
 } = useEditorCore(props, emit, { shell, contentWrap });
+const inline = useInlineToolbar(
+    editor.root,
+    shell,
+    computed(() => layout.value === 'inline' && !locked.value),
+);
+function contentBlurred(event: FocusEvent): void {
+    handleBlur(event);
+    inline.blurred(event);
+}
 defineExpose(editorInstance);
 </script>
 
@@ -94,11 +108,14 @@ defineExpose(editorInstance);
     <div
         ref="shell"
         class="erag-editor"
-        :class="{
-            'erag-is-disabled': props.disabled,
-            'erag-is-readonly': locked && !props.disabled,
-            'erag-editor--toolbar-first': !menubar && Boolean(toolbar),
-        }"
+        :class="[
+            {
+                'erag-is-disabled': props.disabled,
+                'erag-is-readonly': locked && !props.disabled,
+                'erag-editor--toolbar-first': !menubar && Boolean(toolbar) && layout !== 'inline',
+            },
+            layout === 'classic' ? '' : `erag-editor--layout-${layout}`,
+        ]"
         :style="shellStyle"
     >
         <input
@@ -133,7 +150,7 @@ defineExpose(editorInstance);
                 ><slot name="menubar-end" /></template
         ></EditorMenuBar>
         <EditorToolbar
-            v-if="toolbar"
+            v-if="toolbar && layout !== 'inline'"
             :toolbar="toolbar"
             :config="config"
             :disabled="props.disabled"
@@ -167,6 +184,31 @@ defineExpose(editorInstance);
                 x
             </button>
         </p>
+        <InlineToolbar
+            v-if="toolbar && inline.shown.value && inline.box.value"
+            :box="inline.box.value"
+            @close="inline.hide"
+        >
+            <EditorToolbar
+                :toolbar="toolbar"
+                :config="config"
+                :disabled="props.disabled"
+                :locked="locked"
+                :active-commands="activeCommands"
+                :available-commands="availableCommands"
+                :inside-table="selection.state.value.insideTable"
+                @command="restoreAndRun"
+                @dialog="openDialog"
+                ><template
+                    v-if="$slots['toolbar-start']"
+                    #start
+                    ><slot name="toolbar-start" /></template
+                ><template
+                    v-if="$slots['toolbar-end']"
+                    #end
+                    ><slot name="toolbar-end" /></template
+            ></EditorToolbar>
+        </InlineToolbar>
         <QuickActions
             v-if="bulma.quick.value && bulma.quickMode.value === 'static'"
             :target="bulma.quick.value"
@@ -183,7 +225,10 @@ defineExpose(editorInstance);
         <div
             ref="contentWrap"
             class="erag-editor__content-wrap"
-            :class="{ 'erag-editor__content-wrap--bulma-panel': bulma.panelShown.value }"
+            :class="{
+                'erag-editor__content-wrap--bulma-panel':
+                    bulma.panelShown.value || layout === 'panel',
+            }"
         >
             <QuickActions
                 v-if="bulma.quick.value && bulma.quickMode.value === 'floating'"
@@ -210,6 +255,15 @@ defineExpose(editorInstance);
                 @add-image="bulma.addCardImage"
                 @edit-address="bulma.editAddress(bulma.part.value)"
             />
+            <aside
+                v-else-if="layout === 'panel'"
+                class="erag-bulma-panel erag-bulma-panel--empty"
+                aria-label="Settings"
+            >
+                <p class="erag-bulma-panel__hint">
+                    Place the caret in a Bulma part to see its settings here.
+                </p>
+            </aside>
             <EditorContent
                 :id="props.id"
                 :html="editor.html.value"
@@ -224,7 +278,7 @@ defineExpose(editorInstance);
                 @ready="ready"
                 @click="handleEditorClick"
                 @focus="handleFocus"
-                @blur="handleBlur"
+                @blur="contentBlurred"
                 @input="handleInput"
                 @keydown="handleKeydown"
                 @copy="handleCopy"

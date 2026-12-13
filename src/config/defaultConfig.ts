@@ -14,6 +14,7 @@ import { normalizeMergeTagConfig } from './mergeTagConfig';
 import { normalizeEditorTemplatesConfig } from './templateConfig';
 
 export const defaultEditorConfig: ResolvedEditorInit = {
+    layout: 'classic',
     height: 420,
     minHeight: 240,
     placeholder: 'Write something...',
