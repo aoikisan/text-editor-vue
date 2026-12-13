@@ -1,6 +1,6 @@
 # Modernize the editor in the browser
 
-**Status:** proposed
+**Status:** active
 
 ## What & Why
 
@@ -93,9 +93,16 @@ These are the user's: what a screen shows and where.
   opens step 3, for a yes or a change.
 - Whether `inline` is the default for `comment`. Proposed: yes.
 
+## Record
+
+- Step 1 is built. The core is one composable that draws nothing; `Editor.vue` is the
+  classic frame over it and keeps its props, events, slots and exposed methods. The
+  other frames are built in step 2 over the same composable.
+
 ## Relevant files
 
 - `src/components/Editor.vue`
+- `src/composables/useEditorCore.ts`
 - `src/components/EditorToolbar.vue`
 - `src/components/EditorMenuBar.vue`
 - `src/components/EditorDialogs.vue`
