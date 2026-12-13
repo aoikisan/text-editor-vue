@@ -30,6 +30,7 @@ export {
 } from './schema';
 export { docToHtml } from './toHtml';
 export { htmlToDoc } from './fromHtml';
+export type { HtmlParser, HtmlToDocOptions } from './fromHtml';
 export { parseDoc } from './parse';
 export type { DocIssue, DocIssueKind, ParseDocResult } from './parse';
 export type {
