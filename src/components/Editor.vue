@@ -1,59 +1,7 @@
 <script setup lang="ts">
-import {
-    computed,
-    nextTick,
-    onBeforeUnmount,
-    onMounted,
-    shallowRef,
-    useTemplateRef,
-    watch,
-} from 'vue';
-import { executeAsyncEditorCommand, executeEditorCommand } from '../commands/commandRegistry';
-import { handleChecklistKeydown, syncChecklistCheckbox } from '../commands/checklistCommands';
-import { copySelectionToEvent, PASTE_BLOCKED_MESSAGE } from '../commands/clipboardCommands';
-import {
-    applyCellProperties,
-    applyTableProperties,
-    getCellProperties,
-    getTableProperties,
-    navigateTableCell,
-} from '../commands/tableCommands';
-import { insertLink, insertMedia, insertTable } from '../commands/insertCommands';
-import { READ_ONLY_COMMANDS, READ_ONLY_DIALOGS } from '../constants/editorCommands';
-import { DIALOG_SHORTCUTS, KEYBOARD_SHORTCUTS } from '../constants/keyboardShortcuts';
-import { useEditor } from '../composables/useEditor';
-import { useEditorConfig } from '../composables/useEditorConfig';
-import { useEditorHistory } from '../composables/useEditorHistory';
-import { useEditorInstance } from '../composables/useEditorInstance';
-import { clipboardFragment, useEditorPaste } from '../composables/useEditorPaste';
-import { useEditorResize } from '../composables/useEditorResize';
-import { useEditorSelection } from '../composables/useEditorSelection';
-import { useBulmaEditing } from '../composables/useBulmaEditing';
-import { useNativeEditorCommand } from '../composables/useNativeEditorCommand';
-import { useFullscreen } from '../composables/useFullscreen';
-import { useImageResize } from '../composables/useImageResize';
-import { useTableInteractions } from '../composables/useTableInteractions';
-import { useInlineImageUpload } from '../composables/useInlineImageUpload';
-import { useLinkInitial } from '../composables/useLinkInitial';
-import { useMentions } from '../composables/useMentions';
-import { useMergeTags } from '../composables/useMergeTags';
-import { useMergeTagSidebar } from '../composables/useMergeTagSidebar';
-import { useWordCount } from '../composables/useWordCount';
-import type {
-    EditorDialogName,
-    EditorEmits,
-    EditorSlots,
-    EditorTemplateItem,
-    EditorProps,
-    LinkValue,
-    MediaValue,
-    CellPropertiesValue,
-    MenuItemDefinition,
-} from '../types';
-import { formatDateTime, mergeDateTimeFormats } from '../utils/dateTime';
-import { insertAtSelection } from '../utils/html';
-import { selectNodeContents } from '../utils/selection';
-import { cssUnit } from '../utils/units';
+import { useTemplateRef } from 'vue';
+import { useEditorCore } from '../composables/useEditorCore';
+import type { EditorEmits, EditorProps, EditorSlots } from '../types';
 import EditorContent from './EditorContent.vue';
 import EditorDialogs from './EditorDialogs.vue';
 import EditorMenuBar from './EditorMenuBar.vue';
@@ -67,9 +15,11 @@ import MergeTagDropdown from './merge-tags/MergeTagDropdown.vue';
 import MergeTagSidebar from './merge-tags/MergeTagSidebar.vue';
 import ImageResizeOverlay from './images/ImageResizeOverlay.vue';
 import InlineImageUploadPortal from './images/InlineImageUploadPortal.vue';
-import TableContextMenu, { type TableContextAction } from './tables/TableContextMenu.vue';
+import TableContextMenu from './tables/TableContextMenu.vue';
 import TableInteractionOverlay from './tables/TableInteractionOverlay.vue';
 
+// The classic frame: menubar, toolbar, content and status bar around the editing core.
+// Everything the editor does lives in useEditorCore; this file only draws and wires.
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<EditorProps>(), {
     modelValue: '',
@@ -79,433 +29,65 @@ const props = withDefaults(defineProps<EditorProps>(), {
 });
 const emit = defineEmits<EditorEmits>();
 defineSlots<EditorSlots>();
-const config = useEditorConfig(() => props.init);
-const editor = useEditor(config, props.modelValue);
-const { execute: executeNativeCommand } = useNativeEditorCommand();
-const history = useEditorHistory(editor.root);
-const selection = useEditorSelection(editor.root);
 const shell = useTemplateRef<HTMLElement>('shell');
 const contentWrap = useTemplateRef<HTMLElement>('contentWrap');
-const dialog = shallowRef<EditorDialogName | null>(null);
-const dialogMode = shallowRef<'forecolor' | 'backcolor' | null>(null);
-/** A message of the editor about something it could not do, such as a blocked paste. */
-const notice = shallowRef('');
-const lastCommitted = shallowRef(props.modelValue);
-const lastPublished = shallowRef(props.modelValue);
-const { toggle: toggleFullscreen } = useFullscreen(shell);
-const locked = computed(() => props.disabled || props.readonly || config.value.readonly);
-const sourceCodeEditable = computed(() => config.value.sourceCodeEditable && !locked.value);
-const inlineImageUpload = useInlineImageUpload(editor.root, config, locked, syncInput);
-const editorResize = useEditorResize(shell, config, locked, (height) => emit('resize', { height }));
-const imageResizeLocked = computed(() => locked.value || !config.value.imageResize);
-const imageResize = useImageResize(
-    editor.root,
-    contentWrap,
-    imageResizeLocked,
-    syncInput,
-    (image) => emit('image-remove', image),
-);
-const tableInteractions = useTableInteractions(editor.root, contentWrap, locked, syncInput);
-const menubar = computed(() => config.value.menubar);
-const toolbar = computed(() => config.value.toolbar);
-const statusbar = computed(() => config.value.statusbar);
-const mentionConfig = computed(() => config.value.mentions);
-const mergeTagConfig = computed(() => config.value.mergeTags);
-const mentions = useMentions(
-    { root: editor.root, config: mentionConfig, locked, executeCommand: executeNativeCommand },
-    {
-        search: (event) => emit('mention-search', event),
-        select: (event) => emit('mention-select', event),
-        remove: (event) => emit('mention-remove', event),
-        change: () => syncInput(),
-    },
-);
-const mergeTags = useMergeTags(
-    { root: editor.root, config: mergeTagConfig, locked, executeCommand: executeNativeCommand },
-    {
-        select: (event) => emit('merge-tag-select', event),
-        remove: (event) => emit('merge-tag-remove', event),
-        change: () => syncInput(),
-    },
-);
-const mergeTagSidebar = useMergeTagSidebar(
-    { config: mergeTagConfig, disabled: computed(() => props.disabled), locked },
-    {
-        restoreSelection: selection.restore,
-        saveSelection: selection.save,
-        insert: mergeTags.insert,
-    },
-);
-const { handlePaste } = useEditorPaste({
+const {
+    config,
     editor,
     selection,
-    config,
     locked,
-    emitPaste: (event) => emit('paste', event),
-    onChange: () => {
-        syncInput();
-        mentions.handleInput();
-        mergeTags.handleInput();
-    },
-});
-const availableCommands = computed<Record<string, boolean>>(() => ({
-    undo: history.canUndo.value,
-    redo: history.canRedo.value,
-}));
-const activeCommands = computed<Record<string, boolean>>(() => ({
-    ...selection.state.value.commands,
-    ...(imageResize.box.value ? imageResize.activeCommands.value : {}),
-}));
-const wordCountData = useWordCount(editor.root, selection.savedRange);
-const cellPropertiesInitial = computed(() =>
-    getCellProperties(editor.root.value, selection.savedRange.value),
-);
-const tablePropertiesInitial = computed(() =>
-    getTableProperties(editor.root.value, selection.savedRange.value),
-);
-const shellStyle = computed(() => ({
-    width: cssUnit(config.value.width),
-    minHeight: cssUnit(config.value.minHeight),
-    maxHeight: cssUnit(config.value.maxHeight),
-    '--erag-editor-height': cssUnit(editorResize.currentHeight.value ?? config.value.height),
-}));
-const { initial: linkInitial, getSelectedAnchor } = useLinkInitial(
-    editor.root,
-    selection.savedRange,
-);
-const bulma = useBulmaEditing({
-    root: editor.root,
-    config,
-    locked,
-    execute: executeNativeCommand,
-    saveSelection: selection.save,
-    changed: () => syncInput(),
-    runCommand: restoreAndRun,
-    openDialog,
-});
-
-watch(
-    () => props.modelValue,
-    (value) => {
-        lastPublished.value = value;
-        if (value !== editor.sync()) {
-            inlineImageUpload.discard();
-            editor.setHtml(value, true);
-            history.reset();
-        }
-    },
-);
-watch(
-    config,
-    (value) => {
-        if (editor.root.value) {
-            editor.root.value.setAttribute('dir', value.direction);
-            editor.updateCounts();
-        }
-        editorResize.reset();
-    },
-    { deep: true },
-);
-
-function ready(root: HTMLElement): void {
-    editor.connect(root);
-    selection.update();
-    history.update();
-    emit('ready', root);
-    if (config.value.autofocus && !locked.value) nextTick(() => root.focus());
-}
-function syncInput(event?: InputEvent): void {
-    const value = editor.sync();
-    if (value !== lastPublished.value) {
-        lastPublished.value = value;
-        emit('update:modelValue', value);
-    }
-    if (event) emit('input', event);
-    selection.update();
-    history.update();
-    imageResize.refresh();
-    bulma.refresh();
-}
-function handleInput(event: InputEvent): void {
-    notice.value = '';
-    syncInput(event);
-    mentions.handleInput();
-    mergeTags.handleInput();
-}
-function restoreAndRun(id: string, value?: string): void {
-    if ((locked.value && !READ_ONLY_COMMANDS.has(id)) || !editor.root.value) return;
-    if (id === 'saveSelection') {
-        selection.save();
-        return;
-    }
-    if (id === 'backcolor' && tableInteractions.applyCellBackground(value ?? 'transparent')) return;
-    // Merge cells in the Table menu joins the selected cells, as the context menu does.
-    // With fewer than two selected it joins the cell with the one to its right, below.
-    if (id === 'mergeCells' && tableInteractions.mergeSelectedCells()) return;
-    if (imageResize.executeCommand(id)) return;
-    selection.restore();
-    if (id === 'imageUpload') {
-        void inlineImageUpload.open();
-        return;
-    }
-    if (inlineImageUpload.isOpen.value) {
-        void inlineImageUpload.close().then(() => restoreAndRun(id, value));
-        return;
-    }
-    if (id === 'insertMergeTag') {
-        const item = config.value.mergeTags.items.find((entry) => entry.value === value);
-        if (item) mergeTags.insert(item);
-        return;
-    }
-    if (id === 'fullscreen') {
-        void toggleFullscreen();
-        return;
-    }
-    if (id === 'new') {
-        editorInstance.setHtml('');
-        history.reset();
-        return;
-    }
-    if (id === 'dateTime') {
-        const formats = mergeDateTimeFormats(config.value.dateFormats, config.value.timeFormats);
-        const format = formats[Number.parseInt(value ?? '0', 10)];
-        if (format) editorInstance.insertText(formatDateTime(format, new Date()));
-        return;
-    }
-    if (id === 'wordCount') {
-        dialog.value = 'word-count';
-        return;
-    }
-    if (['cut', 'copy', 'paste', 'pasteText'].includes(id)) {
-        notice.value = '';
-        void executeAsyncEditorCommand(editor.root.value, id, executeNativeCommand, {
-            clean: (html) => editor.clean(clipboardFragment(html)),
-            onBlocked: () => {
-                notice.value = PASTE_BLOCKED_MESSAGE;
-            },
-        }).then(() => syncInput());
-        return;
-    }
-    if (executeEditorCommand(editor.root.value, id, value, executeNativeCommand)) syncInput();
-}
-function openDialog(name: string): void {
-    if (locked.value && !READ_ONLY_DIALOGS.has(name)) return;
-    if (inlineImageUpload.isOpen.value) {
-        void inlineImageUpload.close().then(() => openDialog(name));
-        return;
-    }
-    selection.save();
-    if (name === 'forecolor' || name === 'backcolor') {
-        dialogMode.value = name;
-        return;
-    }
-    dialog.value = name as EditorDialogName;
-}
-function handleMenu(item: MenuItemDefinition): void {
-    if (item.dialog) openDialog(item.dialog);
-    else if (item.command) restoreAndRun(item.command, item.value);
-}
-function closeDialog(): void {
-    dialog.value = null;
-    dialogMode.value = null;
-    nextTick(() => selection.restore());
-}
-function saveLink(value: LinkValue): void {
-    if (!editor.root.value) return;
-    selection.restore();
-    const anchor = getSelectedAnchor();
-    if (anchor) {
-        anchor.href = value.url;
-        anchor.textContent = value.text || value.url;
-        anchor.title = value.title;
-        if (value.target === '_blank') {
-            anchor.target = '_blank';
-            anchor.rel = 'noopener noreferrer';
-        } else {
-            anchor.removeAttribute('target');
-            anchor.removeAttribute('rel');
-        }
-    } else insertLink(editor.root.value, value, config.value.relativeUrls);
-    syncInput();
-    closeDialog();
-}
-function unlink(): void {
-    if (!selectNodeContents(getSelectedAnchor())) selection.restore();
-    executeNativeCommand('unlink');
-    syncInput();
-    closeDialog();
-}
-function saveMedia(value: MediaValue): void {
-    if (editor.root.value) {
-        selection.restore();
-        insertMedia(editor.root.value, value, config.value.relativeUrls);
-        syncInput();
-    }
-    closeDialog();
-}
-function saveTable(rows: number, columns: number): void {
-    if (editor.root.value) {
-        selection.restore();
-        insertTable(editor.root.value, rows, columns);
-        syncInput();
-    }
-    closeDialog();
-}
-function saveSource(value: string): void {
-    if (!sourceCodeEditable.value) {
-        closeDialog();
-        return;
-    }
-    editor.setHtml(editor.clean(value), false);
-    syncInput();
-    closeDialog();
-}
-function saveTableProperties(values: Record<string, string>): void {
-    if (editor.root.value) {
-        selection.restore();
-        // The values hold only what was changed in the dialog; a background that was
-        // not touched is written neither on the cells nor on the table.
-        if (values.backgroundColor !== undefined) {
-            const appliedBackgroundToCells = tableInteractions.applyCellBackground(
-                values.backgroundColor,
-                false,
-            );
-            applyTableProperties(editor.root.value, {
-                ...values,
-                backgroundColor: appliedBackgroundToCells ? '' : values.backgroundColor,
-            });
-        } else applyTableProperties(editor.root.value, values);
-        syncInput();
-    }
-    closeDialog();
-}
-function saveCellProperties(values: CellPropertiesValue): void {
-    if (editor.root.value) {
-        applyCellProperties(editor.root.value, selection.savedRange.value, values);
-        syncInput();
-    }
-    closeDialog();
-}
-function insertCharacter(value: string): void {
-    editorInstance.insertText(value);
-    closeDialog();
-}
-function insertTemplate(item: EditorTemplateItem): void {
-    if (!editor.root.value || locked.value) return;
-    selection.restore();
-    insertAtSelection(editor.root.value, editor.clean(item.content));
-    syncInput();
-    emit('template-insert', { item: { ...item } });
-    closeDialog();
-}
-function applyDialogColor(color: string): void {
-    if (dialogMode.value)
-        // An empty text color takes the color away; it is not written as black.
-        restoreAndRun(
-            dialogMode.value,
-            color || (dialogMode.value === 'forecolor' ? '' : 'transparent'),
-        );
-    closeDialog();
-}
-function commandShortcut(event: KeyboardEvent): boolean {
-    const prefix = event.metaKey || event.ctrlKey ? 'mod+' : '';
-    const shift = event.shiftKey ? 'shift+' : '';
-    const key = `${prefix}${shift}${event.key.toLowerCase()}`;
-    const command = KEYBOARD_SHORTCUTS[key];
-    if (!command) return false;
-    event.preventDefault();
-    DIALOG_SHORTCUTS.has(command) ? openDialog(command) : restoreAndRun(command);
-    return true;
-}
-function handleCopy(event: ClipboardEvent): void {
-    if (editor.root.value) copySelectionToEvent(editor.root.value, event);
-}
-function handleCut(event: ClipboardEvent): void {
-    const root = editor.root.value;
-    if (locked.value || !root) {
-        event.preventDefault();
-        return;
-    }
-    if (!copySelectionToEvent(root, event)) return;
-    // The event was answered here, so the browser takes nothing out by itself.
-    if (!executeNativeCommand('delete')) window.getSelection()?.deleteFromDocument();
-    syncInput();
-}
-function handleKeydown(event: KeyboardEvent): void {
-    emit('keydown', event);
-    if (
-        locked.value ||
-        mentions.handleKeydown(event) ||
-        mergeTags.handleKeydown(event) ||
-        mentions.handleRemoval(event) ||
-        mergeTags.handleRemoval(event)
-    )
-        return;
-    if (editor.root.value && handleChecklistKeydown(editor.root.value, event)) {
-        syncInput();
-        return;
-    }
-    if (commandShortcut(event)) return;
-    if (event.altKey && event.key === '0') {
-        event.preventDefault();
-        openDialog('shortcuts');
-    }
-    if (
-        event.key === 'Tab' &&
-        editor.root.value &&
-        navigateTableCell(editor.root.value, event.shiftKey)
-    ) {
-        event.preventDefault();
-        // Tab in the last cell added a row.
-        syncInput();
-    }
-}
-function selectionChanged(): void {
-    selection.update();
-    bulma.refresh();
-    mentions.handleSelectionChange();
-    mergeTags.handleSelectionChange();
-    const current = window.getSelection();
-    if (current) emit('selection-change', current);
-}
-function handleBlur(event: FocusEvent): void {
-    emit('blur', event);
-    const value = editor.sync();
-    if (value !== lastCommitted.value) {
-        lastCommitted.value = value;
-        emit('change', value);
-    }
-}
-function handleEditorClick(event: MouseEvent): void {
-    if (editor.root.value && syncChecklistCheckbox(editor.root.value, event)) syncInput();
-    imageResize.selectFromEvent(event);
-    emit('click', event);
-}
-function handleTableContextAction(action: TableContextAction): void {
-    tableInteractions.restoreSelection();
-    selection.save();
-    tableInteractions.closeContextMenu();
-    if (action === 'cell-properties' || action === 'table-properties') {
-        openDialog(action);
-        return;
-    }
-    if (action === 'mergeCells' && tableInteractions.mergeSelectedCells()) return;
-    restoreAndRun(action);
-    nextTick(() => tableInteractions.refresh());
-}
-const editorInstance = useEditorInstance({
-    editor,
-    selection,
+    menubar,
+    toolbar,
+    statusbar,
+    notice,
+    dialog,
+    dialogMode,
+    sourceCodeEditable,
+    activeCommands,
+    availableCommands,
+    shellStyle,
+    linkInitial,
+    wordCountData,
+    cellPropertiesInitial,
+    tablePropertiesInitial,
+    bulma,
+    mentions,
+    mergeTags,
+    mergeTagSidebar,
+    imageResize,
+    tableInteractions,
     inlineImageUpload,
-    locked,
+    editorResize,
+    editorInstance,
+    ready,
     syncInput,
-    runCommand: restoreAndRun,
-    executeCommand: executeNativeCommand,
+    restoreAndRun,
     openDialog,
-});
+    closeDialog,
+    handleMenu,
+    dismissNotice,
+    handleInput,
+    handleKeydown,
+    handleCopy,
+    handleCut,
+    handlePaste,
+    handleFocus,
+    handleBlur,
+    handleEditorClick,
+    handleTableContextAction,
+    selectionChanged,
+    saveLink,
+    unlink,
+    saveMedia,
+    saveTable,
+    saveSource,
+    saveTableProperties,
+    saveCellProperties,
+    insertCharacter,
+    insertTemplate,
+    applyDialogColor,
+} = useEditorCore(props, emit, { shell, contentWrap });
 defineExpose(editorInstance);
-onMounted(() => document.addEventListener('selectionchange', selectionChanged));
-onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionChanged));
 </script>
 
 <template>
@@ -580,7 +162,7 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 type="button"
                 class="erag-editor__notice-close"
                 aria-label="Dismiss"
-                @click="notice = ''"
+                @click="dismissNotice"
             >
                 x
             </button>
@@ -641,7 +223,7 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', selectionC
                 :label="props.ariaLabel"
                 @ready="ready"
                 @click="handleEditorClick"
-                @focus="emit('focus', $event)"
+                @focus="handleFocus"
                 @blur="handleBlur"
                 @input="handleInput"
                 @keydown="handleKeydown"
