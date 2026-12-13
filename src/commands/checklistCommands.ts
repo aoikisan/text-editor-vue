@@ -1,5 +1,5 @@
 import { closestElement } from '../utils/dom';
-import { normalizeMovedBlocks } from './listCommands';
+import { toggleList } from './listCommands';
 import type { NativeEditorCommand } from '../types';
 
 const CHECKLIST_SELECTOR = 'ul[data-erag-checklist="true"]';
@@ -13,13 +13,10 @@ export function insertChecklist(root: HTMLElement, executeCommand: NativeEditorC
     if (activeList?.matches(CHECKLIST_SELECTOR)) {
         checklistItems(activeList).forEach(clearChecklistItem);
         delete activeList.dataset.eragChecklist;
-        const removed = executeCommand('insertUnorderedList');
-        normalizeMovedBlocks(root, executeCommand);
-        return removed;
+        return toggleList(root, 'ul', executeCommand);
     }
 
-    executeCommand('insertUnorderedList');
-    normalizeMovedBlocks(root, executeCommand);
+    toggleList(root, 'ul', executeCommand);
 
     const list = closestElement(root, 'ul');
     if (!list) return false;

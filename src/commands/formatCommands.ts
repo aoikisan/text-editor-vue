@@ -3,6 +3,7 @@ import type { NativeEditorCommand, TextCaseMode } from '../types';
 import { selectionElement } from '../utils/selection';
 import { isInlineMark, isInlineMarkActive, toggleInlineMark } from './inlineMarks';
 import { alignBlocks, isAlignment, isAlignmentActive, moveBlocks } from './blockCommands';
+import { isListActive, moveListItems } from './listCommands';
 
 export function executeFormatCommand(
     root: HTMLElement,
@@ -23,14 +24,19 @@ export function executeFormatCommand(
     if (id === 'backcolor') return executeCommand('hiliteColor', value ?? 'transparent');
     if (id === 'inlineCode') return toggleInlineCode(root);
     if (id === 'changeCase' && isTextCaseMode(value)) return changeSelectionCase(root, value);
-    if (isInlineMark(id)) return toggleInlineMark(root, id);
-    if (isAlignment(id)) return alignBlocks(root, id);
-    if (id === 'indent' || id === 'outdent') {
-        const moved = moveBlocks(root, id);
-        if (moved !== null) return moved;
-    }
+    const own = executeOwnCommand(root, id);
+    if (own !== null) return own;
     const command = FORMAT_COMMANDS[id];
     return command ? executeCommand(command) : false;
+}
+
+/** The commands the editor writes itself, or null for one it leaves to the browser. */
+function executeOwnCommand(root: HTMLElement, id: string): boolean | null {
+    if (isInlineMark(id)) return toggleInlineMark(root, id);
+    if (isAlignment(id)) return alignBlocks(root, id);
+    if (id === 'indent' || id === 'outdent')
+        return moveBlocks(root, id) ?? moveListItems(root, id) ?? false;
+    return null;
 }
 
 /**
@@ -182,6 +188,8 @@ function applyInlineStyle(
 export function queryFormatState(id: string, root?: HTMLElement | null): boolean {
     if (isInlineMark(id)) return root ? isInlineMarkActive(root, id) : false;
     if (isAlignment(id)) return root ? isAlignmentActive(root, id) : false;
+    if (id === 'bullist' || id === 'numlist')
+        return root ? isListActive(root, id === 'bullist' ? 'ul' : 'ol') : false;
     const command = FORMAT_COMMANDS[id];
     if (!command) return false;
     try {

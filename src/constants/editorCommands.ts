@@ -1,8 +1,4 @@
 export const FORMAT_COMMANDS: Record<string, string> = {
-    bullist: 'insertUnorderedList',
-    numlist: 'insertOrderedList',
-    outdent: 'outdent',
-    indent: 'indent',
     removeformat: 'removeFormat',
     undo: 'undo',
     redo: 'redo',
