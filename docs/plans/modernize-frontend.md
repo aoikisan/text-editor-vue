@@ -131,6 +131,15 @@ These are the user's: what a screen shows and where.
   caret, so they have no close button, and Escape in them puts the caret back at the
   start of the part. The control run finds a drawer opened in place of a dialog, the same
   way it finds a popin.
+- Step 6 is built. The editor keeps its own undo history and no longer uses the
+  browser's. The browser's undo only held what its own commands and typing did. The
+  quick actions, the Bulma settings, the popins and the table and image properties change
+  the DOM directly, so Ctrl+Z skipped them. The history records each state the editor
+  publishes, with the caret. Typing is one step until a pause of one second or a change
+  of another kind, and the last 100 states are kept. Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z, the
+  Undo and Redo buttons and menu items, the exposed `undo` and `redo`, and the browser's
+  own undo all go through it. A value set from outside starts the history again, as
+  before.
 
 ## Relevant files
 
