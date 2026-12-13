@@ -1,10 +1,4 @@
 export const FORMAT_COMMANDS: Record<string, string> = {
-    bold: 'bold',
-    italic: 'italic',
-    underline: 'underline',
-    strikethrough: 'strikeThrough',
-    superscript: 'superscript',
-    subscript: 'subscript',
     alignleft: 'justifyLeft',
     aligncenter: 'justifyCenter',
     alignright: 'justifyRight',

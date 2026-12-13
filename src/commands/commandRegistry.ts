@@ -67,9 +67,9 @@ export async function executeAsyncEditorCommand(
           )
         : false;
 }
-export function isEditorCommandActive(id: string): boolean {
+export function isEditorCommandActive(id: string, root?: HTMLElement | null): boolean {
     if (id === 'checklist') return isChecklistActive();
-    return queryFormatState(id);
+    return queryFormatState(id, root);
 }
 export function isTableCommand(id: string): boolean {
     return TABLE_COMMANDS.has(id);

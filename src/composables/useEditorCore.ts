@@ -2,6 +2,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, watch, type
 import { executeAsyncEditorCommand, executeEditorCommand } from '../commands/commandRegistry';
 import { handleChecklistKeydown, syncChecklistCheckbox } from '../commands/checklistCommands';
 import { copySelectionToEvent, PASTE_BLOCKED_MESSAGE } from '../commands/clipboardCommands';
+import { insertWithPendingMarks, MARK_INPUT_TYPES } from '../commands/inlineMarks';
 import {
     applyCellProperties,
     applyTableProperties,
@@ -247,13 +248,26 @@ export function useEditorCore(
         history.reset(editor.sync());
         // The browser's own undo (its Edit menu, a gesture) would undo only what it
         // recorded itself; the editor's history takes its place.
-        root.addEventListener('beforeinput', (event) => {
-            if (event.inputType !== 'historyUndo' && event.inputType !== 'historyRedo') return;
-            event.preventDefault();
-            restoreAndRun(event.inputType === 'historyUndo' ? 'undo' : 'redo');
-        });
+        root.addEventListener('beforeinput', (event) => handleBeforeInput(root, event));
         emit('ready', root);
         if (config.value.autofocus && !locked.value) nextTick(() => root.focus());
+    }
+    /**
+     * The browser's own undo and marks (its Edit menu, a gesture) would act only on what
+     * it recorded itself; the editor's history and marks take their place. Text typed
+     * where a mark waits goes in with that mark.
+     */
+    function handleBeforeInput(root: HTMLElement, event: InputEvent): void {
+        const mark = MARK_INPUT_TYPES[event.inputType];
+        if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo' || mark) {
+            event.preventDefault();
+            restoreAndRun(mark ?? (event.inputType === 'historyUndo' ? 'undo' : 'redo'));
+            return;
+        }
+        if (event.inputType !== 'insertText' || locked.value) return;
+        if (!insertWithPendingMarks(root, event.data ?? '')) return;
+        event.preventDefault();
+        syncInput(event);
     }
     function syncInput(event?: InputEvent): void {
         const value = editor.sync();
