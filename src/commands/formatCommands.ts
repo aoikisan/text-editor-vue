@@ -2,6 +2,7 @@ import { FORMAT_COMMANDS } from '../constants/editorCommands';
 import type { NativeEditorCommand, TextCaseMode } from '../types';
 import { selectionElement } from '../utils/selection';
 import { isInlineMark, isInlineMarkActive, toggleInlineMark } from './inlineMarks';
+import { alignBlocks, isAlignment, isAlignmentActive, moveBlocks } from './blockCommands';
 
 export function executeFormatCommand(
     root: HTMLElement,
@@ -23,6 +24,11 @@ export function executeFormatCommand(
     if (id === 'inlineCode') return toggleInlineCode(root);
     if (id === 'changeCase' && isTextCaseMode(value)) return changeSelectionCase(root, value);
     if (isInlineMark(id)) return toggleInlineMark(root, id);
+    if (isAlignment(id)) return alignBlocks(root, id);
+    if (id === 'indent' || id === 'outdent') {
+        const moved = moveBlocks(root, id);
+        if (moved !== null) return moved;
+    }
     const command = FORMAT_COMMANDS[id];
     return command ? executeCommand(command) : false;
 }
@@ -175,6 +181,7 @@ function applyInlineStyle(
 
 export function queryFormatState(id: string, root?: HTMLElement | null): boolean {
     if (isInlineMark(id)) return root ? isInlineMarkActive(root, id) : false;
+    if (isAlignment(id)) return root ? isAlignmentActive(root, id) : false;
     const command = FORMAT_COMMANDS[id];
     if (!command) return false;
     try {

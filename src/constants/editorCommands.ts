@@ -1,8 +1,4 @@
 export const FORMAT_COMMANDS: Record<string, string> = {
-    alignleft: 'justifyLeft',
-    aligncenter: 'justifyCenter',
-    alignright: 'justifyRight',
-    alignjustify: 'justifyFull',
     bullist: 'insertUnorderedList',
     numlist: 'insertOrderedList',
     outdent: 'outdent',

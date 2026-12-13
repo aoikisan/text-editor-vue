@@ -149,6 +149,14 @@ These are the user's: what a screen shows and where.
   not from the computed style, so bold on a heading wraps it in b where the browser
   wrote a span that unbolds it. Typing through an input method does not take a waiting
   mark. The next groups are alignment and indent, lists, and clearing the formatting.
+- Step 7, second group: alignment, indent and outdent of blocks are written by the
+  editor. They write what Chrome's command wrote, measured on 2026-12-13: text-align on
+  each block the selection touches, and a blockquote with a 40px start margin around a
+  run of blocks. Text that sits in the content itself goes in a div when aligned and in
+  the quote when indented. In a list item, indent and outdent still run the browser's
+  command, until the lists group. One difference: outdenting one block of a quote
+  splits the quote and keeps the block, where Chrome dropped its paragraph and left a
+  line break. The groups left are lists and clearing the formatting.
 
 ## Relevant files
 
@@ -174,6 +182,7 @@ These are the user's: what a screen shows and where.
 - `src/composables/useEditorHistory.ts`
 - `src/composables/useNativeEditorCommand.ts`
 - `src/commands/inlineMarks.ts`
+- `src/commands/blockCommands.ts`
 - `src/commands/formatCommands.ts`
 - `src/composables/useFloatingPosition.ts`
 - `src/composables/useBulmaEditing.ts`
