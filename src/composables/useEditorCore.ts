@@ -225,7 +225,7 @@ export function useEditorCore(
             if (value !== editor.sync()) {
                 inlineImageUpload.discard();
                 editor.setHtml(value, true);
-                history.reset();
+                history.reset(editor.sync());
             }
         },
     );
@@ -244,7 +244,14 @@ export function useEditorCore(
     function ready(root: HTMLElement): void {
         editor.connect(root);
         selection.update();
-        history.update();
+        history.reset(editor.sync());
+        // The browser's own undo (its Edit menu, a gesture) would undo only what it
+        // recorded itself; the editor's history takes its place.
+        root.addEventListener('beforeinput', (event) => {
+            if (event.inputType !== 'historyUndo' && event.inputType !== 'historyRedo') return;
+            event.preventDefault();
+            restoreAndRun(event.inputType === 'historyUndo' ? 'undo' : 'redo');
+        });
         emit('ready', root);
         if (config.value.autofocus && !locked.value) nextTick(() => root.focus());
     }
@@ -256,7 +263,7 @@ export function useEditorCore(
         }
         if (event) emit('input', event);
         selection.update();
-        history.update();
+        history.record(value, event?.inputType);
         imageResize.refresh();
         bulma.refresh();
     }
@@ -269,7 +276,16 @@ export function useEditorCore(
     function dismissNotice(): void {
         notice.value = '';
     }
+    /** Undo and redo go through the editor's own history, not the browser's. */
     function restoreAndRun(id: string, value?: string): void {
+        if (id !== 'undo' && id !== 'redo') {
+            runCommand(id, value);
+            return;
+        }
+        if (locked.value || !editor.root.value) return;
+        if (id === 'undo' ? history.undo() : history.redo()) syncInput();
+    }
+    function runCommand(id: string, value?: string): void {
         if ((locked.value && !READ_ONLY_COMMANDS.has(id)) || !editor.root.value) return;
         if (id === 'saveSelection') {
             selection.save();
@@ -301,7 +317,7 @@ export function useEditorCore(
         }
         if (id === 'new') {
             editorInstance.setHtml('');
-            history.reset();
+            history.reset(editor.sync());
             return;
         }
         if (id === 'dateTime') {
