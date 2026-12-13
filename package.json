@@ -85,6 +85,7 @@
         "test": "vitest run",
         "doc:node": "node scripts/doc-node-check.mjs",
         "doc:schema": "node scripts/doc-schema.mjs",
+        "presets:table": "node scripts/presets-table.mjs",
         "controls": "node scripts/controls.mjs",
         "controls:page": "node scripts/controls-page.mjs",
         "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build"
