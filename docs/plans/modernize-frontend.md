@@ -89,9 +89,6 @@ These are the user's: what a screen shows and where.
 
 - Which layouts ship first. Proposed: `classic`, `compact` and `inline`, with `panel`
   after them.
-- Which buttons each preset carries. The proposed lists are in the pull request that
-  opens step 3, for a yes or a change.
-- Whether `inline` is the default for `comment`. Proposed: yes.
 
 ## Record
 
@@ -107,8 +104,8 @@ These are the user's: what a screen shows and where.
   step 10.
 - Step 3 is built, as `init.preset`, with the list in `src/config/presets.ts`, exported
   as `EDITOR_PRESETS`. The buttons, menus and plugins of each preset, and `inline` as
-  the layout of `comment`, are the proposed answers to the open decisions below and wait
-  on the user's word in the pull request for step 3. The README table is written from
+  the layout of `comment`, were approved by the user on 2026-12-13 as built in the pull
+  request for step 3. The README table is written from
   the list by `npm run presets:table`, and CI fails when it is stale. The menubar draws
   its menus in its own order, so each list is written in that order.
 
