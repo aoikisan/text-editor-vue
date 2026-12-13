@@ -2,6 +2,7 @@ import { closestElement, liftNestedBlocks, removeRedundantInlineStyles } from '.
 import type { NativeEditorCommand } from '../types';
 import {
     blocksFor,
+    formatBlocks,
     inListItem,
     keepSelection,
     rangeInside,
@@ -35,12 +36,13 @@ export function setListStyle(
  * browser's list command gave once the editor had cleaned up after it in 1.10.0: each
  * block becomes an item, the block itself goes, a list joins a plain list of its type
  * beside it, an item taken out becomes a paragraph, and an item of the other type is
- * split out of its list into a list of this one.
+ * split out of its list into a list of this one. The browser's command, the third
+ * argument, is no longer called; it is kept so the callers stay as they were.
  */
 export function toggleList(
     root: HTMLElement,
     type: 'ul' | 'ol',
-    executeCommand: NativeEditorCommand,
+    _executeCommand?: NativeEditorCommand,
 ): boolean {
     const range = rangeInside(root);
     if (!range) return false;
@@ -61,7 +63,7 @@ export function toggleList(
         return true;
     });
     // A caret left on the content, when the block it was on went, goes into the list.
-    normalizeMovedBlocks(root, executeCommand);
+    normalizeMovedBlocks(root);
     return changed;
 }
 
@@ -304,7 +306,7 @@ function placeCaret(element: Element | null): void {
  * paragraph it was nested in, wrap text left directly in the editor root in a paragraph,
  * and drop the font styles copied onto the moved text.
  */
-export function normalizeMovedBlocks(root: HTMLElement, executeCommand: NativeEditorCommand): void {
+export function normalizeMovedBlocks(root: HTMLElement): void {
     liftNestedBlocks(closestElement(root, 'li')?.parentElement?.parentElement ?? null);
     const selection = window.getSelection();
     // In an empty editor Chrome leaves the caret on the root, before the list it made.
@@ -325,7 +327,7 @@ export function normalizeMovedBlocks(root: HTMLElement, executeCommand: NativeEd
     const anchor = selection?.anchorNode;
     const element = anchor instanceof Element ? anchor : anchor?.parentElement;
     if (element && root.contains(element) && element.closest(TEXT_BLOCK_SELECTOR) === root) {
-        executeCommand('formatBlock', 'p');
+        formatBlocks(root, 'p');
     }
     removeRedundantInlineStyles(root, selection?.rangeCount ? selection.getRangeAt(0) : null);
 }

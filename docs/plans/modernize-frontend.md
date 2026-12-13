@@ -167,6 +167,18 @@ These are the user's: what a screen shows and where.
   put them. One difference, re-recorded in two control cases: outdenting an item from a
   list inside an item puts it after that item, where the browser wrote an item inside
   an item that no parser keeps. The group left is clearing the formatting.
+- Step 7, fourth group, first part (4a): the block format is written by the editor, for
+  the block menu, Clear formatting's reset to a paragraph and the list cleanup. It
+  writes what Chrome's formatBlock wrote, measured on 2026-12-13: blocks next to each
+  other that change are joined into one with a break between them, a block that has
+  the tag already is left, and the new block keeps only the style of the last block
+  that has one. Where Chrome wrote HTML that no parser keeps (a list inside a heading,
+  a paragraph inside a pre, a heading inside a paragraph), the editor writes the block
+  in the list item, turns the whole pre, or turns the whole paragraph. Undo and redo
+  left the table of browser commands; the editor's history already ran them. The second
+  part (4b) is Clear formatting's removeFormat and unlink, measured in Chrome and
+  recorded as control cases first, since two cases cover it today. After it, F6 closes
+  with the count of browser commands left.
 
 ## Relevant files
 

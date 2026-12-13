@@ -37,7 +37,7 @@ export function executeEditorCommand(
     }
     if (id === 'indent' || id === 'outdent') {
         const changed = executeFormatCommand(root, id, value, executeCommand);
-        normalizeMovedBlocks(root, executeCommand);
+        normalizeMovedBlocks(root);
         return changed;
     }
     if (id === 'hr') return insertAtSelection(root, '<hr><p><br></p>');
