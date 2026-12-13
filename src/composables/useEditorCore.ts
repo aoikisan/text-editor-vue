@@ -14,6 +14,7 @@ import { READ_ONLY_COMMANDS, READ_ONLY_DIALOGS } from '../constants/editorComman
 import { DIALOG_SHORTCUTS, KEYBOARD_SHORTCUTS } from '../constants/keyboardShortcuts';
 import type {
     CellPropertiesValue,
+    ImagePropertiesValue,
     EditorDialogName,
     EditorEmits,
     EditorInit,
@@ -47,6 +48,15 @@ import { useTableInteractions } from './useTableInteractions';
 import { useWordCount } from './useWordCount';
 
 const LAYOUTS: readonly EditorLayout[] = ['classic', 'compact', 'inline', 'panel'];
+
+/** The small edits, which open as a popin at what they edit instead of as a modal. */
+export const POPIN_DIALOGS: ReadonlySet<string> = new Set([
+    'link',
+    'cell-properties',
+    'image-properties',
+    'forecolor',
+    'backcolor',
+]);
 
 /** The layout init asks for; a value that is not one of the four is `classic`. */
 export function resolveLayout(value: unknown): EditorLayout {
@@ -87,6 +97,8 @@ export function useEditorCore(
     const selection = useEditorSelection(editor.root);
     const dialog = shallowRef<EditorDialogName | null>(null);
     const dialogMode = shallowRef<'forecolor' | 'backcolor' | null>(null);
+    /** The element the open small edit is anchored at, as a popin; `null` for a modal. */
+    const popinAnchor = shallowRef<HTMLElement | null>(null);
     /** A message of the editor about something it could not do, such as a blocked paste. */
     const notice = shallowRef('');
     const lastCommitted = shallowRef(props.modelValue);
@@ -169,6 +181,14 @@ export function useEditorCore(
     const cellPropertiesInitial = computed(() =>
         getCellProperties(editor.root.value, selection.savedRange.value),
     );
+    const imagePropertiesInitial = computed<ImagePropertiesValue>(() => {
+        const image = imageResize.selectedImage.value;
+        return {
+            alt: image?.getAttribute('alt') ?? '',
+            width: image?.getAttribute('width') ?? '',
+            height: image?.getAttribute('height') ?? '',
+        };
+    });
     const tablePropertiesInitial = computed(() =>
         getTableProperties(editor.root.value, selection.savedRange.value),
     );
@@ -311,11 +331,33 @@ export function useEditorCore(
             return;
         }
         selection.save();
+        popinAnchor.value = anchorFor(name);
         if (name === 'forecolor' || name === 'backcolor') {
             dialogMode.value = name;
             return;
         }
         dialog.value = name as EditorDialogName;
+    }
+    /** The element at the start of the saved selection, inside the content. */
+    function selectionElement(): HTMLElement | null {
+        const root = editor.root.value;
+        const node = selection.savedRange.value?.startContainer ?? null;
+        const element = node instanceof HTMLElement ? node : (node?.parentElement ?? null);
+        return root && element && root.contains(element) ? element : null;
+    }
+    /**
+     * Where a small edit opens as a popin: the link, the cell, the image or the text it
+     * is for, or the content when there is none. Any other dialog opens as a modal.
+     */
+    function anchorFor(name: string): HTMLElement | null {
+        if (!POPIN_DIALOGS.has(name)) return null;
+        let anchor: HTMLElement | null = null;
+        if (name === 'link') anchor = getSelectedAnchor() ?? selectionElement();
+        else if (name === 'cell-properties')
+            anchor = selectionElement()?.closest<HTMLElement>('td, th') ?? null;
+        else if (name === 'image-properties') anchor = imageResize.selectedImage.value;
+        else anchor = selectionElement();
+        return anchor ?? editor.root.value;
     }
     function handleMenu(item: MenuItemDefinition): void {
         if (item.dialog) openDialog(item.dialog);
@@ -324,6 +366,7 @@ export function useEditorCore(
     function closeDialog(): void {
         dialog.value = null;
         dialogMode.value = null;
+        popinAnchor.value = null;
         nextTick(() => selection.restore());
     }
     function saveLink(value: LinkValue): void {
@@ -391,6 +434,18 @@ export function useEditorCore(
                     backgroundColor: appliedBackgroundToCells ? '' : values.backgroundColor,
                 });
             } else applyTableProperties(editor.root.value, values);
+            syncInput();
+        }
+        closeDialog();
+    }
+    function saveImageProperties(values: ImagePropertiesValue): void {
+        const image = imageResize.selectedImage.value;
+        if (image?.isConnected && !locked.value) {
+            image.setAttribute('alt', values.alt);
+            for (const name of ['width', 'height'] as const) {
+                if (values[name]) image.setAttribute(name, values[name]);
+                else image.removeAttribute(name);
+            }
             syncInput();
         }
         closeDialog();
@@ -545,6 +600,8 @@ export function useEditorCore(
         linkInitial,
         wordCountData,
         cellPropertiesInitial,
+        imagePropertiesInitial,
+        popinAnchor,
         tablePropertiesInitial,
         bulma,
         mentions,
@@ -579,6 +636,7 @@ export function useEditorCore(
         saveSource,
         saveTableProperties,
         saveCellProperties,
+        saveImageProperties,
         insertCharacter,
         insertTemplate,
         applyDialogColor,

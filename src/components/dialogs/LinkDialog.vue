@@ -4,7 +4,13 @@ import { MAX_TEXT_LENGTH, MAX_URL_LENGTH, overLimitMessage } from '../../constan
 import type { LinkValue } from '../../types';
 import { isSafeUrl, withScheme } from '../../utils/url';
 import BaseDialog from './BaseDialog.vue';
-const props = defineProps<{ initial: LinkValue; allowRelative: boolean; canUnlink: boolean }>();
+const props = defineProps<{
+    initial: LinkValue;
+    allowRelative: boolean;
+    canUnlink: boolean;
+    /** The link or the text it is made on: the dialog opens as a popin at it. */
+    anchor?: HTMLElement | null;
+}>();
 const emit = defineEmits<{ close: []; save: [value: LinkValue]; unlink: [] }>();
 const form = reactive<LinkValue>({ ...props.initial });
 const error = shallowRef('');
@@ -28,6 +34,7 @@ function save(): void {
 <template>
     <BaseDialog
         title="Insert/edit link"
+        :anchor="anchor ?? null"
         @close="emit('close')"
         ><form
             class="erag-dialog__form"

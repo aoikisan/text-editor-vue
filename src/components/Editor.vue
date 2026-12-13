@@ -55,6 +55,8 @@ const {
     wordCountData,
     cellPropertiesInitial,
     tablePropertiesInitial,
+    imagePropertiesInitial,
+    popinAnchor,
     bulma,
     mentions,
     mergeTags,
@@ -88,6 +90,7 @@ const {
     saveSource,
     saveTableProperties,
     saveCellProperties,
+    saveImageProperties,
     insertCharacter,
     insertTemplate,
     applyDialogColor,
@@ -294,6 +297,7 @@ defineExpose(editorInstance);
                 :delete-from-server="Boolean(config.imagesDeleteHandler)"
                 @resize-start="imageResize.resizeStart"
                 @delete="imageResize.deleteSelected(config.imagesDeleteHandler)"
+                @properties="openDialog('image-properties')"
             />
             <TableInteractionOverlay
                 v-if="tableInteractions.tableBox.value"
@@ -428,6 +432,8 @@ defineExpose(editorInstance);
         :word-count-data="wordCountData"
         :cell-properties-initial="cellPropertiesInitial"
         :table-properties-initial="tablePropertiesInitial"
+        :image-properties-initial="imagePropertiesInitial"
+        :popin-anchor="popinAnchor"
         @close="closeDialog"
         @save-link="saveLink"
         @unlink="unlink"
@@ -438,6 +444,7 @@ defineExpose(editorInstance);
         @changed="syncInput"
         @save-table-properties="saveTableProperties"
         @save-cell-properties="saveCellProperties"
+        @save-image-properties="saveImageProperties"
         @select-color="applyDialogColor"
         @insert-template="insertTemplate"
     />

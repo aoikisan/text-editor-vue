@@ -191,6 +191,7 @@ export function useImageResize(
 
     return {
         box,
+        selectedImage,
         activeCommands,
         deleting,
         deleteError,

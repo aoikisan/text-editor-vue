@@ -108,6 +108,17 @@ These are the user's: what a screen shows and where.
   request for step 3. The README table is written from
   the list by `npm run presets:table`, and CI fails when it is stale. The menubar draws
   its menus in its own order, so each list is written in that order.
+- Step 4 is built. The four small edits are the link, the table cell, the image, and
+  the colors a quick action opens (text color and highlight). Each one opens at what it
+  edits, in one popin component, and every other dialog stays a modal. The popin uses
+  the native popover where the browser has it and the editor's fixed positioning where
+  it does not. Escape, Cancel or a press outside closes it, and the focus goes back to
+  where it was.
+- Correction to the step as written: the code had no image dialog. An image's size
+  was set only by dragging its handles, and its alternative text only from the file
+  name. The image popin (alternative text, width and height in whole pixels) is new UI,
+  opened from an "Alt" button placed beside the delete button on the selected image.
+  The user approved that placement on 2026-12-13.
 
 ## Relevant files
 
@@ -120,6 +131,10 @@ These are the user's: what a screen shows and where.
 - `src/components/EditorToolbar.vue`
 - `src/components/EditorMenuBar.vue`
 - `src/components/EditorDialogs.vue`
+- `src/components/dialogs/EditorPopin.vue`
+- `src/components/dialogs/BaseDialog.vue`
+- `src/components/dialogs/ImagePropertiesDialog.vue`
+- `src/components/images/ImageResizeOverlay.vue`
 - `src/components/menus/FloatingMenu.vue`
 - `src/components/bulma/QuickActions.vue`
 - `src/components/bulma/BulmaPartPanel.vue`

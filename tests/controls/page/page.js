@@ -182,7 +182,9 @@ async function setup(html, how) {
     await settle();
 }
 
-const dialog = () => all('.erag-dialog').find(shown);
+// A small edit opens as a popin, at what it edits; every other dialog is a modal.
+const dialog = () => all('.erag-dialog, [data-erag-popin]').find(shown);
+const TITLE_CLOSE = '.erag-dialog__close, .erag-popin__close';
 const panel = () => all('[role="group"][aria-label="Insert image"]').find(shown);
 const surface = () => dialog() ?? panel();
 
@@ -322,7 +324,7 @@ async function enter(label, value) {
 function button(name) {
     const scope = must(surface(), `the dialog or panel that has the button "${name}"`);
     if (name === 'Close, in the title bar')
-        return must(scope.querySelector('.erag-dialog__close'), 'the close button of the title bar');
+        return must(scope.querySelector(TITLE_CLOSE), 'the close button of the title bar');
     return must(byName(all('button', scope), name), `button "${name}"`);
 }
 
@@ -385,7 +387,7 @@ async function cleanup() {
     for (let turn = 0; turn < 3 && surface(); turn += 1) {
         const open = surface();
         const close =
-            open.querySelector('.erag-dialog__close') ?? byName(all('button', open), 'Cancel image upload');
+            open.querySelector(TITLE_CLOSE) ?? byName(all('button', open), 'Cancel image upload');
         if (close) press(close);
         await settle();
     }
