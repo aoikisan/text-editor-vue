@@ -1,6 +1,6 @@
 # Modernize the server half of the editor
 
-**Status:** proposed
+**Status:** done
 
 ## What & Why
 
@@ -25,10 +25,16 @@ It also gives a backend that is not written in JavaScript the same rules as a fi
   - Each issue says whether it is a shape fault (answer 400) or a rule fault (answer
     422), as the API conventions define them.
   - A test covers one of each.
-- `migrateDoc(value)` raises a version 1 or version 2 document to version 3. Its output
-  passes `docSchema`.
-- The package ships `doc.schema.json`, a JSON Schema generated from `docSchema` at build.
+- A version 1 or version 2 document comes back from `parseDoc` as version 3, its
+  content unchanged. No separate `migrateDoc` is added: the schema already raises the
+  version when it parses, so a second function would only repeat it.
+- The package ships `doc.schema.json`, a JSON Schema generated from the document schema
+  by `npm run doc:schema` and exported as `./doc.schema.json`.
   - A check fails when the file is stale against the schema.
+  - It holds the shape, the node kinds, the closed lists and the length and number
+    limits. The checks that are code (a safe address, a Bulma part only in version 3,
+    depth and node count, a scope only on a header cell) are not in it; the README says
+    so, and `parseDoc` makes them.
 - `htmlToDoc` can be given a parser, such as a server DOM library, so a server can import
   old HTML.
   - Without one, it behaves as 1.10.0 does.
@@ -66,9 +72,9 @@ It also gives a backend that is not written in JavaScript the same rules as a fi
 2. **Parse with a verdict.** Add `parseDoc`. It sorts each schema issue into a shape
    fault or a rule fault: a missing field or a wrong type is shape; an over-limit length,
    an unsafe address or an unknown class value is rule.
-3. **Migrate.** Add `migrateDoc` for versions 1 and 2. Version 3 only added node kinds
-   and fields, so raising a document changes its version and nothing else. A test holds
-   that claim against a document of each version.
+3. **Migrate.** Hold with a test that `parseDoc` gives a version 1 and a version 2
+   document back as version 3 with its content unchanged. The schema already does the
+   raising (found while building step 2), so no `migrateDoc` is written.
 4. **JSON Schema file.** Generate the file from `docSchema` at build, ship it in the
    package, and gate on staleness.
 5. **Parser injection.** Let `htmlToDoc` take a parser as an option. Test it with jsdom
@@ -107,3 +113,20 @@ depend on parsing HTML back.
 - `vite.config.ts`
 - `package.json`
 - `README.md`
+
+## Record
+
+- Built on the branch `modernize-backend`, steps 1 to 8.
+- Step 3 diverged: no `migrateDoc`. The schema already raised a version 1 or 2 document
+  to version 3 when it parsed, so a test of `parseDoc` holds the claim instead.
+- Step 4: the JSON Schema is made from the document object inside the checked schema.
+  The checked schema starts from `unknown`, which JSON Schema reads as an empty schema.
+  The file is `doc.schema.json` at the package root, not in `dist`, because it is
+  committed and gated, not built.
+- Step 5: without a parser, `htmlToDoc` behaves as before. Its error now ends with
+  "pass options.parser".
+- Step 7 changed the editor in one place. A refused upload used to show
+  "Image upload failed (status)". It now shows the endpoint's own `error` sentence, and
+  falls back to the status when the body has none.
+- New checks in CI: `npm run doc:node` and `npm run doc:schema -- --check`, both after the
+  build.

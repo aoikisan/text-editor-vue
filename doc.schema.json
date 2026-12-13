@@ -1,0 +1,2427 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "version": {
+            "anyOf": [
+                {
+                    "type": "number",
+                    "const": 1
+                },
+                {
+                    "type": "number",
+                    "const": 2
+                },
+                {
+                    "type": "number",
+                    "const": 3
+                }
+            ]
+        },
+        "content": {
+            "$ref": "#/$defs/__schema0"
+        }
+    },
+    "required": [
+        "version",
+        "content"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "__schema0": {
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "paragraph"
+                            },
+                            "align": {
+                                "type": "string",
+                                "enum": [
+                                    "left",
+                                    "center",
+                                    "right",
+                                    "justify"
+                                ]
+                            },
+                            "indent": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 8
+                            },
+                            "lead": {
+                                "type": "boolean",
+                                "const": true
+                            },
+                            "content": {
+                                "type": "array",
+                                "items": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "text"
+                                                },
+                                                "text": {
+                                                    "type": "string",
+                                                    "maxLength": 100000
+                                                },
+                                                "marks": {
+                                                    "maxItems": 7,
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "bold",
+                                                            "italic",
+                                                            "underline",
+                                                            "strike",
+                                                            "sup",
+                                                            "sub",
+                                                            "code"
+                                                        ]
+                                                    }
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "background": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "maxLength": 16,
+                                                    "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                },
+                                                "font": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                },
+                                                "lineHeight": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "text"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "break"
+                                                }
+                                            },
+                                            "required": [
+                                                "type"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "image"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2000000
+                                                },
+                                                "alt": {
+                                                    "type": "string",
+                                                    "maxLength": 1000
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "align": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "left",
+                                                        "center",
+                                                        "right"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "link"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "maxLength": 300
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "oneOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "text"
+                                                                    },
+                                                                    "text": {
+                                                                        "type": "string",
+                                                                        "maxLength": 100000
+                                                                    },
+                                                                    "marks": {
+                                                                        "maxItems": 7,
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "bold",
+                                                                                "italic",
+                                                                                "underline",
+                                                                                "strike",
+                                                                                "sup",
+                                                                                "sub",
+                                                                                "code"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "color": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "background": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "size": {
+                                                                        "type": "string",
+                                                                        "maxLength": 16,
+                                                                        "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                                    },
+                                                                    "font": {
+                                                                        "type": "string",
+                                                                        "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                                    },
+                                                                    "lineHeight": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "text"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "break"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "image"
+                                                                    },
+                                                                    "src": {
+                                                                        "type": "string",
+                                                                        "maxLength": 2000000
+                                                                    },
+                                                                    "alt": {
+                                                                        "type": "string",
+                                                                        "maxLength": 1000
+                                                                    },
+                                                                    "width": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "height": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "align": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "left",
+                                                                            "center",
+                                                                            "right"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "src"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "anchor"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "id"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "video"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "poster": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "audio"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "button"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "default",
+                                                        "primary",
+                                                        "link",
+                                                        "info",
+                                                        "success",
+                                                        "warning",
+                                                        "danger"
+                                                    ]
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "small",
+                                                        "normal",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                },
+                                                "light": {
+                                                    "type": "boolean"
+                                                },
+                                                "outlined": {
+                                                    "type": "boolean"
+                                                },
+                                                "rounded": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "const": "text"
+                                                            },
+                                                            "text": {
+                                                                "type": "string",
+                                                                "maxLength": 100000
+                                                            },
+                                                            "marks": {
+                                                                "maxItems": 7,
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "bold",
+                                                                        "italic",
+                                                                        "underline",
+                                                                        "strike",
+                                                                        "sup",
+                                                                        "sub",
+                                                                        "code"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "color": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "background": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "size": {
+                                                                "type": "string",
+                                                                "maxLength": 16,
+                                                                "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                            },
+                                                            "font": {
+                                                                "type": "string",
+                                                                "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                            },
+                                                            "lineHeight": {
+                                                                "type": "number"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "text"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "newTab",
+                                                "color",
+                                                "size",
+                                                "light",
+                                                "outlined",
+                                                "rounded",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "heading"
+                            },
+                            "level": {
+                                "anyOf": [
+                                    {
+                                        "type": "number",
+                                        "const": 1
+                                    },
+                                    {
+                                        "type": "number",
+                                        "const": 2
+                                    },
+                                    {
+                                        "type": "number",
+                                        "const": 3
+                                    },
+                                    {
+                                        "type": "number",
+                                        "const": 4
+                                    },
+                                    {
+                                        "type": "number",
+                                        "const": 5
+                                    },
+                                    {
+                                        "type": "number",
+                                        "const": 6
+                                    }
+                                ]
+                            },
+                            "align": {
+                                "type": "string",
+                                "enum": [
+                                    "left",
+                                    "center",
+                                    "right",
+                                    "justify"
+                                ]
+                            },
+                            "indent": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 8
+                            },
+                            "size": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 6
+                            },
+                            "content": {
+                                "type": "array",
+                                "items": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "text"
+                                                },
+                                                "text": {
+                                                    "type": "string",
+                                                    "maxLength": 100000
+                                                },
+                                                "marks": {
+                                                    "maxItems": 7,
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "bold",
+                                                            "italic",
+                                                            "underline",
+                                                            "strike",
+                                                            "sup",
+                                                            "sub",
+                                                            "code"
+                                                        ]
+                                                    }
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "background": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "maxLength": 16,
+                                                    "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                },
+                                                "font": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                },
+                                                "lineHeight": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "text"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "break"
+                                                }
+                                            },
+                                            "required": [
+                                                "type"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "image"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2000000
+                                                },
+                                                "alt": {
+                                                    "type": "string",
+                                                    "maxLength": 1000
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "align": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "left",
+                                                        "center",
+                                                        "right"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "link"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "maxLength": 300
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "oneOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "text"
+                                                                    },
+                                                                    "text": {
+                                                                        "type": "string",
+                                                                        "maxLength": 100000
+                                                                    },
+                                                                    "marks": {
+                                                                        "maxItems": 7,
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "bold",
+                                                                                "italic",
+                                                                                "underline",
+                                                                                "strike",
+                                                                                "sup",
+                                                                                "sub",
+                                                                                "code"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "color": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "background": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "size": {
+                                                                        "type": "string",
+                                                                        "maxLength": 16,
+                                                                        "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                                    },
+                                                                    "font": {
+                                                                        "type": "string",
+                                                                        "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                                    },
+                                                                    "lineHeight": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "text"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "break"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "image"
+                                                                    },
+                                                                    "src": {
+                                                                        "type": "string",
+                                                                        "maxLength": 2000000
+                                                                    },
+                                                                    "alt": {
+                                                                        "type": "string",
+                                                                        "maxLength": 1000
+                                                                    },
+                                                                    "width": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "height": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "align": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "left",
+                                                                            "center",
+                                                                            "right"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "src"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "anchor"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "id"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "video"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "poster": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "audio"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "button"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "default",
+                                                        "primary",
+                                                        "link",
+                                                        "info",
+                                                        "success",
+                                                        "warning",
+                                                        "danger"
+                                                    ]
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "small",
+                                                        "normal",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                },
+                                                "light": {
+                                                    "type": "boolean"
+                                                },
+                                                "outlined": {
+                                                    "type": "boolean"
+                                                },
+                                                "rounded": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "const": "text"
+                                                            },
+                                                            "text": {
+                                                                "type": "string",
+                                                                "maxLength": 100000
+                                                            },
+                                                            "marks": {
+                                                                "maxItems": 7,
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "bold",
+                                                                        "italic",
+                                                                        "underline",
+                                                                        "strike",
+                                                                        "sup",
+                                                                        "sub",
+                                                                        "code"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "color": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "background": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "size": {
+                                                                "type": "string",
+                                                                "maxLength": 16,
+                                                                "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                            },
+                                                            "font": {
+                                                                "type": "string",
+                                                                "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                            },
+                                                            "lineHeight": {
+                                                                "type": "number"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "text"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "newTab",
+                                                "color",
+                                                "size",
+                                                "light",
+                                                "outlined",
+                                                "rounded",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "level",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "quote"
+                            },
+                            "content": {
+                                "$ref": "#/$defs/__schema0"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "codeBlock"
+                            },
+                            "text": {
+                                "type": "string",
+                                "maxLength": 100000
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "text"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "list"
+                            },
+                            "kind": {
+                                "type": "string",
+                                "enum": [
+                                    "bulleted",
+                                    "numbered",
+                                    "checklist"
+                                ]
+                            },
+                            "style": {
+                                "type": "string",
+                                "enum": [
+                                    "disc",
+                                    "circle",
+                                    "square",
+                                    "decimal",
+                                    "lower-alpha",
+                                    "upper-alpha",
+                                    "lower-roman",
+                                    "upper-roman",
+                                    "lower-greek"
+                                ]
+                            },
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "checked": {
+                                            "type": "boolean"
+                                        },
+                                        "content": {
+                                            "$ref": "#/$defs/__schema0"
+                                        }
+                                    },
+                                    "required": [
+                                        "content"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "kind",
+                            "items"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "table"
+                            },
+                            "width": {
+                                "type": "string",
+                                "pattern": "^\\d{1,4}(?:\\.\\d{1,2})?(?:px|%)$"
+                            },
+                            "align": {
+                                "type": "string",
+                                "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                ]
+                            },
+                            "background": {
+                                "type": "string",
+                                "maxLength": 64,
+                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                            },
+                            "border": {
+                                "type": "object",
+                                "properties": {
+                                    "style": {
+                                        "type": "string",
+                                        "enum": [
+                                            "solid",
+                                            "dashed",
+                                            "dotted",
+                                            "double",
+                                            "none"
+                                        ]
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "maxLength": 64,
+                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                    },
+                                    "width": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 20
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "padding": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                            },
+                            "rows": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "cells": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "header": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "scope": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "row",
+                                                            "col"
+                                                        ]
+                                                    },
+                                                    "colspan": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 1000
+                                                    },
+                                                    "rowspan": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 1000
+                                                    },
+                                                    "align": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "left",
+                                                            "center",
+                                                            "right"
+                                                        ]
+                                                    },
+                                                    "valign": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "top",
+                                                            "middle",
+                                                            "bottom"
+                                                        ]
+                                                    },
+                                                    "content": {
+                                                        "$ref": "#/$defs/__schema0"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "content"
+                                                ],
+                                                "additionalProperties": false
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "cells"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "rows"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "rule"
+                            }
+                        },
+                        "required": [
+                            "type"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "box"
+                            },
+                            "content": {
+                                "$ref": "#/$defs/__schema0"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "notification"
+                            },
+                            "color": {
+                                "type": "string",
+                                "enum": [
+                                    "default",
+                                    "primary",
+                                    "link",
+                                    "info",
+                                    "success",
+                                    "warning",
+                                    "danger"
+                                ]
+                            },
+                            "light": {
+                                "type": "boolean"
+                            },
+                            "close": {
+                                "type": "boolean"
+                            },
+                            "content": {
+                                "$ref": "#/$defs/__schema0"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "color",
+                            "light",
+                            "close",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "message"
+                            },
+                            "color": {
+                                "type": "string",
+                                "enum": [
+                                    "default",
+                                    "primary",
+                                    "link",
+                                    "info",
+                                    "success",
+                                    "warning",
+                                    "danger"
+                                ]
+                            },
+                            "size": {
+                                "type": "string",
+                                "enum": [
+                                    "small",
+                                    "normal",
+                                    "medium",
+                                    "large"
+                                ]
+                            },
+                            "close": {
+                                "type": "boolean"
+                            },
+                            "title": {
+                                "type": "array",
+                                "items": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "text"
+                                                },
+                                                "text": {
+                                                    "type": "string",
+                                                    "maxLength": 100000
+                                                },
+                                                "marks": {
+                                                    "maxItems": 7,
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "bold",
+                                                            "italic",
+                                                            "underline",
+                                                            "strike",
+                                                            "sup",
+                                                            "sub",
+                                                            "code"
+                                                        ]
+                                                    }
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "background": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "maxLength": 16,
+                                                    "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                },
+                                                "font": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                },
+                                                "lineHeight": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "text"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "break"
+                                                }
+                                            },
+                                            "required": [
+                                                "type"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "image"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2000000
+                                                },
+                                                "alt": {
+                                                    "type": "string",
+                                                    "maxLength": 1000
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "align": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "left",
+                                                        "center",
+                                                        "right"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "link"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "maxLength": 300
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "oneOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "text"
+                                                                    },
+                                                                    "text": {
+                                                                        "type": "string",
+                                                                        "maxLength": 100000
+                                                                    },
+                                                                    "marks": {
+                                                                        "maxItems": 7,
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "bold",
+                                                                                "italic",
+                                                                                "underline",
+                                                                                "strike",
+                                                                                "sup",
+                                                                                "sub",
+                                                                                "code"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "color": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "background": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "size": {
+                                                                        "type": "string",
+                                                                        "maxLength": 16,
+                                                                        "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                                    },
+                                                                    "font": {
+                                                                        "type": "string",
+                                                                        "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                                    },
+                                                                    "lineHeight": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "text"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "break"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "image"
+                                                                    },
+                                                                    "src": {
+                                                                        "type": "string",
+                                                                        "maxLength": 2000000
+                                                                    },
+                                                                    "alt": {
+                                                                        "type": "string",
+                                                                        "maxLength": 1000
+                                                                    },
+                                                                    "width": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "height": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "align": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "left",
+                                                                            "center",
+                                                                            "right"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "src"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "anchor"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "id"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "video"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "poster": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "audio"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "button"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "default",
+                                                        "primary",
+                                                        "link",
+                                                        "info",
+                                                        "success",
+                                                        "warning",
+                                                        "danger"
+                                                    ]
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "small",
+                                                        "normal",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                },
+                                                "light": {
+                                                    "type": "boolean"
+                                                },
+                                                "outlined": {
+                                                    "type": "boolean"
+                                                },
+                                                "rounded": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "const": "text"
+                                                            },
+                                                            "text": {
+                                                                "type": "string",
+                                                                "maxLength": 100000
+                                                            },
+                                                            "marks": {
+                                                                "maxItems": 7,
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "bold",
+                                                                        "italic",
+                                                                        "underline",
+                                                                        "strike",
+                                                                        "sup",
+                                                                        "sub",
+                                                                        "code"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "color": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "background": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "size": {
+                                                                "type": "string",
+                                                                "maxLength": 16,
+                                                                "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                            },
+                                                            "font": {
+                                                                "type": "string",
+                                                                "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                            },
+                                                            "lineHeight": {
+                                                                "type": "number"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "text"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "newTab",
+                                                "color",
+                                                "size",
+                                                "light",
+                                                "outlined",
+                                                "rounded",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    ]
+                                }
+                            },
+                            "content": {
+                                "$ref": "#/$defs/__schema0"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "color",
+                            "size",
+                            "close",
+                            "content"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "tags"
+                            },
+                            "size": {
+                                "type": "string",
+                                "enum": [
+                                    "normal",
+                                    "medium",
+                                    "large"
+                                ]
+                            },
+                            "items": {
+                                "minItems": 1,
+                                "maxItems": 50,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100
+                                        },
+                                        "color": {
+                                            "type": "string",
+                                            "enum": [
+                                                "default",
+                                                "primary",
+                                                "link",
+                                                "info",
+                                                "success",
+                                                "warning",
+                                                "danger"
+                                            ]
+                                        },
+                                        "light": {
+                                            "type": "boolean"
+                                        },
+                                        "rounded": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "text",
+                                        "color",
+                                        "light",
+                                        "rounded"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "size",
+                            "items"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "columns"
+                            },
+                            "gap": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 8
+                            },
+                            "vcentered": {
+                                "type": "boolean"
+                            },
+                            "centered": {
+                                "type": "boolean"
+                            },
+                            "from": {
+                                "type": "string",
+                                "enum": [
+                                    "mobile",
+                                    "tablet",
+                                    "desktop"
+                                ]
+                            },
+                            "columns": {
+                                "minItems": 1,
+                                "maxItems": 12,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "const": "column"
+                                        },
+                                        "size": {
+                                            "type": "string",
+                                            "enum": [
+                                                "narrow",
+                                                "one-quarter",
+                                                "one-third",
+                                                "half",
+                                                "two-thirds",
+                                                "three-quarters",
+                                                "full"
+                                            ]
+                                        },
+                                        "content": {
+                                            "$ref": "#/$defs/__schema0"
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "content"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "vcentered",
+                            "centered",
+                            "from",
+                            "columns"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "card"
+                            },
+                            "image": {
+                                "type": "object",
+                                "properties": {
+                                    "src": {
+                                        "type": "string",
+                                        "maxLength": 2000000
+                                    },
+                                    "alt": {
+                                        "type": "string",
+                                        "maxLength": 1000
+                                    }
+                                },
+                                "required": [
+                                    "src"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "title": {
+                                "type": "array",
+                                "items": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "text"
+                                                },
+                                                "text": {
+                                                    "type": "string",
+                                                    "maxLength": 100000
+                                                },
+                                                "marks": {
+                                                    "maxItems": 7,
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "bold",
+                                                            "italic",
+                                                            "underline",
+                                                            "strike",
+                                                            "sup",
+                                                            "sub",
+                                                            "code"
+                                                        ]
+                                                    }
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "background": {
+                                                    "type": "string",
+                                                    "maxLength": 64,
+                                                    "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "maxLength": 16,
+                                                    "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                },
+                                                "font": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                },
+                                                "lineHeight": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "text"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "break"
+                                                }
+                                            },
+                                            "required": [
+                                                "type"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "image"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2000000
+                                                },
+                                                "alt": {
+                                                    "type": "string",
+                                                    "maxLength": 1000
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "align": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "left",
+                                                        "center",
+                                                        "right"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "link"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "maxLength": 300
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "oneOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "text"
+                                                                    },
+                                                                    "text": {
+                                                                        "type": "string",
+                                                                        "maxLength": 100000
+                                                                    },
+                                                                    "marks": {
+                                                                        "maxItems": 7,
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "bold",
+                                                                                "italic",
+                                                                                "underline",
+                                                                                "strike",
+                                                                                "sup",
+                                                                                "sub",
+                                                                                "code"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "color": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "background": {
+                                                                        "type": "string",
+                                                                        "maxLength": 64,
+                                                                        "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                                    },
+                                                                    "size": {
+                                                                        "type": "string",
+                                                                        "maxLength": 16,
+                                                                        "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                                    },
+                                                                    "font": {
+                                                                        "type": "string",
+                                                                        "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                                    },
+                                                                    "lineHeight": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "text"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "break"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "const": "image"
+                                                                    },
+                                                                    "src": {
+                                                                        "type": "string",
+                                                                        "maxLength": 2000000
+                                                                    },
+                                                                    "alt": {
+                                                                        "type": "string",
+                                                                        "maxLength": 1000
+                                                                    },
+                                                                    "width": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "height": {
+                                                                        "type": "integer",
+                                                                        "minimum": 1,
+                                                                        "maximum": 10000
+                                                                    },
+                                                                    "align": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "left",
+                                                                            "center",
+                                                                            "right"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type",
+                                                                    "src"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "anchor"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "id"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "video"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "width": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "height": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 10000
+                                                },
+                                                "poster": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "audio"
+                                                },
+                                                "src": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "src"
+                                            ],
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "const": "button"
+                                                },
+                                                "href": {
+                                                    "type": "string",
+                                                    "maxLength": 2048
+                                                },
+                                                "newTab": {
+                                                    "type": "boolean"
+                                                },
+                                                "color": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "default",
+                                                        "primary",
+                                                        "link",
+                                                        "info",
+                                                        "success",
+                                                        "warning",
+                                                        "danger"
+                                                    ]
+                                                },
+                                                "size": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "small",
+                                                        "normal",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                },
+                                                "light": {
+                                                    "type": "boolean"
+                                                },
+                                                "outlined": {
+                                                    "type": "boolean"
+                                                },
+                                                "rounded": {
+                                                    "type": "boolean"
+                                                },
+                                                "content": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "const": "text"
+                                                            },
+                                                            "text": {
+                                                                "type": "string",
+                                                                "maxLength": 100000
+                                                            },
+                                                            "marks": {
+                                                                "maxItems": 7,
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "bold",
+                                                                        "italic",
+                                                                        "underline",
+                                                                        "strike",
+                                                                        "sup",
+                                                                        "sub",
+                                                                        "code"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "color": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "background": {
+                                                                "type": "string",
+                                                                "maxLength": 64,
+                                                                "pattern": "^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d{1,3})\\s*)?\\)|[a-z]{3,24})$"
+                                                            },
+                                                            "size": {
+                                                                "type": "string",
+                                                                "maxLength": 16,
+                                                                "pattern": "^(?:\\d{1,3}(?:\\.\\d{1,2})?(?:px|pt|em|rem|%)|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$"
+                                                            },
+                                                            "font": {
+                                                                "type": "string",
+                                                                "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,63}$"
+                                                            },
+                                                            "lineHeight": {
+                                                                "type": "number"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "text"
+                                                        ],
+                                                        "additionalProperties": false
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "href",
+                                                "newTab",
+                                                "color",
+                                                "size",
+                                                "light",
+                                                "outlined",
+                                                "rounded",
+                                                "content"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    ]
+                                }
+                            },
+                            "content": {
+                                "$ref": "#/$defs/__schema0"
+                            },
+                            "footer": {
+                                "maxItems": 3,
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "href": {
+                                            "type": "string",
+                                            "maxLength": 2048
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100
+                                        },
+                                        "newTab": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "href",
+                                        "text",
+                                        "newTab"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "content",
+                            "footer"
+                        ],
+                        "additionalProperties": false
+                    }
+                ]
+            }
+        }
+    }
+}

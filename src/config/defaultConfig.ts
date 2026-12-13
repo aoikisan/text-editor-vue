@@ -8,6 +8,7 @@ import {
     DEFAULT_LINE_HEIGHTS,
 } from '../constants/editorDefaults';
 import type { ResolvedEditorInit } from '../types';
+import { DEFAULT_UPLOAD_FIELD_NAME } from '../utils/uploadContract';
 import { normalizeMentionConfig } from './mentionConfig';
 import { normalizeMergeTagConfig } from './mergeTagConfig';
 import { normalizeEditorTemplatesConfig } from './templateConfig';
@@ -57,7 +58,7 @@ export const defaultEditorConfig: ResolvedEditorInit = {
     ],
     acceptedFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
     maxImageSize: 5 * 1024 * 1024,
-    uploadFieldName: 'file',
+    uploadFieldName: DEFAULT_UPLOAD_FIELD_NAME,
     uploadHeaders: {},
     uploadCredentials: 'same-origin',
     automaticUploads: true,

@@ -35,3 +35,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Document entry runs with no DOM
+        run: npm run doc:node
+
+      - name: doc.schema.json is current
+        run: npm run doc:schema -- --check

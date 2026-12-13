@@ -38,19 +38,19 @@ The editor's `v-model` is an HTML string. From 1.4.0 the package also has a JSON
 It is a second entry, `@aoikisan/text-editor-vue/doc`. It loads no Vue component and no stylesheet, so a server can import it.
 
 ```ts
-import { docSchema, docToHtml, htmlToDoc } from '@aoikisan/text-editor-vue/doc';
+import { docToHtml, htmlToDoc, parseDoc } from '@aoikisan/text-editor-vue/doc';
 
 // In the browser: the editor's HTML becomes a document.
 const doc = htmlToDoc(html);
 
 // On the server: check what arrived, then store it.
-const result = docSchema.safeParse(JSON.parse(body));
-if (!result.success) {
-    // answer 422 and store nothing
+const result = parseDoc(JSON.parse(body));
+if (!result.ok) {
+    // answer result.status (400 or 422) and store nothing
 }
 
 // On the server, or at build time: HTML for the page.
-const safeHtml = docToHtml(result.data);
+const safeHtml = docToHtml(result.doc);
 ```
 
 | Export            | Needs a DOM | What it does                                                                                                                                   |
@@ -58,7 +58,9 @@ const safeHtml = docToHtml(result.data);
 | `docSchema`       | no          | A zod schema. It refuses a node kind or a key it does not know, a link or image address a page may not have, and a document over its limits.   |
 | `createDocSchema` | no          | The same schema with other limits.                                                                                                             |
 | `docToHtml`       | no          | Checks the document against the schema, then writes HTML. Every text and every attribute value is escaped. It throws on a document that fails. |
-| `htmlToDoc`       | yes         | Reads HTML into a document and checks it. It throws where there is no DOM.                                                                     |
+| `htmlToDoc`       | yes         | Reads HTML into a document and checks it. It throws where there is no DOM, unless it is given a parser (below).                                |
+| `parseDoc`        | no          | Checks a value and says how to answer it: the document as version 3, or every issue marked as a shape fault (400) or a rule fault (422).       |
+| `docJsonSchema`   | no          | The document as JSON Schema. The same file ships as `@aoikisan/text-editor-vue/doc.schema.json`.                                               |
 
 The document is a closed set of nodes:
 
@@ -146,6 +148,83 @@ What `htmlToDoc` drops, so HTML to document and back is not the same text:
 - An element it does not know. Its text is kept.
 
 A browser can be told to send anything, so `htmlToDoc` in the browser is not the check. The server runs `docSchema` on what arrives before it stores it, and `docToHtml` runs the schema again before it writes.
+
+### Saving documents on a server
+
+Store the document, not the HTML: one JSON column for each rich field (in PostgreSQL, `jsonb`), holding the document with its `version`. Build the HTML from it when the page is rendered. A site that caches that HTML keys the cache on a hash of the document. A stored document needs no HTML sanitizer: `docToHtml` checks it against the schema first, refuses an address a page may not have and a node or a field the schema does not name, and escapes every text and every attribute value.
+
+`parseDoc` answers a request body as the API rules do. A value of the wrong type, a missing field or a field the schema does not have is a shape fault, and the answer is 400. A value of the right type that the schema does not allow is a rule fault, and the answer is 422: a text over its limit, an unsafe address, a node kind it does not know, a Bulma part in a version 1 or 2 document. When both come together the answer is 400. A version 1 or 2 document that passes comes back as version 3.
+
+An Astro endpoint, rendered on demand:
+
+```ts
+// src/pages/api/pages/[id].ts
+import type { APIRoute } from 'astro';
+import { parseDoc } from '@aoikisan/text-editor-vue/doc';
+
+export const prerender = false;
+
+export const PUT: APIRoute = async ({ params, request }) => {
+    let body: unknown;
+    try {
+        body = await request.json();
+    } catch {
+        return Response.json({ error: 'The body is not valid JSON.' }, { status: 400 });
+    }
+    const result = parseDoc(body);
+    if (!result.ok) {
+        return Response.json({ error: result.issues[0].message }, { status: result.status });
+    }
+    await savePageContent(params.id, result.doc); // the site's own storage
+    return new Response(null, { status: 204 });
+};
+```
+
+An Express route:
+
+```ts
+import express from 'express';
+import { docToHtml, parseDoc } from '@aoikisan/text-editor-vue/doc';
+
+app.put('/api/pages/:id', express.json({ limit: '2mb' }), async (req, res) => {
+    const result = parseDoc(req.body);
+    if (!result.ok) {
+        return res.status(result.status).json({ error: result.issues[0].message });
+    }
+    await savePageContent(req.params.id, result.doc);
+    res.status(204).end();
+});
+
+app.get('/pages/:id', async (req, res) => {
+    const doc = await loadPageContent(req.params.id);
+    res.send(renderPage(docToHtml(doc)));
+});
+```
+
+`express.json` answers a body that is not valid JSON with 400 itself.
+
+A backend that is not written in JavaScript reads `@aoikisan/text-editor-vue/doc.schema.json`, the document as JSON Schema (draft 2020-12). It holds the shape, the node kinds, the closed lists of values and the length and number limits. It does not hold the checks that are code: a safe address, a Bulma part only in version 3, the depth and node count of the whole document, and a scope only on a header cell. Such a backend makes those itself, or sends the document through `parseDoc`.
+
+To read HTML into a document on a server, give `htmlToDoc` a parser. The package adds none of its own:
+
+```ts
+import { JSDOM } from 'jsdom';
+import { htmlToDoc } from '@aoikisan/text-editor-vue/doc';
+
+const parser = new new JSDOM('').window.DOMParser();
+const doc = htmlToDoc(oldHtml, undefined, { parser });
+```
+
+#### The image upload endpoint
+
+With `imagesUploadUrl` set and no `imagesUploadHandler`, the editor posts each image to that address as `multipart/form-data`, in the field named by `uploadFieldName` (`file` by default), with the `uploadHeaders` and `uploadCredentials` it is given. The endpoint:
+
+- reads the file's type from its bytes, never from its name or the `Content-Type` the browser sent;
+- refuses SVG, because an SVG file can carry script;
+- refuses a file of a type it does not take, or over its size limit, with 422 and `{"error": "<one sentence>"}`, and stores nothing. The editor shows that sentence to the author;
+- answers a stored file with a 2xx status and `{"url": "<address>"}`. That address is what the document keeps for the image.
+
+The types `UploadSuccess` and `UploadRefusal`, and `readUploadResponse`, which reads an answer as above, are exported from both entries. On a server, import them from `@aoikisan/text-editor-vue/doc`, which loads no stylesheet.
 
 ## Documentation
 

@@ -651,6 +651,24 @@ function unprefixAnchorLinks(blocks: Block[]): void {
     });
 }
 
+/** What `htmlToDoc` needs of a parser: the `parseFromString` of a DOMParser. */
+export interface HtmlParser {
+    parseFromString(html: string, type: 'text/html'): { body: HTMLElement };
+}
+
+export interface HtmlToDocOptions {
+    /** The parser to read the HTML with, where there is no global `DOMParser`. */
+    parser?: HtmlParser;
+}
+
+function globalParser(): HtmlParser {
+    if (typeof DOMParser === 'undefined')
+        throw new Error(
+            'htmlToDoc needs a DOM: DOMParser is not defined here; pass options.parser',
+        );
+    return new DOMParser();
+}
+
 /**
  * Reads HTML into a document. It needs a DOM (a browser, or jsdom in a test) and throws
  * where there is none. Only what the document's shape names is read: an element it does
@@ -658,11 +676,18 @@ function unprefixAnchorLinks(blocks: Block[]): void {
  * nothing. The result is checked against the schema before it is returned, so a document
  * from here always passes it; one over the limits throws. With `allowDataImages` off, an
  * image whose address is a data URL is left out.
+ *
+ * On a server, pass a parser in `options.parser`: an object with the `parseFromString`
+ * of a DOMParser, such as `new (new JSDOM('').window.DOMParser)()` from jsdom. The
+ * package adds no parser of its own. Without one, the global `DOMParser` is used.
  */
-export function htmlToDoc(html: string, limits?: Partial<DocLimits>): Doc {
-    if (typeof DOMParser === 'undefined')
-        throw new Error('htmlToDoc needs a DOM: DOMParser is not defined here');
-    const body = new DOMParser().parseFromString(html, 'text/html').body;
+export function htmlToDoc(
+    html: string,
+    limits?: Partial<DocLimits>,
+    options: HtmlToDocOptions = {},
+): Doc {
+    const parser = options.parser ?? globalParser();
+    const body = parser.parseFromString(html, 'text/html').body;
     dataImages = limits?.allowDataImages ?? true;
     const content = readBlocks(body);
     unprefixAnchorLinks(content);

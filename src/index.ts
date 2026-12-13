@@ -13,6 +13,8 @@ import './styles/theme.css';
 export { default as Editor } from './components/Editor.vue';
 export { defaultEditorConfig } from './config/defaultConfig';
 export { sanitizeHtml } from './utils/sanitizer';
+export { DEFAULT_UPLOAD_FIELD_NAME, readUploadResponse } from './utils/uploadContract';
+export type { UploadRefusal, UploadSuccess } from './utils/uploadContract';
 export type {
     EditorEmits,
     EditorInit,
