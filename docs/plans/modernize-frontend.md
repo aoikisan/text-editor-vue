@@ -89,8 +89,6 @@ These are the user's: what a screen shows and where.
 
 - Which layouts ship first. Proposed: `classic`, `compact` and `inline`, with `panel`
   after them.
-- Where the image popin's button sits. Proposed: an "Alt" button beside the delete
-  button, on the selected image.
 
 ## Record
 
@@ -120,7 +118,7 @@ These are the user's: what a screen shows and where.
   was set only by dragging its handles, and its alternative text only from the file
   name. The image popin (alternative text, width and height in whole pixels) is new UI,
   opened from an "Alt" button placed beside the delete button on the selected image.
-  Where that button sits is a proposal and needs the user's approval.
+  The user approved that placement on 2026-12-13.
 
 ## Relevant files
 
