@@ -298,7 +298,7 @@ function outdentBlocks(root: HTMLElement, range: Range): boolean {
 
 /**
  * Indents or outdents the blocks the selection touches. Answers whether the content
- * changed, or null in a list item, where the browser's command still runs.
+ * changed, or null in a list item, where the list code moves the items instead.
  */
 export function moveBlocks(root: HTMLElement, id: 'indent' | 'outdent'): boolean | null {
     const range = rangeInside(root);
@@ -307,4 +307,148 @@ export function moveBlocks(root: HTMLElement, id: 'indent' | 'outdent'): boolean
     return keepSelection(() =>
         id === 'indent' ? indentBlocks(root, range) : outdentBlocks(root, range),
     );
+}
+
+/** The block formats the browser's formatBlock took; any other value changes nothing. */
+const BLOCK_FORMATS = new Set([
+    'address',
+    'article',
+    'aside',
+    'blockquote',
+    'dd',
+    'div',
+    'dt',
+    'footer',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'header',
+    'p',
+    'pre',
+    'section',
+]);
+
+/**
+ * Gives the blocks the selection touches the tag asked for, as the browser's formatBlock
+ * did, measured in Chrome on 2026-12-13. Blocks next to each other that change are
+ * joined into one, with a line break between them and the empty ones left out, and the
+ * new block keeps only the style of the last one that has a style. A block that has the
+ * tag already is left
+ * as it is. Text in the content itself, in a cell or in a list item goes into a new
+ * block where it is, so a list item keeps its list. A pre's line ends become breaks.
+ */
+export function formatBlocks(root: HTMLElement, value: string): boolean {
+    const tag = value.replace(/[<>]/g, '').trim().toLowerCase();
+    const range = rangeInside(root);
+    if (!BLOCK_FORMATS.has(tag) || !range) return false;
+    const wrapped = new WeakSet<HTMLElement>();
+    const wrap = (run: Node[]): HTMLElement => {
+        const element = wrapIn(run, document.createElement('div'));
+        wrapped.add(element);
+        return element;
+    };
+    let first: HTMLElement | null = null;
+    const changed = keepBlockSelection(root, () => {
+        const blocks = blocksFor(root, range, wrap, true).map((block) =>
+            block.tagName === 'LI' ? itemContent(block, wrap) : block,
+        );
+        const changing = blocks.filter(
+            (block): block is HTMLElement =>
+                block !== null && (wrapped.has(block) || block.tagName.toLowerCase() !== tag),
+        );
+        for (const run of siblingRuns(changing)) {
+            const made = joinAs(run, tag);
+            first ??= made;
+        }
+        return changing.length > 0;
+    });
+    if (changed && !rangeInside(root)) placeCaretIn(first);
+    return changed;
+}
+
+/** The text of a list item that is not in a block of its own, put in a block. */
+function itemContent(item: HTMLElement, wrap: (run: Node[]) => HTMLElement): HTMLElement | null {
+    const run: Node[] = [];
+    for (const child of item.childNodes) {
+        if (isBlock(child)) break;
+        run.push(child);
+    }
+    return run.some(hasContent) ? wrap(run) : null;
+}
+
+/** Puts the run of blocks into one new block of the tag, in place of them. */
+function joinAs(run: HTMLElement[], tag: string): HTMLElement {
+    const made = document.createElement(tag);
+    const style = [...run]
+        .reverse()
+        .find((block) => block.hasAttribute('style'))
+        ?.getAttribute('style');
+    if (style) made.setAttribute('style', style);
+    const parts = run.length > 1 ? run.filter(hasText) : run;
+    parts.forEach((block, index) => {
+        if (index > 0) made.append(document.createElement('br'));
+        const nodes = [...block.childNodes];
+        if (parts.length > 1 && nodes.at(-1)?.nodeName === 'BR' && nodes.length > 1) nodes.pop();
+        if (block.tagName === 'PRE' && tag !== 'pre') made.append(...nodes.flatMap(linesOf));
+        else made.append(...nodes);
+    });
+    run[0]?.before(made);
+    for (const block of run) block.remove();
+    return made;
+}
+
+function hasText(block: HTMLElement): boolean {
+    return Boolean(block.textContent?.trim()) || block.querySelector('img,table,hr') !== null;
+}
+
+/** A pre's text with its line ends as breaks. */
+function linesOf(node: Node): Node[] {
+    if (!(node instanceof Text) || !node.data.includes('\n')) return [node];
+    const nodes: Node[] = [];
+    node.data.split('\n').forEach((line, index) => {
+        if (index > 0) nodes.push(document.createElement('br'));
+        if (line) nodes.push(document.createTextNode(line));
+    });
+    return nodes;
+}
+
+/**
+ * Keeps the selection while blocks are replaced. Where an end sat on an element whose
+ * children changed, it is held at the nearest place that is still there.
+ */
+function keepBlockSelection(root: HTMLElement, change: () => boolean): boolean {
+    const selection = window.getSelection();
+    const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+    const ends = range
+        ? ([range.startContainer, range.startOffset, range.endContainer, range.endOffset] as const)
+        : null;
+    const changed = change();
+    if (!ends || !selection) return changed;
+    const [startNode, startOffset, endNode, endOffset] = ends;
+    if (!startNode.isConnected || !endNode.isConnected || !root.contains(startNode)) {
+        selection.removeAllRanges();
+        return changed;
+    }
+    const restored = document.createRange();
+    restored.setStart(startNode, Math.min(startOffset, lengthOf(startNode)));
+    restored.setEnd(endNode, Math.min(endOffset, lengthOf(endNode)));
+    selection.removeAllRanges();
+    selection.addRange(restored);
+    return changed;
+}
+
+function lengthOf(node: Node): number {
+    return node instanceof CharacterData ? node.length : node.childNodes.length;
+}
+
+function placeCaretIn(element: HTMLElement | null): void {
+    if (!element) return;
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    range.collapse(true);
+    window.getSelection()?.removeAllRanges();
+    window.getSelection()?.addRange(range);
 }

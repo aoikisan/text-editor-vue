@@ -2,7 +2,13 @@ import { FORMAT_COMMANDS } from '../constants/editorCommands';
 import type { NativeEditorCommand, TextCaseMode } from '../types';
 import { selectionElement } from '../utils/selection';
 import { isInlineMark, isInlineMarkActive, toggleInlineMark } from './inlineMarks';
-import { alignBlocks, isAlignment, isAlignmentActive, moveBlocks } from './blockCommands';
+import {
+    alignBlocks,
+    formatBlocks,
+    isAlignment,
+    isAlignmentActive,
+    moveBlocks,
+} from './blockCommands';
 import { isListActive, moveListItems } from './listCommands';
 
 export function executeFormatCommand(
@@ -13,7 +19,7 @@ export function executeFormatCommand(
 ): boolean {
     root.focus({ preventScroll: true });
     if (id === 'removeformat') return clearFormatting(root, executeCommand);
-    if (id === 'formatBlock') return executeCommand('formatBlock', value ?? 'p');
+    if (id === 'formatBlock') return formatBlocks(root, value ?? 'p');
     if (id === 'fontfamily') return executeWithCss(executeCommand, 'fontName', value ?? 'Arial');
     if (id === 'fontsize') return applyInlineStyle(root, 'fontSize', value ?? '12pt');
     if (id === 'lineheight') return applyInlineStyle(root, 'lineHeight', value ?? '1.5');
@@ -159,7 +165,7 @@ function clearFormatting(root: HTMLElement, executeCommand: NativeEditorCommand)
         return false;
     const removedInlineFormatting = executeCommand('removeFormat');
     const removedLink = executeCommand('unlink');
-    const resetBlock = executeCommand('formatBlock', 'p');
+    const resetBlock = formatBlocks(root, 'p');
     return removedInlineFormatting || removedLink || resetBlock;
 }
 
