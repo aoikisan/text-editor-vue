@@ -1,0 +1,114 @@
+# Modernize the editor in the browser
+
+**Status:** proposed
+
+## What & Why
+
+This plan modernizes the editor component itself: the part a person types into. Today
+there is one fixed layout. The menubar, toolbar and status bar are on or off, and every
+small edit opens a modal dialog. A site has several places that need different editors:
+a comment box, a post, a page, an email. Each one should get an editor shaped for its
+purpose, with a short menu, without the site having to put that editor together from
+twenty options.
+
+## Done looks like
+
+- An editor set to `layout` shows that layout's frame:
+  - `classic` is what 1.10.0 shows.
+  - `compact` is a toolbar only, with overflow.
+  - `inline` has no frame. Its toolbar pops in at the selection.
+  - `panel` puts a settings panel beside the content.
+- A layout can be combined with any `preset`.
+- An editor set to `preset` (`comment`, `post`, `page`, `email`) shows that preset's menu
+  and plugins and nothing else.
+  - `toolbar`, `menubar` and `plugins`, when they are given, still win over the preset.
+- Small edits open as a popin: a popover anchored at the element. They no longer open a
+  modal dialog. The small edits are:
+  - a link's address and target;
+  - an image's alt text and size;
+  - a table cell;
+  - a quick action's options.
+- Large tasks open as a popout, a drawer beside the content: source, preview, find and
+  replace, merge tags, the Bulma settings panel. Closing a popout returns focus to where
+  it was opened.
+- A change made by a quick action, by the settings panel or from a popin is undone by
+  Ctrl+Z.
+- The playground has one route per layout and one per preset. The browser control run
+  passes on each route.
+- An editor that sets no new option renders and behaves as 1.10.0 did. The existing
+  tests pass unchanged.
+- The built main bundle stays under a size budget. A check fails the build when the
+  bundle goes over it.
+- Every check runs in CI:
+  - each new test is shown to fail without its change, recorded in a mutation table in
+    the pull request;
+  - typecheck, lint and build exit 0;
+  - the control list is current.
+
+## Out of scope
+
+- The server half: validating, rendering and storing documents. That is
+  `modernize-backend.md`.
+- A new document version or new document nodes.
+- A popout into a separate browser window. It is deferred until the drawer has been
+  used; it is brought back by a decision recorded in this plan's Record.
+- Collaborative editing, comments in the margin, and track changes.
+- Leaving Vue, or replacing the Bulma classes the document writes.
+
+## Steps
+
+1. **Split the shell from the core.** Separate the editing core (content, selection,
+   commands, history) from the frame drawn around it. This also removes the size warning
+   lint gives on the main component today.
+2. **Layouts.** Add the four layouts as frames over the same core, with `classic` as the
+   default. The inline layout's toolbar pops in at the selection and hides when the
+   selection collapses.
+3. **Purpose presets.** Add the four presets. Each preset names its toolbar groups, menus
+   and plugins. The table in the README is generated from the preset list, so the two
+   cannot drift apart.
+4. **Popins.** Build one anchored popover on the browser's native popover support. Move
+   the four small edits into it, each with Escape to close and focus return.
+5. **Popouts.** Build one drawer and move the five large tasks into it. A dialog that is
+   not moved keeps working as it does today.
+6. **One undo history.** Record class changes, panel changes and popin changes on the
+   editor's own history, so Ctrl+Z undoes them in order with typed text.
+7. **Fewer native commands.** Replace the browser's native formatting command with the
+   editor's own range commands, one command group at a time. Each group is closed by
+   tests run in the browser.
+8. **Bundle budget.** Load dialogs and the large data lists (emoji, special characters)
+   only when they are opened. Set the budget from the measured size after this step.
+9. **Keyboard and screen readers.** Give the toolbar one tab stop with arrow keys inside
+   it, label every popin and popout, and test the focus order in each layout.
+10. **Playground routes and docs.** Add a route per layout and per preset to the
+    controls page, extend the control run to them, and document each layout and preset
+    in the README.
+
+## Open decisions
+
+These are the user's: what a screen shows and where.
+
+- Which layouts ship first. Proposed: `classic`, `compact` and `inline`, with `panel`
+  after them.
+- Which buttons each preset carries. The proposed lists are in the pull request that
+  opens step 3, for a yes or a change.
+- Whether `inline` is the default for `comment`. Proposed: yes.
+
+## Relevant files
+
+- `src/components/Editor.vue`
+- `src/components/EditorToolbar.vue`
+- `src/components/EditorMenuBar.vue`
+- `src/components/EditorDialogs.vue`
+- `src/components/menus/FloatingMenu.vue`
+- `src/components/bulma/QuickActions.vue`
+- `src/components/bulma/BulmaPartPanel.vue`
+- `src/composables/useEditorHistory.ts`
+- `src/composables/useNativeEditorCommand.ts`
+- `src/composables/useFloatingPosition.ts`
+- `src/composables/useBulmaEditing.ts`
+- `src/config/toolbarConfig.ts`
+- `src/config/menuConfig.ts`
+- `src/config/defaultConfig.ts`
+- `src/types/config.ts`
+- `scripts/controls-page.mjs`
+- `vite.config.ts`
