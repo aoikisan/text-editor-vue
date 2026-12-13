@@ -57,6 +57,7 @@ defineEmits<EditorDialogsEmits>();
         v-if="dialog === 'source'"
         :html="html"
         :editable="sourceCodeEditable"
+        :drawer="drawerHost"
         @close="$emit('close')"
         @save="$emit('saveSource', $event)"
     />
@@ -64,11 +65,13 @@ defineEmits<EditorDialogsEmits>();
         v-if="dialog === 'preview'"
         :html="previewHtml"
         :content-style="config.contentStyle"
+        :drawer="drawerHost"
         @close="$emit('close')"
     />
     <FindReplaceDialog
         v-if="dialog === 'find-replace' && root"
         :root="root"
+        :drawer="drawerHost"
         @close="$emit('close')"
         @changed="$emit('changed')"
     />

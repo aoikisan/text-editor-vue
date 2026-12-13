@@ -155,39 +155,12 @@
     opacity: 0;
     transform: translateX(100%);
 }
-.erag-editor .erag-merge-tag-sidebar__header {
+/* The drawer draws the title bar; its body only holds the list, which scrolls. */
+.erag-editor .erag-merge-tag-sidebar > .erag-drawer__body {
     display: flex;
-    min-height: 48px;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 10px 8px 16px;
-    background: var(--erag-editor-surface);
-    border-bottom: 1px solid var(--erag-editor-border-light);
-}
-.erag-editor .erag-merge-tag-sidebar__title {
-    color: var(--erag-editor-text-color);
-    font-size: 15px;
-    font-weight: 650;
-}
-.erag-editor .erag-merge-tag-sidebar__close {
-    display: inline-flex;
-    width: 32px;
-    height: 32px;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
     padding: 0;
-    color: var(--erag-editor-text-muted);
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    border-radius: 6px;
-}
-.erag-editor .erag-merge-tag-sidebar__close:hover,
-.erag-editor .erag-merge-tag-sidebar__close:focus-visible {
-    color: var(--erag-editor-active-color);
-    background: var(--erag-editor-active-bg);
-    outline: none;
+    overflow: hidden;
 }
 .erag-editor .erag-merge-tag-sidebar__body {
     flex: 1 1 auto;

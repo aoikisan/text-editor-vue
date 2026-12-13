@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
 import BaseDialog from './BaseDialog.vue';
-const props = defineProps<{ html: string; editable: boolean }>();
+const props = defineProps<{ html: string; editable: boolean; drawer?: HTMLElement | null }>();
 const emit = defineEmits<{ close: []; save: [html: string] }>();
 const source = shallowRef(props.html);
 function close(): void {
@@ -21,6 +21,7 @@ function keydown(event: KeyboardEvent): void {
         title="Source code"
         wide
         body-class="erag-dialog__body--source"
+        :drawer="drawer ?? null"
         @close="close"
     >
         <textarea

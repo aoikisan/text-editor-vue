@@ -182,9 +182,10 @@ async function setup(html, how) {
     await settle();
 }
 
-// A small edit opens as a popin, at what it edits; every other dialog is a modal.
-const dialog = () => all('.erag-dialog, [data-erag-popin]').find(shown);
-const TITLE_CLOSE = '.erag-dialog__close, .erag-popin__close';
+// A small edit opens as a popin, at what it edits; a large task as a drawer beside the
+// content; every other dialog is a modal.
+const dialog = () => all('.erag-dialog, [data-erag-popin], .erag-drawer--dialog').find(shown);
+const TITLE_CLOSE = '.erag-dialog__close, .erag-popin__close, .erag-drawer__close';
 const panel = () => all('[role="group"][aria-label="Insert image"]').find(shown);
 const surface = () => dialog() ?? panel();
 

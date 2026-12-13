@@ -142,13 +142,22 @@
     display: flex;
     width: min(var(--erag-bulma-panel-width), 100%);
     flex-direction: column;
-    gap: 10px;
     overflow: auto;
-    padding: 12px;
+    padding: 0;
     border-inline-start: 1px solid var(--erag-editor-border-muted);
     background: var(--erag-editor-panel);
     color: var(--erag-editor-text-color);
     font-size: 13px;
+}
+.erag-bulma-panel > .erag-drawer__body,
+.erag-bulma-panel--empty {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+.erag-bulma-panel > .erag-drawer__body {
+    overflow: visible;
 }
 .erag-bulma-panel__head {
     display: flex;

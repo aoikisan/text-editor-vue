@@ -276,10 +276,10 @@ describe('the popin on its own', () => {
     });
 });
 
-describe('a large task', () => {
+describe('a dialog that is not a small edit', () => {
     it('still opens as a modal', async () => {
         const { shell } = await mountEditor('<p>Text</p>');
-        button(shell, 'Source code').click();
+        button(shell, 'Insert media').click();
         await settle();
         expect(document.querySelector('.erag-dialog-backdrop')).not.toBeNull();
         expect(document.querySelector('[data-erag-popin]')).toBeNull();

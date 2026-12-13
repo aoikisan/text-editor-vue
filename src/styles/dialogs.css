@@ -682,3 +682,98 @@
     justify-content: flex-end;
     padding: 8px 12px 10px;
 }
+
+/* A popout: a large task in a drawer at the end of the content, which makes room for it
+   so the text stays in view and can be edited. In a narrow editor the drawer covers
+   the content instead. */
+.erag-editor {
+    --erag-drawer-width: 420px;
+}
+.erag-editor__content-wrap--drawer .erag-editor__canvas {
+    padding-inline-end: var(--erag-drawer-width);
+}
+@container erag-editor (width < 640px) {
+    .erag-editor__content-wrap--drawer .erag-editor__canvas {
+        padding-inline-end: 0;
+    }
+}
+.erag-drawer {
+    position: absolute;
+    z-index: 20;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--erag-drawer-width), 100%);
+    overflow: hidden;
+    color: var(--erag-editor-text-color);
+    background: var(--erag-editor-surface);
+    border-inline-start: 1px solid var(--erag-editor-border-muted);
+    box-shadow: var(--erag-editor-shadow-sm);
+}
+.erag-drawer--dialog {
+    z-index: 30;
+}
+.erag-drawer__header {
+    display: flex;
+    min-height: 48px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 8px 16px;
+    border-bottom: 1px solid var(--erag-editor-border-light);
+}
+.erag-drawer__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+}
+.erag-drawer__close {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--erag-editor-text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+}
+.erag-drawer__close:hover,
+.erag-drawer__close:focus-visible {
+    color: var(--erag-editor-active-color);
+    background: var(--erag-editor-active-bg);
+    outline: none;
+}
+.erag-drawer__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.erag-drawer__footer {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    background: var(--erag-editor-panel);
+    border-top: 1px solid var(--erag-editor-border-light);
+}
+/* In the drawer, the source and the preview fill its height instead of a modal's. */
+.erag-drawer .erag-dialog__body--source {
+    display: flex;
+    flex-direction: column;
+}
+.erag-drawer .erag-source-editor {
+    flex: 1 1 auto;
+    min-height: 0;
+    resize: none;
+}
+.erag-drawer .erag-preview {
+    min-height: 100%;
+}

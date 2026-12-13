@@ -2,6 +2,7 @@
 import { nextTick, onMounted, useTemplateRef } from 'vue';
 import { useScrollLock } from '../../composables/useScrollLock';
 import { focusableElements } from '../../utils/dom';
+import EditorDrawer from './EditorDrawer.vue';
 import EditorPopin from './EditorPopin.vue';
 const props = withDefaults(
     defineProps<{
@@ -13,9 +14,12 @@ const props = withDefaults(
         bodyClass?: string;
         /** With an element, the dialog opens as a popin anchored at it instead. */
         anchor?: HTMLElement | null;
+        /** With an element, the dialog opens as a drawer in it instead, beside the content. */
+        drawer?: HTMLElement | null;
     }>(),
     {
         anchor: null,
+        drawer: null,
         bodyClass: '',
         closeLabel: 'Close',
         compact: false,
@@ -26,10 +30,11 @@ const props = withDefaults(
 const emit = defineEmits<{ close: [] }>();
 defineSlots<{ default(): unknown; footer(): unknown }>();
 const panel = useTemplateRef<HTMLElement>('panel');
-// A popin locks nothing: the page scrolls and the popin follows its anchor.
-if (!props.anchor) useScrollLock();
+// A popin or a drawer locks nothing: the page and the content stay usable.
+const modal = !props.anchor && !props.drawer;
+if (modal) useScrollLock();
 onMounted(async () => {
-    if (props.anchor) return;
+    if (!modal) return;
     await nextTick();
     // The first field of the dialog takes the focus, so what is typed next goes into
     // it. A dialog with nothing to fill in gives it to its first button.
@@ -72,6 +77,25 @@ function keydown(event: KeyboardEvent): void {
             ><slot name="footer"
         /></template>
     </EditorPopin>
+    <Teleport
+        v-else-if="props.drawer"
+        :to="props.drawer"
+    >
+        <EditorDrawer
+            class="erag-drawer--dialog"
+            :title="title"
+            :close-label="props.closeLabel"
+            :body-class="props.bodyClass"
+            @close="emit('close')"
+        >
+            <slot />
+            <template
+                v-if="$slots.footer"
+                #footer
+                ><slot name="footer"
+            /></template>
+        </EditorDrawer>
+    </Teleport>
     <Teleport
         v-else
         to="body"

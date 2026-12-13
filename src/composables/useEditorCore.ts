@@ -50,6 +50,9 @@ import { useWordCount } from './useWordCount';
 const LAYOUTS: readonly EditorLayout[] = ['classic', 'compact', 'inline', 'panel'];
 
 /** The small edits, which open as a popin at what they edit instead of as a modal. */
+/** The large tasks, which open as a drawer beside the content instead of as a modal. */
+export const DRAWER_DIALOGS: ReadonlySet<string> = new Set(['source', 'preview', 'find-replace']);
+
 export const POPIN_DIALOGS: ReadonlySet<string> = new Set([
     'link',
     'cell-properties',
@@ -99,6 +102,8 @@ export function useEditorCore(
     const dialogMode = shallowRef<'forecolor' | 'backcolor' | null>(null);
     /** The element the open small edit is anchored at, as a popin; `null` for a modal. */
     const popinAnchor = shallowRef<HTMLElement | null>(null);
+    /** A large task is open in the drawer, so the content makes room for it. */
+    const drawerOpen = computed(() => dialog.value !== null && DRAWER_DIALOGS.has(dialog.value));
     /** A message of the editor about something it could not do, such as a blocked paste. */
     const notice = shallowRef('');
     const lastCommitted = shallowRef(props.modelValue);
@@ -438,6 +443,17 @@ export function useEditorCore(
         }
         closeDialog();
     }
+    /** Escape in the Bulma settings: the focus goes back to the part, with the caret at its start. */
+    function leaveBulmaPanel(): void {
+        const root = editor.root.value;
+        if (!root) return;
+        root.focus({ preventScroll: true });
+        const part = bulma.part.value;
+        if (part && root.contains(part)) {
+            selectNodeContents(part);
+            window.getSelection()?.collapseToStart();
+        }
+    }
     function saveImageProperties(values: ImagePropertiesValue): void {
         const image = imageResize.selectedImage.value;
         if (image?.isConnected && !locked.value) {
@@ -602,6 +618,7 @@ export function useEditorCore(
         cellPropertiesInitial,
         imagePropertiesInitial,
         popinAnchor,
+        drawerOpen,
         tablePropertiesInitial,
         bulma,
         mentions,
@@ -637,6 +654,7 @@ export function useEditorCore(
         saveTableProperties,
         saveCellProperties,
         saveImageProperties,
+        leaveBulmaPanel,
         insertCharacter,
         insertTemplate,
         applyDialogColor,
