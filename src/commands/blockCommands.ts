@@ -53,7 +53,7 @@ function isBlock(node: Node | null): node is HTMLElement {
     );
 }
 
-function rangeInside(root: HTMLElement): Range | null {
+export function rangeInside(root: HTMLElement): Range | null {
     const selection = window.getSelection();
     if (!selection?.rangeCount) return null;
     const range = selection.getRangeAt(0);
@@ -103,7 +103,7 @@ function childOf(parent: Node, node: Node): Node {
  * content itself, or for an indent directly in a table cell, is a run of its own; the
  * wrap function says what it is put in.
  */
-function blocksFor(
+export function blocksFor(
     root: HTMLElement,
     range: Range,
     wrapRun: (run: Node[]) => HTMLElement,
@@ -127,7 +127,7 @@ function blocksFor(
     return blocks;
 }
 
-function wrapIn(run: Node[], element: HTMLElement): HTMLElement {
+export function wrapIn(run: Node[], element: HTMLElement): HTMLElement {
     const first = run[0];
     if (!first) return element;
     first.parentNode?.insertBefore(element, first);
@@ -136,7 +136,7 @@ function wrapIn(run: Node[], element: HTMLElement): HTMLElement {
 }
 
 /** Keeps the selection while blocks move around it, and puts it back after. */
-function keepSelection(change: () => boolean): boolean {
+export function keepSelection(change: () => boolean): boolean {
     const selection = window.getSelection();
     const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
     const ends = range
@@ -200,7 +200,7 @@ export function isAlignmentActive(root: HTMLElement, id: string): boolean {
     return drawnAlignment(element) === ALIGNMENTS[id];
 }
 
-function inListItem(root: HTMLElement, range: Range): boolean {
+export function inListItem(root: HTMLElement, range: Range): boolean {
     return coveredLeaves(range).some((leaf) => {
         const element = leaf instanceof Element ? leaf : leaf.parentElement;
         const item = element?.closest('li');
@@ -215,7 +215,7 @@ function indentStyle(): HTMLElement {
 }
 
 /** Splits the blocks into runs of siblings that follow each other. */
-function siblingRuns(blocks: HTMLElement[]): HTMLElement[][] {
+export function siblingRuns(blocks: HTMLElement[]): HTMLElement[][] {
     const runs: HTMLElement[][] = [];
     for (const block of blocks) {
         const run = runs.at(-1);

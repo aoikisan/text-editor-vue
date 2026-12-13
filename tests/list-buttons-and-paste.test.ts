@@ -88,17 +88,17 @@ function chromeCommands(root: HTMLElement, calls: string[]) {
 }
 
 describe('N23: Bulleted list and Numbered list in the toolbar', () => {
+    // Rewritten 2026-12-13, step 7 of the frontend plan: the editor writes the list itself,
+    // so the test reads the list it made instead of the browser command it called.
     it.each([
-        ['Bulleted list', 'insertUnorderedList'],
-        ['Numbered list', 'insertOrderedList'],
-    ])('%s makes a list at once and leaves the focus in the editor', async (label, command) => {
+        ['Bulleted list', 'ul'],
+        ['Numbered list', 'ol'],
+    ])('%s makes a list at once and leaves the focus in the editor', async (label, tag) => {
         const content = await mountEditor('');
-        const calls: string[] = [];
-        Reflect.set(document, 'execCommand', chromeCommands(content, calls));
         caretAt(content, 0);
         toolbarButton(label).click();
         await frames();
-        expect(calls).toContain(command);
+        expect(content.innerHTML).toBe(`<${tag}><li><br></li></${tag}>`);
         expect(document.querySelector('.erag-list-style-menu')).toBeNull();
         expect(document.activeElement).toBe(content);
     });
@@ -123,7 +123,9 @@ describe('N23: Bulleted list and Numbered list in the toolbar', () => {
         expect(root.innerHTML).toBe('<ul><li><br></li></ul>');
     });
 
-    it('loose text in the root is still put in a paragraph', () => {
+    // Rewritten 2026-12-13, step 7 of the frontend plan: the editor writes the list itself,
+    // so the loose text goes straight into the item and no browser command is called.
+    it('loose text in the root goes into the item, with no browser command', () => {
         document.body.innerHTML = '<div contenteditable="true" tabindex="0">alpha</div>';
         const root = document.body.firstElementChild as HTMLElement;
         root.focus();
@@ -133,7 +135,8 @@ describe('N23: Bulleted list and Numbered list in the toolbar', () => {
             calls.push(command);
             return true;
         });
-        expect(calls).toEqual(['insertUnorderedList', 'formatBlock']);
+        expect(root.innerHTML).toBe('<ul><li>alpha</li></ul>');
+        expect(calls).toEqual([]);
     });
 
     it.each([

@@ -157,6 +157,16 @@ These are the user's: what a screen shows and where.
   command, until the lists group. One difference: outdenting one block of a quote
   splits the quote and keeps the block, where Chrome dropped its paragraph and left a
   line break. The groups left are lists and clearing the formatting.
+- Step 7, third group: lists are written by the editor. Bulleted and numbered lists,
+  their marker styles, the checklist, and indent and outdent in a list item no longer
+  call the browser. They write what the browser's command gave once the editor had
+  cleaned up after it in 1.10.0: each block becomes an item and the block itself goes,
+  a list joins a plain list of its kind beside it, an item taken out becomes a
+  paragraph, and items of the other kind are split out into a list of this kind.
+  Indent nests the items in a list of the same kind inside the list, where the browser
+  put them. One difference, re-recorded in two control cases: outdenting an item from a
+  list inside an item puts it after that item, where the browser wrote an item inside
+  an item that no parser keeps. The group left is clearing the formatting.
 
 ## Relevant files
 
@@ -182,6 +192,8 @@ These are the user's: what a screen shows and where.
 - `src/composables/useEditorHistory.ts`
 - `src/composables/useNativeEditorCommand.ts`
 - `src/commands/inlineMarks.ts`
+- `src/commands/listCommands.ts`
+- `src/commands/checklistCommands.ts`
 - `src/commands/blockCommands.ts`
 - `src/commands/formatCommands.ts`
 - `src/composables/useFloatingPosition.ts`
