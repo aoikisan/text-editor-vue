@@ -454,3 +454,24 @@
         margin-inline-start: 0;
     }
 }
+
+/* The inline layout: the toolbar floats at the selection. */
+.erag-editor__inline-toolbar {
+    position: fixed;
+    z-index: 40;
+    width: max-content;
+    max-width: min(40rem, calc(100vw - 16px));
+    overflow: hidden;
+    background: var(--erag-editor-surface);
+    border: 1px solid var(--erag-editor-border-color);
+    border-radius: var(--erag-editor-radius);
+    box-shadow: 0 6px 18px rgb(15 23 42 / 14%);
+}
+
+.erag-editor__inline-toolbar .erag-toolbar {
+    border-bottom: 0;
+}
+
+.erag-bulma-panel--empty {
+    justify-content: flex-start;
+}

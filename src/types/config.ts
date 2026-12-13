@@ -61,7 +61,17 @@ import type { MergeTagConfig, ResolvedMergeTagConfig } from './mergeTag';
 import type { EditorTemplatesConfig, ResolvedEditorTemplatesConfig } from './template';
 import type { EditorToolbarGroup } from './toolbar';
 
+/**
+ * The frame drawn around the content. `classic` has the menubar, toolbar and status bar.
+ * `compact` has the toolbar only, with its overflow. `inline` has no frame: its toolbar
+ * pops in at a selection in the content. `panel` is `classic` with the settings panel
+ * kept beside the content.
+ */
+export type EditorLayout = 'classic' | 'compact' | 'inline' | 'panel';
+
 export interface EditorInit {
+    /** The frame drawn around the content. Default `'classic'`. */
+    layout?: EditorLayout;
     height?: number | string;
     minHeight?: number | string;
     maxHeight?: number | string;

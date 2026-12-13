@@ -98,11 +98,20 @@ These are the user's: what a screen shows and where.
 - Step 1 is built. The core is one composable that draws nothing; `Editor.vue` is the
   classic frame over it and keeps its props, events, slots and exposed methods. The
   other frames are built in step 2 over the same composable.
+- Step 2 is built, all four layouts, as `init.layout`. They are drawn by `Editor.vue`
+  from one template rather than one component each, so the slots stay in one place.
+  `compact` and `inline` draw no menubar and no status bar even when init asks for them.
+  `panel` shows a hint in the panel column while no Bulma part is at the caret. A value
+  that is not a layout is `classic`. The open decision on which layouts ship first now
+  decides only what a release carries. The README section for the layouts is written in
+  step 10.
 
 ## Relevant files
 
 - `src/components/Editor.vue`
 - `src/composables/useEditorCore.ts`
+- `src/composables/useInlineToolbar.ts`
+- `src/components/InlineToolbar.vue`
 - `src/components/EditorToolbar.vue`
 - `src/components/EditorMenuBar.vue`
 - `src/components/EditorDialogs.vue`
