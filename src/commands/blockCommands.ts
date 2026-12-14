@@ -53,6 +53,14 @@ function isBlock(node: Node | null): node is HTMLElement {
     );
 }
 
+/** The nearest block around a node inside the content, or null where there is none. */
+export function closestBlock(node: Node, root: HTMLElement): HTMLElement | null {
+    let element: HTMLElement | null = node instanceof HTMLElement ? node : node.parentElement;
+    while (element && element !== root && !BLOCK_TAGS.has(element.tagName))
+        element = element.parentElement;
+    return element && element !== root ? element : null;
+}
+
 export function rangeInside(root: HTMLElement): Range | null {
     const selection = window.getSelection();
     if (!selection?.rangeCount) return null;
@@ -338,7 +346,8 @@ const BLOCK_FORMATS = new Set([
  * new block keeps only the style of the last one that has a style. A block that has the
  * tag already is left
  * as it is. Text in the content itself, in a cell or in a list item goes into a new
- * block where it is, so a list item keeps its list. A pre's line ends become breaks.
+ * block where it is, so a list item keeps its list; a paragraph is not put in a list item,
+ * where the browser's list stayed as it was. A pre's line ends become breaks.
  */
 export function formatBlocks(root: HTMLElement, value: string): boolean {
     const tag = value.replace(/[<>]/g, '').trim().toLowerCase();
@@ -353,7 +362,7 @@ export function formatBlocks(root: HTMLElement, value: string): boolean {
     let first: HTMLElement | null = null;
     const changed = keepBlockSelection(root, () => {
         const blocks = blocksFor(root, range, wrap, true).map((block) =>
-            block.tagName === 'LI' ? itemContent(block, wrap) : block,
+            block.tagName !== 'LI' ? block : tag === 'p' ? null : itemContent(block, wrap),
         );
         const changing = blocks.filter(
             (block): block is HTMLElement =>

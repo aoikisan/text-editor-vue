@@ -8,10 +8,10 @@ import {
     readPart,
     replaceElement,
     unwrappedHtml,
-    type NativeInsert,
     type PartChange,
     type PartNode,
 } from '../utils/bulmaParts';
+import { unlinkSelection } from '../commands/clearFormatting';
 import { selectionElement } from '../utils/selection';
 import type { ResolvedEditorInit } from '../types';
 import type { ElementAction, QuickKind } from '../components/bulma/quickActionList';
@@ -28,7 +28,6 @@ interface Options {
     root: Ref<HTMLElement | null>;
     config: ComputedRef<ResolvedEditorInit>;
     locked: ComputedRef<boolean>;
-    execute: NativeInsert;
     saveSelection: () => void;
     /** Publishes the content after a change, as a typed change does. */
     changed: () => void;
@@ -169,7 +168,7 @@ export function useBulmaEditing(options: Options) {
             range.selectNodeContents(anchor);
             selection?.removeAllRanges();
             selection?.addRange(range);
-            options.execute('unlink');
+            if (options.root.value) unlinkSelection(options.root.value);
             options.saveSelection();
             options.changed();
             refresh();

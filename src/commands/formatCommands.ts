@@ -9,6 +9,7 @@ import {
     isAlignmentActive,
     moveBlocks,
 } from './blockCommands';
+import { clearFormatting } from './clearFormatting';
 import { isListActive, moveListItems } from './listCommands';
 
 export function executeFormatCommand(
@@ -18,7 +19,7 @@ export function executeFormatCommand(
     executeCommand: NativeEditorCommand,
 ): boolean {
     root.focus({ preventScroll: true });
-    if (id === 'removeformat') return clearFormatting(root, executeCommand);
+    if (id === 'removeformat') return clearFormatting(root);
     if (id === 'formatBlock') return formatBlocks(root, value ?? 'p');
     if (id === 'fontfamily') return executeWithCss(executeCommand, 'fontName', value ?? 'Arial');
     if (id === 'fontsize') return applyInlineStyle(root, 'fontSize', value ?? '12pt');
@@ -157,16 +158,6 @@ function transformCase(value: string, mode: TextCaseMode): string {
 
 function isTextCaseMode(value: string | undefined): value is TextCaseMode {
     return value === 'lowercase' || value === 'uppercase' || value === 'titlecase';
-}
-
-function clearFormatting(root: HTMLElement, executeCommand: NativeEditorCommand): boolean {
-    const selection = window.getSelection();
-    if (!selection?.rangeCount || !root.contains(selection.getRangeAt(0).commonAncestorContainer))
-        return false;
-    const removedInlineFormatting = executeCommand('removeFormat');
-    const removedLink = executeCommand('unlink');
-    const resetBlock = formatBlocks(root, 'p');
-    return removedInlineFormatting || removedLink || resetBlock;
 }
 
 function applyInlineStyle(

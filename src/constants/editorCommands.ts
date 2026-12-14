@@ -1,5 +1,4 @@
 export const FORMAT_COMMANDS: Record<string, string> = {
-    removeformat: 'removeFormat',
     selectall: 'selectAll',
 };
 

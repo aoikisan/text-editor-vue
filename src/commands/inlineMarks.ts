@@ -67,7 +67,7 @@ function isLayoutWhitespace(text: Text, root: HTMLElement): boolean {
 }
 
 /** The text nodes the range covers, split at its ends so each is covered whole. */
-function coveredText(range: Range, root: HTMLElement): Text[] {
+export function coveredText(range: Range, root: HTMLElement): Text[] {
     let { startContainer: start, startOffset, endContainer: end, endOffset } = range;
     if (end instanceof Text && endOffset > 0 && endOffset < end.length) end.splitText(endOffset);
     if (start instanceof Text && startOffset > 0 && startOffset < start.length) {
@@ -103,7 +103,7 @@ function hasContent(node: Node): boolean {
 }
 
 /** Takes a run of a mark's content out of the mark, splitting the mark around it. */
-function unwrapRun(mark: HTMLElement, first: Node, last: Node): void {
+export function unwrapRun(mark: HTMLElement, first: Node, last: Node): void {
     const head = document.createRange();
     head.setStart(mark, 0);
     head.setEndBefore(first);
@@ -160,7 +160,7 @@ function addMark(texts: Text[], root: HTMLElement, id: string): void {
     }
 }
 
-function selectTexts(first: Text, last: Text): void {
+export function selectTexts(first: Text, last: Text): void {
     const selection = window.getSelection();
     const range = document.createRange();
     range.setStart(first, 0);
