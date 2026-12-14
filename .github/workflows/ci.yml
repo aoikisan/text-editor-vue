@@ -1,46 +1,49 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
 
 jobs:
-  ci:
-    runs-on: ubuntu-latest
+    ci:
+        runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [24]
+        strategy:
+            matrix:
+                node-version: [24]
 
-    steps:
-      - uses: actions/checkout@v4
+        steps:
+            - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: npm
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: npm
 
-      - run: npm install
+            - run: npm install
 
-      - name: Lint
-        run: npm run lint:check
+            - name: Lint
+              run: npm run lint:check
 
-      - name: Typecheck
-        run: npm run typecheck
+            - name: Typecheck
+              run: npm run typecheck
 
-      - name: Test
-        run: npm test
+            - name: Test
+              run: npm test
 
-      - name: Build
-        run: npm run build
+            - name: Build
+              run: npm run build
 
-      - name: Document entry runs with no DOM
-        run: npm run doc:node
+            - name: Built types read under NodeNext
+              run: npm run types:nodenext
 
-      - name: doc.schema.json is current
-        run: npm run doc:schema -- --check
+            - name: Document entry runs with no DOM
+              run: npm run doc:node
 
-      - name: README preset table is current
-        run: npm run presets:table -- --check
+            - name: doc.schema.json is current
+              run: npm run doc:schema -- --check
+
+            - name: README preset table is current
+              run: npm run presets:table -- --check
