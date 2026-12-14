@@ -1,6 +1,6 @@
 {
     "name": "@aoikisan/text-editor-vue",
-    "version": "1.10.0",
+    "version": "1.10.1",
     "description": "A modern Vue 3 rich text editor (WYSIWYG) built with native browser APIs. Supports TypeScript, mentions, merge tags, templates, image upload, tables, HTML editing, and customizable toolbars.",
     "type": "module",
     "license": "MIT",
@@ -76,7 +76,8 @@
     ],
     "scripts": {
         "dev": "vite build --watch",
-        "build": "vite build",
+        "build": "vite build && node scripts/fix-dts-imports.mjs",
+        "types:nodenext": "node scripts/check-nodenext.mjs",
         "release": "release-it",
         "release:dry": "release-it --dry-run",
         "lint": "prettier --write src eslint.config.js vite.config.ts package.json \"*.md\" \".github/**/*.md\" && eslint src vite.config.ts --fix",
@@ -88,7 +89,7 @@
         "presets:table": "node scripts/presets-table.mjs",
         "controls": "node scripts/controls.mjs",
         "controls:page": "node scripts/controls-page.mjs",
-        "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build"
+        "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build && npm run types:nodenext"
     },
     "peerDependencies": {
         "vue": ">=3.5.0 <4"
