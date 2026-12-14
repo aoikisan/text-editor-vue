@@ -179,6 +179,23 @@ These are the user's: what a screen shows and where.
   part (4b) is Clear formatting's removeFormat and unlink, measured in Chrome and
   recorded as control cases first, since two cases cover it today. After it, F6 closes
   with the count of browser commands left.
+- Step 7, fourth group, second part (4b): Clear formatting and Remove link are written
+  by the editor. Chrome's removeFormat and unlink were measured on 2026-12-13 and
+  recorded first, in twelve new control cases on Clear formatting. Clear formatting
+  takes off the elements Chrome took off (b, i, u, s, sub, sup, code, font and the
+  rest; del, mark and abbr stay), a span's text styles, the selected text's links, and
+  the text styles of the blocks it touches (text-align, color, font; a margin, a
+  background or a direction stays), then resets the blocks to paragraphs as before. A
+  part of a run or a link is split around the selection. At a caret only the block
+  changes. Remove link, in the link dialog and the quick actions, takes the selection
+  out of its links the same way. Two differences: an emptied style attribute goes,
+  where Chrome left style="", and an empty named anchor beside the selection stays,
+  where Chrome's unlink removed it. The reset to a paragraph now leaves a list item as
+  it is, where it had written a paragraph around the list that a parser splits back
+  out. F6 closes here: 19 browser commands moved over the four groups, and seven are
+  still called: fontName, foreColor and hiliteColor with the styleWithCSS switch for
+  fonts and colors, and delete, paste and selectAll, which are the browser's own
+  editing of the selection.
 
 ## Relevant files
 

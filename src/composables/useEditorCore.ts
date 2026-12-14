@@ -1,6 +1,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, watch, type Ref } from 'vue';
 import { executeAsyncEditorCommand, executeEditorCommand } from '../commands/commandRegistry';
 import { handleChecklistKeydown, syncChecklistCheckbox } from '../commands/checklistCommands';
+import { unlinkSelection } from '../commands/clearFormatting';
 import { copySelectionToEvent, PASTE_BLOCKED_MESSAGE } from '../commands/clipboardCommands';
 import { insertWithPendingMarks, MARK_INPUT_TYPES } from '../commands/inlineMarks';
 import {
@@ -212,7 +213,6 @@ export function useEditorCore(
         root: editor.root,
         config,
         locked,
-        execute: executeNativeCommand,
         saveSelection: selection.save,
         changed: () => syncInput(),
         runCommand: restoreAndRun,
@@ -425,7 +425,7 @@ export function useEditorCore(
     }
     function unlink(): void {
         if (!selectNodeContents(getSelectedAnchor())) selection.restore();
-        executeNativeCommand('unlink');
+        if (editor.root.value) unlinkSelection(editor.root.value);
         syncInput();
         closeDialog();
     }

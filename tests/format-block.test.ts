@@ -255,14 +255,16 @@ describe('the commands that use it', () => {
     it('Clear formatting puts the block back to a paragraph itself', () => {
         const root = content('<h2>one</h2>');
         select(root, 'one');
-        const calls: string[] = [];
-        const recorder = (command: string): boolean => {
-            calls.push(command);
-            return false;
-        };
-        expect(executeEditorCommand(root, 'removeformat', undefined, recorder)).toBe(true);
+        expect(executeEditorCommand(root, 'removeformat', undefined, noNative)).toBe(true);
         expect(root.innerHTML).toBe('<p>one</p>');
-        expect(calls).toEqual(['removeFormat', 'unlink']);
+    });
+
+    it('a paragraph is not put in a list item', () => {
+        // Chrome wrote <p><ul><li>one</li></ul></p>, which a parser splits back into the list.
+        const root = content('<ul><li><b>one</b></li></ul>');
+        select(root, 'one');
+        expect(formatBlocks(root, 'p')).toBe(false);
+        expect(root.innerHTML).toBe('<ul><li><b>one</b></li></ul>');
     });
 
     it('the browser no longer runs undo or redo from the command table', () => {
