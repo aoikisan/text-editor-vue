@@ -20,8 +20,8 @@ defineSlots<{ start(): unknown; end(): unknown }>();
         >
             <slot name="start" />
         </div>
-        <span class="erag-statusbar__path">{{ path }}</span
-        ><span class="erag-statusbar__count">{{ counts.words }} words</span
+        <span class="erag-statusbar__path">{{ path }}</span><span class="erag-statusbar__count"
+            >{{ counts.words }} words</span
         ><span class="erag-statusbar__count">{{ counts.characters }} characters</span>
         <span class="erag-statusbar__help">{{ helpText }}</span>
         <div
