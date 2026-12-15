@@ -206,6 +206,16 @@ These are the user's: what a screen shows and where.
   CI, before a publish and before a release. With the emoji dialog imported the old
   way it reads 305,274 bytes and fails. In Chrome, the 114 controls that open or work
   inside a dialog were driven on this build, and their 161 cases came out as recorded.
+- Step 9 is built. The toolbar is one tab stop: Tab reaches one of its controls, and the
+  right and left arrows, Home and End move between them, around the ends and past a
+  disabled control. The More row and the + Bulma button are part of the same run. A key
+  pressed with Alt, Ctrl or the command key stays with the control, and so do the keys
+  of an open toolbar menu. On a select, the up and down arrows still change the value;
+  left, right, Home and End now move along the toolbar. The popins and popouts already
+  had their names from the title each is given; tests now hold them, with the focus
+  order of the four layouts. Not covered: the arrows do not swap in a right-to-left
+  toolbar, the menu bar still has a tab stop per menu, and the quick actions bar is as
+  it was.
 
 ## Relevant files
 
@@ -224,6 +234,8 @@ These are the user's: what a screen shows and where.
 - `tests/controls/page/page.js`
 - `src/components/dialogs/BaseDialog.vue`
 - `scripts/check-bundle-budget.mjs`
+- `src/composables/useRovingTabStop.ts`
+- `tests/toolbar-keyboard.test.ts`
 - `src/components/dialogs/ImagePropertiesDialog.vue`
 - `src/components/images/ImageResizeOverlay.vue`
 - `src/components/menus/FloatingMenu.vue`
