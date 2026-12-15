@@ -27,6 +27,12 @@ const CONFIRM = {
     image: 'Insert',
 };
 
+// At "/layout/<name>" or "/preset/<name>" the page draws that layout or preset. A run
+// there writes no case: a control the route does not draw is noted as absent, and the
+// server holds what the others wrote against cases.json.
+const [routeKind, routeName] = location.pathname.split('/').filter(Boolean);
+const route = routeKind === 'layout' || routeKind === 'preset' ? `${routeKind}/${routeName}` : null;
+
 const model = ref('');
 createApp({
     render: () =>
@@ -36,7 +42,11 @@ createApp({
             'aria-label': 'Page text',
             // Every control is on the page: the Bulma menu and panel, and the quick actions
             // in the static bar, which the page can find without a hover.
-            init: { bulmaParts: true, quickActions: 'static' },
+            init: {
+                bulmaParts: true,
+                quickActions: 'static',
+                ...(route ? { [routeKind]: routeName } : {}),
+            },
         }),
 }).mount('#editor');
 
@@ -488,6 +498,10 @@ async function run(only) {
             try {
                 results.push({ id: entry.id, index, ...(await runCase(entry, testCase)) });
             } catch (error) {
+                if (route && error.message.startsWith('Control not found')) {
+                    results.push({ id: entry.id, index, absent: error.message });
+                    continue;
+                }
                 status.textContent = `Stopped at ${entry.id}, case ${index}: ${error.message}`;
                 throw error;
             }
@@ -503,10 +517,14 @@ async function runAndSend() {
     // "?only=<pattern>" drives the controls whose id matches it, and no others.
     const only = new URLSearchParams(location.search).get('only');
     const outcome = await run(only ? new RegExp(only) : undefined);
-    const response = await fetch('/observed', { method: 'POST', body: JSON.stringify(outcome) });
+    const body = JSON.stringify(route ? { ...outcome, route } : outcome);
+    const response = await fetch('/observed', { method: 'POST', body });
     const answer = await response.json();
+    const written = route
+        ? ` Route ${route}: ${answer.driven} of ${answer.cases} cases driven, ${answer.differs} differ.`
+        : ` Written to cases.json: ${answer.written}.`;
     document.querySelector('#status').textContent +=
-        response.ok ? ` Written to cases.json: ${answer.written}.` : ` Not written: ${answer.error}`;
+        response.ok ? written : ` Not written: ${answer.error}`;
 }
 
 window.controls = { run, runAndSend, runCase, setup, drive, cleanup, seen, model, content, htmlToDoc };

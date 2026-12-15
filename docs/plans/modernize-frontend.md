@@ -216,6 +216,18 @@ These are the user's: what a screen shows and where.
   order of the four layouts. Not covered: the arrows do not swap in a right-to-left
   toolbar, the menu bar still has a tab stop per menu, and the quick actions bar is as
   it was.
+- Step 10 is built. The controls page answers at `/layout/<name>` and `/preset/<name>`,
+  one route per layout and per preset, and draws the editor that route names. A run on
+  a route presses the same controls with the same cases and changes no case: it is
+  recorded in `tests/controls/routes.json`, as the controls the route does not draw and
+  the cases where it wrote other HTML than `tests/controls/cases.json` has. A route
+  passes when the second list is empty. All eight pass. `classic`, `panel` and the
+  `page` preset drive all 513 cases; `compact` 318, `inline` 308, `email` 421, `post` 286
+  and `comment` 119. A control the route could not reach at that moment counts as not
+  drawn: in `inline`, Redo, because the toolbar goes when Undo collapses the selection.
+  The README has a Layouts section and the addresses of the routes. The runs were made
+  in headless Chrome, where the page is not slowed down as it is in a window out of
+  view; a run of every control takes about nine minutes there.
 
 ## Relevant files
 
@@ -236,6 +248,9 @@ These are the user's: what a screen shows and where.
 - `scripts/check-bundle-budget.mjs`
 - `src/composables/useRovingTabStop.ts`
 - `tests/toolbar-keyboard.test.ts`
+- `scripts/controls-routes.mjs`
+- `tests/controls/routes.json`
+- `tests/control-routes.test.ts`
 - `src/components/dialogs/ImagePropertiesDialog.vue`
 - `src/components/images/ImageResizeOverlay.vue`
 - `src/components/menus/FloatingMenu.vue`
