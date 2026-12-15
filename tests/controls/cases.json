@@ -1265,7 +1265,7 @@
     {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"level\":3"],"editorWrites":"<h3>alpha beta gamma</h3>","document":{"version":3,"content":[{"type":"heading","level":3,"content":[{"type":"text","text":"alpha beta gamma"}]}]}}
   ],
   "quick.title:bold": [
-    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta"},"verdict":"dropped","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"],"editorWrites":"<h2>alpha <span style=\"font-weight: normal;\">beta</span> gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta"},{"type":"text","text":" gamma"}]}]},"reason":"A heading is bold already: the browser's bold command takes the weight away with font-weight: normal, which the document keeps as no mark. The toolbar's Bold does the same."}
+    {"setup":"<h2>alpha beta gamma</h2>","select":{"text":"beta"},"verdict":"kept","holds":["\"text\":\"beta\",\"marks\":[\"bold\"]"],"editorWrites":"<h2>alpha <b>beta</b> gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"content":[{"type":"text","text":"alpha "},{"type":"text","text":"beta","marks":["bold"]},{"type":"text","text":" gamma"}]}]}}
   ],
   "quick.title:alignleft": [
     {"setup":"<h2 style=\"text-align: center;\">alpha beta gamma</h2>","select":{"text":"beta","caret":true},"verdict":"kept","holds":["\"type\":\"heading\""],"lacks":["\"align\":\"center\""],"editorWrites":"<h2 style=\"text-align: left;\">alpha beta gamma</h2>","document":{"version":3,"content":[{"type":"heading","level":2,"align":"left","content":[{"type":"text","text":"alpha beta gamma"}]}]}}
