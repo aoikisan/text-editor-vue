@@ -16,6 +16,9 @@
             #editor {
                 width: 760px;
             }
+            nav a {
+                margin-right: 12px;
+            }
             #log {
                 font-size: 12px;
                 white-space: pre-wrap;
@@ -32,6 +35,17 @@
     </head>
     <body>
         <h1>Control coverage</h1>
+        <nav aria-label="Layouts and presets">
+            <a href="/?manual">every control</a>
+            <a href="/layout/classic?manual">layout/classic</a>
+            <a href="/layout/compact?manual">layout/compact</a>
+            <a href="/layout/inline?manual">layout/inline</a>
+            <a href="/layout/panel?manual">layout/panel</a>
+            <a href="/preset/comment?manual">preset/comment</a>
+            <a href="/preset/post?manual">preset/post</a>
+            <a href="/preset/page?manual">preset/page</a>
+            <a href="/preset/email?manual">preset/email</a>
+        </nav>
         <p id="status">Loading the built editor.</p>
         <div id="editor"></div>
         <pre id="log"></pre>

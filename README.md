@@ -247,6 +247,34 @@ A preset names the toolbar, the menus, the plugins and, for `comment`, the layou
 
 <!-- presets:end -->
 
+## Layouts
+
+A layout is the frame the editor draws around the content. `init.layout` names it, and an editor that names none is `classic`:
+
+```vue
+<Editor v-model="body" :init="{ layout: 'compact' }" />
+```
+
+| Layout    | What it draws                                                                                                                                  |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `classic` | The menu bar, the toolbar, the content and the status bar.                                                                                     |
+| `compact` | The toolbar and the content. It draws no menu bar and no status bar, also when `init` asks for them. Groups with no room go behind More.       |
+| `inline`  | The content alone. The toolbar pops in at a selection and goes when the selection collapses, the focus leaves the editor or Escape is pressed. |
+| `panel`   | What `classic` draws, with a settings panel kept beside the content. The panel shows the settings of the Bulma part the caret is in.           |
+
+A layout can be combined with any preset, and `init.layout` wins over the layout a preset names. In every layout the toolbar is one tab stop: Tab reaches it once, and the arrow keys, Home and End move between its controls.
+
+### Trying a layout or a preset
+
+The repository has a page that draws the built editor once per layout and once per preset:
+
+```sh
+npm run build
+npm run controls:page
+```
+
+Then open `http://localhost:4173/layout/compact?manual`, or any of `/layout/classic`, `/layout/inline`, `/layout/panel`, `/preset/comment`, `/preset/post`, `/preset/page` and `/preset/email`. Without `?manual` the page presses every control of that route and records what it found in `tests/controls/routes.json`.
+
 ## Documentation
 
 Complete installation, configuration, examples, feature guides, and API documentation:
