@@ -39,6 +39,9 @@ jobs:
             - name: Built types read under NodeNext
               run: npm run types:nodenext
 
+            - name: Bundle stays within its budget
+              run: npm run bundle:budget
+
             - name: Document entry runs with no DOM
               run: npm run doc:node
 
