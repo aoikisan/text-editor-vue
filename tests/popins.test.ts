@@ -133,6 +133,54 @@ describe('the link popin', () => {
     });
 });
 
+describe("the toolbar's More row and a popin opened from it", () => {
+    // Found by the full control run of 2026-12-15: the row closed on a press in the link
+    // popin, where it stayed open for a press in the dialog the popin replaced.
+    afterEach(() => {
+        Reflect.deleteProperty(HTMLElement.prototype, 'getBoundingClientRect');
+        Reflect.deleteProperty(HTMLElement.prototype, 'clientWidth');
+    });
+
+    /** Gives each toolbar group a width and the toolbar room for two, so the rest overflow. */
+    function narrowToolbar(): void {
+        Object.defineProperty(HTMLElement.prototype, 'getBoundingClientRect', {
+            configurable: true,
+            value(this: HTMLElement) {
+                const width = this.hasAttribute('data-erag-toolbar-group-index') ? 100 : 0;
+                return { width, height: 0, top: 0, left: 0, right: width, bottom: 0, x: 0, y: 0 };
+            },
+        });
+        Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+            configurable: true,
+            get(this: HTMLElement) {
+                return this.classList.contains('erag-toolbar') ? 250 : 0;
+            },
+        });
+    }
+
+    const row = (): Element | null => document.querySelector('.erag-toolbar__overflow-row');
+
+    it('stays open for a press in the popin, and closes for a press outside both', async () => {
+        narrowToolbar();
+        const { shell, content } = await mountEditor('<p><a href="https://a.test/">Link</a></p>');
+        await caretIn(content, 'a');
+        button(shell, 'More').click();
+        await settle();
+        expect(row()).not.toBeNull();
+        button(row() as Element, 'Insert link').click();
+        await settle();
+        const opened = popin('Insert/edit link');
+        const url = opened?.querySelector('input');
+        if (!opened || !url) throw new Error('the link popin did not open');
+        url.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        await settle();
+        expect(row()).not.toBeNull();
+        document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        await settle();
+        expect(row()).toBeNull();
+    });
+});
+
 describe("a quick action's color popin", () => {
     it('opens at the text and closes on Escape with the focus back', async () => {
         const { shell, content } = await mountEditor('<h2>Colored title</h2>', {

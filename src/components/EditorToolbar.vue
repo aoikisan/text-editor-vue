@@ -142,9 +142,11 @@ function outside(event: PointerEvent): void {
     if (target && container.value?.contains(target)) return;
 
     const targetElement = target instanceof Element ? target : target?.parentElement;
+    // A press in the content, a dialog or a popin keeps the More row open, so the next
+    // control in it is still in reach.
     if (
         moreExpanded.value &&
-        targetElement?.closest('.erag-editor__content-wrap, .erag-dialog-backdrop')
+        targetElement?.closest('.erag-editor__content-wrap, .erag-dialog-backdrop, .erag-popin')
     ) {
         open.value = null;
         return;
