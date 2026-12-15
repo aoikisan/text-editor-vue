@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from
 import { TOOLBAR_ITEMS, parseToolbar } from '../config/toolbarConfig';
 import { isReadOnlyAction } from '../constants/editorCommands';
 import { useFloatingPosition } from '../composables/useFloatingPosition';
+import { useRovingTabStop } from '../composables/useRovingTabStop';
 import { useToolbarOverflow } from '../composables/useToolbarOverflow';
 import type {
     EditorToolbarGroup,
@@ -35,6 +36,8 @@ const props = defineProps<{
 const emit = defineEmits<{ command: [id: string, value?: string]; dialog: [name: string] }>();
 defineSlots<{ start(): unknown; end(): unknown }>();
 const container = useTemplateRef<HTMLElement>('container');
+// Tab stops once in the toolbar; the arrow keys move between its controls.
+useRovingTabStop(container, '.erag-toolbar__popover');
 const open = shallowRef<string | null>(null);
 const moreExpanded = shallowRef(false);
 const selectedCase = shallowRef<TextCaseMode | null>(null);
