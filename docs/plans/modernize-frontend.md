@@ -196,6 +196,16 @@ These are the user's: what a screen shows and where.
   still called: fontName, foreColor and hiliteColor with the styleWithCSS switch for
   fonts and colors, and delete, paste and selectAll, which are the browser's own
   editing of the selection.
+- Step 8 is built. Each of the fifteen dialogs is loaded the first time it is opened,
+  and the emoji and special-character lists load with their dialogs. The build now
+  writes several files where it wrote two, and an application's bundler follows the
+  imports by itself. Measured on the built package: the files loaded with the editor
+  went from 338,226 bytes in 2 files to 283,942 bytes in 7. The budget is 290,000
+  bytes. `npm run bundle:budget` follows the static imports from the entry file, adds
+  the sizes up, and exits 1 over the budget and 2 when it cannot measure. It runs in
+  CI, before a publish and before a release. With the emoji dialog imported the old
+  way it reads 305,274 bytes and fails. In Chrome, the 114 controls that open or work
+  inside a dialog were driven on this build, and their 161 cases came out as recorded.
 
 ## Relevant files
 
@@ -213,6 +223,7 @@ These are the user's: what a screen shows and where.
 - `src/components/merge-tags/MergeTagSidebar.vue`
 - `tests/controls/page/page.js`
 - `src/components/dialogs/BaseDialog.vue`
+- `scripts/check-bundle-budget.mjs`
 - `src/components/dialogs/ImagePropertiesDialog.vue`
 - `src/components/images/ImageResizeOverlay.vue`
 - `src/components/menus/FloatingMenu.vue`

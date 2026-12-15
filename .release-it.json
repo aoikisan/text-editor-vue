@@ -17,7 +17,8 @@
             "npm run lint:check",
             "npm run typecheck",
             "npm run build",
-            "npm run types:nodenext"
+            "npm run types:nodenext",
+            "npm run bundle:budget"
         ]
     }
 }

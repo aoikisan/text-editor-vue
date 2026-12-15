@@ -1,20 +1,32 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue';
 import type { EditorDialogsEmits, EditorDialogsProps } from '../types';
-import ColorDialog from './dialogs/ColorDialog.vue';
-import CellPropertiesDialog from './dialogs/CellPropertiesDialog.vue';
-import EmojiDialog from './dialogs/EmojiDialog.vue';
-import FindReplaceDialog from './dialogs/FindReplaceDialog.vue';
-import ImagePropertiesDialog from './dialogs/ImagePropertiesDialog.vue';
-import InfoDialog from './dialogs/InfoDialog.vue';
-import LinkDialog from './dialogs/LinkDialog.vue';
-import MediaDialog from './dialogs/MediaDialog.vue';
-import PreviewDialog from './dialogs/PreviewDialog.vue';
-import SourceDialog from './dialogs/SourceDialog.vue';
-import SpecialCharacterDialog from './dialogs/SpecialCharacterDialog.vue';
-import TableDialog from './dialogs/TableDialog.vue';
-import TablePropertiesDialog from './dialogs/TablePropertiesDialog.vue';
-import TemplateDialog from './dialogs/TemplateDialog.vue';
-import WordCountDialog from './dialogs/WordCountDialog.vue';
+
+// Each dialog is loaded when it is first opened, so its code, and the emoji and special
+// character lists two of them hold, stay out of the main bundle.
+const ColorDialog = defineAsyncComponent(() => import('./dialogs/ColorDialog.vue'));
+const CellPropertiesDialog = defineAsyncComponent(
+    () => import('./dialogs/CellPropertiesDialog.vue'),
+);
+const EmojiDialog = defineAsyncComponent(() => import('./dialogs/EmojiDialog.vue'));
+const FindReplaceDialog = defineAsyncComponent(() => import('./dialogs/FindReplaceDialog.vue'));
+const ImagePropertiesDialog = defineAsyncComponent(
+    () => import('./dialogs/ImagePropertiesDialog.vue'),
+);
+const InfoDialog = defineAsyncComponent(() => import('./dialogs/InfoDialog.vue'));
+const LinkDialog = defineAsyncComponent(() => import('./dialogs/LinkDialog.vue'));
+const MediaDialog = defineAsyncComponent(() => import('./dialogs/MediaDialog.vue'));
+const PreviewDialog = defineAsyncComponent(() => import('./dialogs/PreviewDialog.vue'));
+const SourceDialog = defineAsyncComponent(() => import('./dialogs/SourceDialog.vue'));
+const SpecialCharacterDialog = defineAsyncComponent(
+    () => import('./dialogs/SpecialCharacterDialog.vue'),
+);
+const TableDialog = defineAsyncComponent(() => import('./dialogs/TableDialog.vue'));
+const TablePropertiesDialog = defineAsyncComponent(
+    () => import('./dialogs/TablePropertiesDialog.vue'),
+);
+const TemplateDialog = defineAsyncComponent(() => import('./dialogs/TemplateDialog.vue'));
+const WordCountDialog = defineAsyncComponent(() => import('./dialogs/WordCountDialog.vue'));
 
 defineProps<EditorDialogsProps>();
 defineEmits<EditorDialogsEmits>();
