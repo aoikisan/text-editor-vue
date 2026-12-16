@@ -275,6 +275,8 @@ npm run controls:page
 
 Then open `http://localhost:4173/layout/compact?manual`, or any of `/layout/classic`, `/layout/inline`, `/layout/panel`, `/preset/comment`, `/preset/post`, `/preset/page` and `/preset/email`. Without `?manual` the page presses every control of that route and records what it found in `tests/controls/routes.json`.
 
+`npm run controls:routes` makes those runs without a window: it starts the page, opens each route in headless Chrome and prints one line per route. `npm run controls:routes -- layout/compact` runs the routes it is given. It needs Chrome on the machine; `CHROME` names the browser when it is not found.
+
 ## Documentation
 
 Complete installation, configuration, examples, feature guides, and API documentation:

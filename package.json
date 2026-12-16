@@ -90,6 +90,7 @@
         "presets:table": "node scripts/presets-table.mjs",
         "controls": "node scripts/controls.mjs",
         "controls:page": "node scripts/controls-page.mjs",
+        "controls:routes": "node scripts/controls-routes-run.mjs",
         "prepublishOnly": "npm run lint:check && npm run typecheck && npm run build && npm run types:nodenext && npm run bundle:budget"
     },
     "peerDependencies": {

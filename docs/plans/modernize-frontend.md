@@ -228,6 +228,11 @@ These are the user's: what a screen shows and where.
   The README has a Layouts section and the addresses of the routes. The runs were made
   in headless Chrome, where the page is not slowed down as it is in a window out of
   view; a run of every control takes about nine minutes there.
+- The route runs have a command. `npm run controls:routes` starts the page's server,
+  opens each route, or the ones it is given, in headless Chrome, prints the server's
+  line for each and stops both. It exits 1 when a route wrote other HTML or gave no
+  result in its time, and 2 when it could not start: no build, no Chrome, a name that
+  is not a route. It is run by hand, not in CI.
 
 ## Relevant files
 
@@ -270,4 +275,5 @@ These are the user's: what a screen shows and where.
 - `src/config/defaultConfig.ts`
 - `src/types/config.ts`
 - `scripts/controls-page.mjs`
+- `scripts/controls-routes-run.mjs`
 - `vite.config.ts`
