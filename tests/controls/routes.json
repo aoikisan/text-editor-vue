@@ -1,13 +1,13 @@
 {
   "layout/classic": {
-    "cases": 513,
-    "driven": 513,
+    "cases": 514,
+    "driven": 514,
     "absent": [],
     "differs": []
   },
   "layout/compact": {
-    "cases": 513,
-    "driven": 318,
+    "cases": 514,
+    "driven": 319,
     "absent": [
       "menu.file.new",
       "menu.file.preview",
@@ -174,8 +174,8 @@
     "differs": []
   },
   "layout/inline": {
-    "cases": 513,
-    "driven": 308,
+    "cases": 514,
+    "driven": 309,
     "absent": [
       "toolbar.redo",
       "toolbar.indent (case 3)",
@@ -352,13 +352,13 @@
     "differs": []
   },
   "layout/panel": {
-    "cases": 513,
-    "driven": 513,
+    "cases": 514,
+    "driven": 514,
     "absent": [],
     "differs": []
   },
   "preset/comment": {
-    "cases": 513,
+    "cases": 514,
     "driven": 119,
     "absent": [
       "toolbar.undo",
@@ -689,6 +689,7 @@
       "image.field.image-url",
       "image.button.insert",
       "image.button.upload-from-url",
+      "image.button.choose-a-picture",
       "image.button.cancel-image-upload",
       "bulma.insert:box",
       "bulma.insert:notification",
@@ -701,8 +702,8 @@
     "differs": []
   },
   "preset/post": {
-    "cases": 513,
-    "driven": 286,
+    "cases": 514,
+    "driven": 287,
     "absent": [
       "toolbar.fontfamily:Arial",
       "toolbar.fontfamily:Book Antiqua",
@@ -907,14 +908,14 @@
     "differs": []
   },
   "preset/page": {
-    "cases": 513,
-    "driven": 513,
+    "cases": 514,
+    "driven": 514,
     "absent": [],
     "differs": []
   },
   "preset/email": {
-    "cases": 513,
-    "driven": 421,
+    "cases": 514,
+    "driven": 422,
     "absent": [
       "toolbar.lineheight:1",
       "toolbar.lineheight:1.1",

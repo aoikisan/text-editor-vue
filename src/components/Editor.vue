@@ -336,9 +336,11 @@ defineExpose(editorInstance);
             :target="inlineImageUpload.target.value"
             :config="config"
             :state="inlineImageUpload.state"
+            :picking="inlineImageUpload.picking.value"
             :error="inlineImageUpload.message.value"
             @file="inlineImageUpload.uploadFile"
             @insert-url="inlineImageUpload.insertUrl"
+            @pick="inlineImageUpload.pickImage"
             @close="inlineImageUpload.close"
         />
         <EditorStatusBar

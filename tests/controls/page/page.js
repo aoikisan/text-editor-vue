@@ -45,6 +45,14 @@ createApp({
             init: {
                 bulmaParts: true,
                 quickActions: 'static',
+                // The host's picture, so the image panel has "Choose a picture".
+                imagePicker: () =>
+                    Promise.resolve({
+                        src: '/media/image/a/2026_12/hill.webp',
+                        alt: 'A hill',
+                        width: 640,
+                        height: 480,
+                    }),
                 ...(route ? { [routeKind]: routeName } : {}),
             },
         }),

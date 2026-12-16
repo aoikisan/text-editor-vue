@@ -1126,6 +1126,9 @@
   "image.button.upload-from-url": [
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"seen":"image panel","verdict":"not content","reason":"Shows the field for the address of an image."}
   ],
+  "image.button.choose-a-picture": [
+    {"note":"the page's host answers with one stored picture","wait":600,"verdict":"kept","holds":["\"type\":\"image\",\"src\":\"/media/image/a/2026_12/hill.webp\"","\"alt\":\"A hill\"","\"width\":640","\"height\":480"],"editorWrites":"<p>alpha <img src=\"/media/image/a/2026_12/hill.webp\" alt=\"A hill\" width=\"640\" height=\"480\"> gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha "},{"type":"image","src":"/media/image/a/2026_12/hill.webp","alt":"A hill","width":640,"height":480},{"type":"text","text":" gamma"}]}]}}
+  ],
   "image.button.cancel-image-upload": [
     {"editorWrites":"<p>alpha beta gamma</p>","document":{"version":3,"content":[{"type":"paragraph","content":[{"type":"text","text":"alpha beta gamma"}]}]},"verdict":"not content","reason":"Closes the dialog or the panel; nothing is written."}
   ],

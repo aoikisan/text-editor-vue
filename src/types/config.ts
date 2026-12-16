@@ -55,7 +55,7 @@ export interface DateTimeFormatOption {
 }
 
 import type { ImagesUploadHandler } from './upload';
-import type { ImagesDeleteHandler } from './image';
+import type { ImagePicker, ImagesDeleteHandler } from './image';
 import type { MentionConfig, ResolvedMentionConfig } from './mention';
 import type { MergeTagConfig, ResolvedMergeTagConfig } from './mergeTag';
 import type { EditorTemplatesConfig, ResolvedEditorTemplatesConfig } from './template';
@@ -113,6 +113,13 @@ export interface EditorInit {
     imagesUploadUrl?: string;
     imagesUploadHandler?: ImagesUploadHandler;
     imagesDeleteHandler?: ImagesDeleteHandler;
+    /**
+     * Lets the author choose one of the host's own pictures in the image panel. The
+     * panel calls it when the author picks "Choose a picture"; it answers with the
+     * picture, or with nothing to leave the panel as it was. The address passes the
+     * rules of a typed one. Default: none, and the choice is not drawn.
+     */
+    imagePicker?: ImagePicker;
     resolveUploadedImageUrl?: (response: unknown) => string | Promise<string>;
     automaticUploads?: boolean;
     pasteImages?: boolean;
@@ -158,6 +165,7 @@ export interface EditorInit {
     images_upload_url?: string;
     images_upload_handler?: ImagesUploadHandler;
     images_delete_handler?: ImagesDeleteHandler;
+    image_picker?: ImagePicker;
     automatic_uploads?: boolean;
     relative_urls?: boolean;
     remove_script_host?: boolean;
@@ -174,6 +182,7 @@ export type ResolvedEditorInit = Required<
         | 'imagesUploadUrl'
         | 'imagesUploadHandler'
         | 'imagesDeleteHandler'
+        | 'imagePicker'
         | 'resolveUploadedImageUrl'
         | 'mentions'
         | 'mergeTags'
@@ -185,6 +194,7 @@ export type ResolvedEditorInit = Required<
         | 'images_upload_url'
         | 'images_upload_handler'
         | 'images_delete_handler'
+        | 'image_picker'
         | 'automatic_uploads'
         | 'relative_urls'
         | 'remove_script_host'
@@ -200,6 +210,7 @@ export type ResolvedEditorInit = Required<
         | 'imagesUploadUrl'
         | 'imagesUploadHandler'
         | 'imagesDeleteHandler'
+        | 'imagePicker'
         | 'resolveUploadedImageUrl'
     > & {
         mentions: ResolvedMentionConfig;

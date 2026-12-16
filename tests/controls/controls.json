@@ -4406,6 +4406,19 @@
     },
     {
       "where": "Image panel",
+      "id": "image.button.choose-a-picture",
+      "label": "Choose a picture",
+      "drive": {
+        "type": "button",
+        "open": {
+          "type": "toolbar-button",
+          "label": "Insert image"
+        },
+        "button": "Choose a picture"
+      }
+    },
+    {
+      "where": "Image panel",
       "id": "image.button.cancel-image-upload",
       "label": "Cancel image upload",
       "drive": {

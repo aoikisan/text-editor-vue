@@ -9,7 +9,7 @@ import {
 } from 'vue';
 import { insertImage } from '../commands/insertCommands';
 import { MAX_URL_LENGTH, overLimitMessage } from '../constants/docLimits';
-import type { ImageValue, ResolvedEditorInit } from '../types';
+import type { ImagePick, ImageValue, ResolvedEditorInit } from '../types';
 import { isDataUrl, isSafeUrl } from '../utils/url';
 import { useEditorUpload } from './useEditorUpload';
 
@@ -21,6 +21,8 @@ export function useInlineImageUpload(
 ) {
     const target = shallowRef<HTMLElement | null>(null);
     const error = shallowRef('');
+    /** Whether the host has been asked for a picture and has not answered yet. */
+    const picking = shallowRef(false);
     const { state, upload, cancel: cancelUpload } = useEditorUpload(config);
     const isOpen = computed(() => Boolean(target.value));
     const message = computed(() => error.value || state.error);
@@ -49,7 +51,7 @@ export function useInlineImageUpload(
     }
 
     async function uploadFile(file: File): Promise<void> {
-        if (!target.value || state.loading) return;
+        if (!target.value || state.loading || picking.value) return;
         const currentOperation = ++operation;
         error.value = '';
         try {
@@ -64,28 +66,55 @@ export function useInlineImageUpload(
         }
     }
 
-    async function insertUrl(url: string): Promise<void> {
-        const normalized = url.trim();
-        error.value = '';
-        if (!config.value.allowDataImages && isDataUrl(normalized)) {
-            error.value = 'A data image is not allowed here. Enter the address of an image file.';
-            return;
-        }
+    /** Why an address is not taken, or '' when it is. The same for a typed and a picked one. */
+    function refusal(address: string): string {
+        if (!config.value.allowDataImages && isDataUrl(address))
+            return 'A data image is not allowed here. Enter the address of an image file.';
         if (
-            !isSafeUrl(normalized, {
+            !isSafeUrl(address, {
                 allowRelative: config.value.relativeUrls,
                 allowDataImage: true,
             })
-        ) {
-            error.value = 'Enter a safe image URL.';
-            return;
-        }
+        )
+            return 'Enter a safe image URL.';
         // A data image has a limit of its own in the document; an address has this one.
-        if (!isDataUrl(normalized) && normalized.length > MAX_URL_LENGTH) {
-            error.value = overLimitMessage('The image URL', MAX_URL_LENGTH);
-            return;
-        }
+        if (!isDataUrl(address) && address.length > MAX_URL_LENGTH)
+            return overLimitMessage('The image URL', MAX_URL_LENGTH);
+        return '';
+    }
+
+    async function insertUrl(url: string): Promise<void> {
+        const normalized = url.trim();
+        error.value = refusal(normalized);
+        if (error.value) return;
         await replacePlaceholder({ src: normalized, alt: '', width: '', height: '' });
+    }
+
+    /** Asks the host for one of its pictures and inserts the one it answers with. */
+    async function pickImage(): Promise<void> {
+        const picker = config.value.imagePicker;
+        if (!picker || !target.value || picking.value || state.loading) return;
+        const currentOperation = ++operation;
+        error.value = '';
+        picking.value = true;
+        try {
+            const picked = await picker();
+            // The panel was closed, or closed and opened again, while the host was asked.
+            if (currentOperation !== operation || !target.value) return;
+            picking.value = false;
+            if (!picked) return;
+            const value = pickedValue(picked);
+            error.value = refusal(value.src);
+            if (error.value) return;
+            await replacePlaceholder(value);
+        } catch (pickError) {
+            if (currentOperation !== operation) return;
+            picking.value = false;
+            error.value =
+                pickError instanceof Error && pickError.message
+                    ? pickError.message
+                    : 'The picture could not be chosen.';
+        }
     }
 
     async function replacePlaceholder(value: ImageValue): Promise<void> {
@@ -113,6 +142,7 @@ export function useInlineImageUpload(
 
     async function close(restoreCaret = true): Promise<void> {
         operation += 1;
+        picking.value = false;
         cancelUpload();
         error.value = '';
         const editorRoot = root.value;
@@ -127,6 +157,7 @@ export function useInlineImageUpload(
 
     function discard(): void {
         operation += 1;
+        picking.value = false;
         cancelUpload();
         error.value = '';
         target.value?.remove();
@@ -141,13 +172,29 @@ export function useInlineImageUpload(
     return {
         target,
         state,
+        picking,
         isOpen,
         message,
         open,
         uploadFile,
         insertUrl,
+        pickImage,
         close,
         discard,
+    };
+}
+
+/** What a host answered with, as the image an insert takes. A host is not held to the types. */
+function pickedValue(picked: ImagePick): ImageValue {
+    const size = (value: unknown): string =>
+        typeof value === 'number' && Number.isFinite(value) && value > 0
+            ? String(Math.round(value))
+            : '';
+    return {
+        src: typeof picked.src === 'string' ? picked.src.trim() : '',
+        alt: typeof picked.alt === 'string' ? picked.alt : '',
+        width: size(picked.width),
+        height: size(picked.height),
     };
 }
 
