@@ -103,11 +103,12 @@ as `/media/<type>/a/yyyy_mm/` and `/media/<type>/s/yyyy_mm/`.
    control of its own, the README's options, and the page-builder session told of the
    version that has it.
 
-## Open
+## Decided
 
-- Where the ask appears is not settled: a third choice in the image panel beside the
-  file and the address (the plan's default), or the host's function called first, before
-  the panel opens. Step 2 waits on that.
+- The ask is a third choice in the image panel, beside the file and the address
+  (2026-12-16). The host's function is called only when the author picks that choice,
+  so an author who uploads or types an address meets nothing new. Calling the host
+  before the panel opens was the other option and was not taken.
 
 ## Relevant files
 
