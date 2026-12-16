@@ -46,6 +46,10 @@ export function useInlineImageUpload(
         range.deleteContents();
         range.insertNode(placeholder);
         moveCaretAfter(editorRoot, placeholder);
+        // The panel is parked while its place is outside the text area, so the place is
+        // brought into view before the panel is given it.
+        if (typeof placeholder.scrollIntoView === 'function')
+            placeholder.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         error.value = '';
         target.value = placeholder;
     }
