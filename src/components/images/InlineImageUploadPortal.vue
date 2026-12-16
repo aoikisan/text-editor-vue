@@ -8,11 +8,13 @@ const props = defineProps<{
     target: HTMLElement | null;
     config: ResolvedEditorInit;
     state: UploadState;
+    picking: boolean;
     error: string;
 }>();
 defineEmits<{
     file: [file: File];
     insertUrl: [url: string];
+    pick: [];
     close: [];
 }>();
 const panel = useTemplateRef<HTMLElement>('panel');
@@ -34,11 +36,14 @@ const { style } = useFloatingPosition(target, panel, boundary);
             :accepted-formats="config.acceptedFormats"
             :file-picker="config.imageFilePicker"
             :url-input="config.imageUrlInput"
+            :picker="Boolean(config.imagePicker)"
+            :picking="picking"
             :loading="state.loading"
             :progress="state.progress"
             :error="error"
             @file="$emit('file', $event)"
             @insert-url="$emit('insertUrl', $event)"
+            @pick="$emit('pick')"
             @close="$emit('close')"
         />
     </span>

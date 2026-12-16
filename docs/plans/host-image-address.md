@@ -1,6 +1,6 @@
 # A host supplies the address of an inserted image
 
-**Status:** proposed
+**Status:** active
 
 ## What & Why
 
@@ -110,6 +110,23 @@ as `/media/<type>/a/yyyy_mm/` and `/media/<type>/s/yyyy_mm/`.
   so an author who uploads or types an address meets nothing new. Calling the host
   before the panel opens was the other option and was not taken.
 
+## Record
+
+- Steps 1 to 3 are built (2026-12-16). The option is `imagePicker`, with `image_picker`
+  as its other name, and the types `ImagePicker` and `ImagePick` are exported. The image
+  panel draws "Choose a picture" as its third choice only when the option is given.
+  `tests/image-picker.test.ts` holds one test or more per line of the Done list.
+- Two things the Done list did not say, decided while building. A width or a height
+  that is not a number above zero is taken as not given, and one that is not whole is
+  rounded. While the host is asked, every choice of the panel but Cancel is off.
+- Step 4, the control. The choice is a control of its own in
+  `tests/controls/controls.json`, so the controls page passes a picker that answers with
+  one picture, and its case is recorded from a run in Chrome on the built package: the
+  image is written with its address, alt text, width and height. The eight route records
+  were made again, since each counts every case.
+- Still to do in step 4: the page-builder session is told when a version has the option.
+  The plan is set to `done` then.
+
 ## Relevant files
 
 - `src/types/config.ts`
@@ -121,3 +138,9 @@ as `/media/<type>/a/yyyy_mm/` and `/media/<type>/s/yyyy_mm/`.
 - `src/components/Editor.vue`
 - `src/commands/insertCommands.ts`
 - `README.md`
+- `src/utils/config.ts`
+- `src/index.ts`
+- `tests/image-picker.test.ts`
+- `tests/controls/page/page.js`
+- `tests/controls/cases.json`
+- `tests/controls/routes.json`

@@ -26,6 +26,8 @@ export type {
     EditorToolbarGroup,
     ImageBlobInfo,
     ImageDeleteInfo,
+    ImagePick,
+    ImagePicker,
     ImagesDeleteHandler,
     ImagesUploadHandler,
     MentionConfig,

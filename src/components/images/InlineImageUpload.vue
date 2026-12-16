@@ -6,6 +6,10 @@ const props = defineProps<{
     acceptedFormats: string[];
     filePicker: boolean;
     urlInput: boolean;
+    /** Whether the host gave a picker: the panel then offers "Choose a picture". */
+    picker?: boolean;
+    /** Whether the host has been asked and has not answered yet. */
+    picking?: boolean;
     loading: boolean;
     progress: number;
     error: string;
@@ -13,6 +17,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     file: [file: File];
     insertUrl: [url: string];
+    pick: [];
     close: [];
 }>();
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput');
@@ -22,13 +27,15 @@ const url = shallowRef('');
 const mode = shallowRef<'actions' | 'url'>('actions');
 const isDragging = shallowRef(false);
 const accept = computed(() => props.acceptedFormats.join(','));
+/** Nothing but Cancel can be pressed while a file uploads or the host is asked. */
+const busy = computed(() => props.loading || Boolean(props.picking));
 
 function chooseFile(): void {
-    if (props.filePicker && !props.loading) fileInput.value?.click();
+    if (props.filePicker && !busy.value) fileInput.value?.click();
 }
 
 function selectFile(file: File | undefined): void {
-    if (!file || props.loading) return;
+    if (!file || busy.value) return;
     emit('file', file);
     if (fileInput.value) fileInput.value.value = '';
 }
@@ -39,7 +46,7 @@ function drop(event: DragEvent): void {
 }
 
 function submitUrl(): void {
-    if (url.value.trim() && !props.loading) emit('insertUrl', url.value);
+    if (url.value.trim() && !busy.value) emit('insertUrl', url.value);
 }
 
 watch(mode, (value) => {
@@ -76,7 +83,7 @@ watch(mode, (value) => {
             v-if="mode === 'actions'"
             class="erag-inline-image-upload__dropzone"
             type="button"
-            :disabled="loading || !filePicker"
+            :disabled="busy || !filePicker"
             @click="chooseFile"
         >
             <span class="erag-inline-image-upload__illustration">
@@ -119,7 +126,7 @@ watch(mode, (value) => {
                 <button
                     class="erag-inline-image-upload__insert"
                     type="submit"
-                    :disabled="loading || !url.trim()"
+                    :disabled="busy || !url.trim()"
                 >
                     Insert
                 </button>
@@ -147,7 +154,7 @@ watch(mode, (value) => {
                 type="button"
                 title="Upload from device"
                 aria-label="Upload from device"
-                :disabled="loading"
+                :disabled="busy"
                 @click="chooseFile"
             >
                 <EditorIcon
@@ -162,11 +169,25 @@ watch(mode, (value) => {
                 type="button"
                 title="Upload from URL"
                 aria-label="Upload from URL"
-                :disabled="loading"
+                :disabled="busy"
                 @click="mode = mode === 'url' ? 'actions' : 'url'"
             >
                 <EditorIcon
                     name="link"
+                    :size="18"
+                />
+            </button>
+            <button
+                v-if="picker"
+                class="erag-inline-image-upload__action"
+                type="button"
+                title="Choose a picture"
+                aria-label="Choose a picture"
+                :disabled="busy"
+                @click="emit('pick')"
+            >
+                <EditorIcon
+                    name="image"
                     :size="18"
                 />
             </button>

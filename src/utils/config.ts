@@ -13,6 +13,7 @@ const ALIASES = {
     images_upload_url: 'imagesUploadUrl',
     images_upload_handler: 'imagesUploadHandler',
     images_delete_handler: 'imagesDeleteHandler',
+    image_picker: 'imagePicker',
     automatic_uploads: 'automaticUploads',
     relative_urls: 'relativeUrls',
     remove_script_host: 'removeScriptHost',

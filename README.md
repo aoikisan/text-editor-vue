@@ -226,6 +226,35 @@ With `imagesUploadUrl` set and no `imagesUploadHandler`, the editor posts each i
 
 The types `UploadSuccess` and `UploadRefusal`, and `readUploadResponse`, which reads an answer as above, are exported from both entries. On a server, import them from `@aoikisan/text-editor-vue/doc`, which loads no stylesheet.
 
+#### Pictures the host already has
+
+A host that keeps its own pictures passes `imagePicker`. The image panel then has a third choice, "Choose a picture", beside the upload and the address. The editor calls the function when the author picks it:
+
+```ts
+import type { ImagePicker } from '@aoikisan/text-editor-vue';
+
+const imagePicker: ImagePicker = async () => {
+    const picture = await openMyPictureChooser(); // the host's own screen
+    if (!picture) return null; // the panel stays open as it was
+    return {
+        src: picture.address,
+        alt: picture.name,
+        width: picture.width,
+        height: picture.height,
+    };
+};
+```
+
+```vue
+<Editor v-model="body" :init="{ imagePicker }" />
+```
+
+- Only `src` is required. `width` and `height` are numbers of pixels.
+- The address passes the rules of a typed one: `relativeUrls`, `allowDataImages`, a safe address and the length limit. One that fails them inserts nothing and the panel says why.
+- When the function rejects, the panel shows the error's message and inserts nothing.
+- The editor stores nothing and cannot tell whether an address is public. Offer the author only pictures the readers of the document can open.
+- Without `imagePicker` the panel is as it was. `image_picker` is the same option under its other name.
+
 ## Presets
 
 A preset shapes the editor for one purpose, so a site does not put a comment box or an email editor together from twenty options:
