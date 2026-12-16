@@ -1,6 +1,6 @@
 # A host supplies the address of an inserted image
 
-**Status:** active
+**Status:** done
 
 ## What & Why
 
@@ -124,8 +124,9 @@ as `/media/<type>/a/yyyy_mm/` and `/media/<type>/s/yyyy_mm/`.
   one picture, and its case is recorded from a run in Chrome on the built package: the
   image is written with its address, alt text, width and height. The eight route records
   were made again, since each counts every case.
-- Still to do in step 4: the page-builder session is told when a version has the option.
-  The plan is set to `done` then.
+- Step 4, the version (2026-12-16). 1.13.0 is published with the option, and the
+  page-builder session was told of it that day, with the option's shape and what it has
+  to do. Every step is built.
 
 ## Relevant files
 
