@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick, shallowRef, type App } from 'vue';
 import Editor from '../src/components/Editor.vue';
 import {
@@ -25,6 +25,14 @@ const apps: App[] = [];
 afterEach(() => {
     while (apps.length) apps.pop()?.unmount();
     document.body.innerHTML = '';
+});
+// Each dialog is its own file, loaded the first time it opens, and the first load can
+// take longer than settle() waits on a busy machine. Loading them all once here leaves
+// the tests to wait for the editor, not for the module loader.
+beforeAll(async () => {
+    const dialogs = import.meta.glob('../src/components/dialogs/*.vue');
+    if (!Object.keys(dialogs).length) throw new Error('no dialog files were found to load');
+    await Promise.all(Object.values(dialogs).map((load) => load()));
 });
 
 async function settle(): Promise<void> {
